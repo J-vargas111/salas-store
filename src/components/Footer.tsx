@@ -1,0 +1,50 @@
+import { AtSign, MapPin, MessageCircle } from 'lucide-react'
+import Logo from './Logo'
+import { store } from '../data/store'
+
+const cols = [
+  { title: 'Tienda', links: ['Ropa', 'Zapatos', 'Relojes', 'Lociones', 'Accesorios'] },
+  { title: 'Ayuda', links: ['Envíos', 'Cambios y devoluciones', 'Guía de tallas', 'Preguntas frecuentes'] },
+  { title: 'Empresa', links: ['Sobre nosotros', 'Términos y condiciones', 'Política de privacidad'] },
+]
+
+export default function Footer() {
+  return (
+    <footer className="bg-ink text-bone">
+      <div className="mx-auto max-w-[1320px] px-4 pt-16 sm:px-6">
+        <div className="grid gap-12 pb-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <Logo light />
+            <p className="mt-5 max-w-xs text-sm text-bone/60">
+              Moda masculina: ropa, zapatos, relojes, lociones y accesorios. Estilo completo en un solo lugar.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm text-bone/80">
+              <li className="flex items-center gap-3"><MessageCircle size={16} /> {store.whatsappLabel}</li>
+              <li className="flex items-center gap-3"><AtSign size={16} /> {store.instagram}</li>
+              <li className="flex items-center gap-3"><MapPin size={16} /> {store.city}</li>
+            </ul>
+          </div>
+          {cols.map((c) => (
+            <div key={c.title}>
+              <h3 className="mb-4 text-sm font-bold text-bone/50">{c.title}</h3>
+              <ul className="space-y-3">
+                {c.links.map((l) => (
+                  <li key={l}>
+                    <a href="#inicio" className="text-[15px] transition hover:text-blood">{l}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="select-none overflow-hidden text-center font-display text-[22vw] leading-[0.78] text-bone/[0.07] lg:text-[260px]">
+          SALAS
+        </p>
+        <div className="flex flex-col gap-2 border-t border-bone/10 py-6 text-xs text-bone/50 sm:flex-row sm:justify-between">
+          <p>© {new Date().getFullYear()} Salas Store. Todos los derechos reservados.</p>
+          <p>Demo de diseño · contenido de muestra</p>
+        </div>
+      </div>
+    </footer>
+  )
+}
