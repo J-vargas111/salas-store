@@ -75,7 +75,7 @@ export function orderMessage(items: CartItem[], order?: Order): string {
     ...lines,
     '',
     `Subtotal: ${formatCOP(totals.subtotal)}`,
-    `Envío: ${shippingLabel(totals)}`,
+    isPickup(totals) ? 'Entrega: Recoger en tienda (gratis)' : `Envío: ${shippingLabel(totals)}`,
     `Total: ${formatCOP(totals.total)}`,
   ]
   if (order) {
@@ -86,7 +86,7 @@ export function orderMessage(items: CartItem[], order?: Order): string {
       `Celular: ${c.phone}`,
       `Documento: ${c.documentType} ${c.documentNumber}`,
       ...(isPickup(totals)
-        ? [`Entrega: Recoger en tienda (${store.pickupAddress})`]
+        ? [`Recoger en: ${store.pickupAddress}`, `Horario: ${store.pickupHours}`]
         : [
             `Dirección: ${[c.address, c.neighborhood, c.city, c.department].filter(Boolean).join(', ')}`,
             ...(c.notes ? [`Indicaciones: ${c.notes}`] : []),

@@ -58,7 +58,7 @@ export default function OrderConfirmation() {
       <h1 className="mt-2 font-display text-5xl leading-[0.95] sm:text-6xl">¡CASI LISTO!</h1>
 
       {/* El pedido solo llega a la tienda cuando el cliente lo envía por WhatsApp. */}
-      <div role="alert" className="mt-6 flex items-start gap-3 rounded-2xl border-2 border-blood bg-blood/10 px-5 py-4">
+      <div role="status" className="mt-6 flex items-start gap-3 rounded-2xl border-2 border-blood bg-blood/10 px-5 py-4">
         <AlertTriangle size={22} className="mt-0.5 shrink-0 text-blood" aria-hidden="true" />
         <p className="text-[17px] font-bold leading-snug">
           Tu pedido aún no ha llegado a la tienda. Envíalo por WhatsApp para confirmarlo.

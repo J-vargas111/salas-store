@@ -13,11 +13,12 @@ interface Props extends SelectHTMLAttributes<HTMLSelectElement> {
  */
 export default function Select({ className = '', wrapperClassName = '', children, ...rest }: Props) {
   return (
-    <div className={`relative ${wrapperClassName}`}>
+    // span (no div): el Select puede ir dentro de un <label>, que solo admite contenido en línea.
+    <span className={`relative block ${wrapperClassName}`}>
       <select className={`w-full cursor-pointer appearance-none pl-4 pr-11 ${className}`} {...rest}>
         {children}
       </select>
       <ChevronDown size={18} aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
-    </div>
+    </span>
   )
 }

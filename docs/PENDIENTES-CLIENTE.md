@@ -11,6 +11,7 @@ el archivo donde se cambia, para que el reemplazo sea solo de datos.
 - [ ] Correo de contacto (`email`) y horario de atención (`schedule`).
 - [ ] Razón social y NIT (`legalName`, `nit`), que aparecen en términos y privacidad.
 - [ ] **Recoger en tienda**: dirección del local (`pickupAddress`) y horario de recogida (`pickupHours`). Hoy son de ejemplo. Si no hay local físico, hay que quitar la opción del checkout, de Envíos y de la FAQ.
+- [ ] Si se recoge en tienda y se elige "Contra entrega", ¿el pago se hace en el local? Confirmar y ajustar el texto del medio de pago (`paymentMethods` en `store.ts`).
 - [ ] Monto mínimo para envío gratis (`freeShippingFrom`, hoy $200.000).
 - [ ] Costo de envío cuando no aplica envío gratis (`shippingCost`, hoy $12.000 de ejemplo). Si la transportadora cobra distinto por ciudad, hay que definir las tarifas.
 - [ ] Medios de pago que de verdad se aceptan (`paymentMethods`, hoy: tarjeta, PSE, Nequi y contra entrega).

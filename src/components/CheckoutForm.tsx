@@ -82,11 +82,12 @@ export default function CheckoutForm() {
         phone: v('phone').replace(/\D/g, ''),
         documentType: v('documentType'),
         documentNumber: v('documentNumber'),
-        department: v('department'),
-        city: v('city'),
-        address: v('address'),
-        neighborhood: v('neighborhood'),
-        notes: v('notes'),
+        // Recogiendo en tienda no se guarda la dirección (los campos ocultos pueden traer texto).
+        department: pickup ? '' : v('department'),
+        city: pickup ? '' : v('city'),
+        address: pickup ? '' : v('address'),
+        neighborhood: pickup ? '' : v('neighborhood'),
+        notes: pickup ? '' : v('notes'),
       },
     }
     setSubmitting(true)
@@ -201,7 +202,7 @@ export default function CheckoutForm() {
               </div>
             </fieldset>
 
-            {pickup ? (
+            {pickup && (
               <div className="flex items-start gap-3 rounded-2xl bg-sand/60 px-5 py-4">
                 <MapPin size={20} className="mt-0.5 shrink-0 text-blood" aria-hidden="true" />
                 <div className="text-[15px]">
@@ -211,25 +212,25 @@ export default function CheckoutForm() {
                   <p className="mt-2 text-sm text-smoke">Te avisamos por WhatsApp cuando esté listo para recoger.</p>
                 </div>
               </div>
-            ) : (
-            <>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <SelectField name="department" label="Departamento" defaultValue="" autoComplete="address-level1" error={errors.department}>
-                <option value="" disabled>Elige…</option>
-                {departments.map((d) => <option key={d} value={d}>{d}</option>)}
-              </SelectField>
-              <Input name="city" label="Ciudad o municipio" autoComplete="address-level2" error={errors.city} />
-              <div className="sm:col-span-2">
-                <Input name="address" label="Dirección" autoComplete="street-address" placeholder="Calle 10 # 20-30, apto 501" error={errors.address} />
-              </div>
-              <Input name="neighborhood" label="Barrio (opcional)" />
-              <Input name="notes" label="Indicaciones (opcional)" placeholder="Ej. portería, torre 2" />
-            </div>
-            <p className="mt-4 text-sm text-smoke">
-              Envío {totals.shipping === 0 ? 'gratis' : `de ${formatCOP(totals.shipping)}`} · gratis desde {formatCOP(store.freeShippingFrom)}.
-            </p>
-            </>
             )}
+            {/* Los campos de dirección se ocultan (no se desmontan) para no borrar lo escrito si el cliente cambia de opción. */}
+            <div hidden={pickup}>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <SelectField name="department" label="Departamento" defaultValue="" autoComplete="address-level1" error={errors.department}>
+                  <option value="" disabled>Elige…</option>
+                  {departments.map((d) => <option key={d} value={d}>{d}</option>)}
+                </SelectField>
+                <Input name="city" label="Ciudad o municipio" autoComplete="address-level2" error={errors.city} />
+                <div className="sm:col-span-2">
+                  <Input name="address" label="Dirección" autoComplete="street-address" placeholder="Calle 10 # 20-30, apto 501" error={errors.address} />
+                </div>
+                <Input name="neighborhood" label="Barrio (opcional)" />
+                <Input name="notes" label="Indicaciones (opcional)" placeholder="Ej. portería, torre 2" />
+              </div>
+              <p className="mt-4 text-sm text-smoke">
+                Envío {totals.shipping === 0 ? 'gratis' : `de ${formatCOP(totals.shipping)}`} · gratis desde {formatCOP(store.freeShippingFrom)}.
+              </p>
+            </div>
           </Block>
 
           <Block title="3. Pago">
