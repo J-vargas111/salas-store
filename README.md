@@ -28,27 +28,35 @@ src/
     tienda/                 # catálogo completo con filtros, orden y búsqueda
     categoria/[slug]/       # catálogo de una categoría (mismo componente que /tienda)
     producto/[slug]/        # detalle de producto (galería, tallas, guía, WhatsApp, relacionados)
+    carrito/                # carrito completo con totales y pedido por WhatsApp
+    checkout/               # formulario de compra (solo interfaz)
+    pedido-confirmado/      # confirmación con envío del pedido por WhatsApp
   types.ts                  # tipos con forma de tablas: Category, Product, Variant, ProductImage, CartItem
   data/                     # DATOS DE EJEMPLO (solo se leen desde lib/catalog.ts, salvo store.ts)
     store.ts                # WhatsApp, redes, envío gratis, medios de pago, textos cortos
     categories.ts           # categorías
     products.ts             # catálogo de muestra (32 productos) con variantes por talla y stock
     size-guides.ts          # guías de tallas (medidas de ejemplo)
+    colombia.ts             # departamentos y tipos de documento
   lib/
     catalog.ts              # capa de datos async: getProducts, getFacets, getProductBySlug, getCategories...
     catalog-params.ts       # filtros <-> URL (?talla=m,l&marca=tempo&orden=precio-asc)
     slug.ts                 # slugify (sin tildes)
+    order.ts                # totales, envío y texto del pedido para WhatsApp
     format.ts               # formato de pesos colombianos
-  context/CartContext.tsx   # carrito (estado en memoria; localStorage en fase 4)
+  context/CartContext.tsx   # carrito guardado en localStorage (useSyncExternalStore)
   components/               # Navbar, Hero, Categories, ProductGrid, ProductCard,
                             # GiftBanner, Benefits, BrandStory, Newsletter, Footer,
                             # CartDrawer, WhatsAppButton, ProductArt (ilustraciones SVG),
                             # BottomSheet, SizeSheet, Catalog, FilterPanel, SearchOverlay,
-                            # ProductGallery, ProductInfo
+                            # ProductGallery, ProductInfo, CartLine, CartView,
+                            # OrderTotals, CheckoutForm, OrderConfirmation
 docs/
   DECISIONES.md             # decisiones tomadas (una línea por decisión, con fecha)
   ESQUEMA.md                # borrador del esquema de base de datos (Supabase, fase 7)
   REVISION.md               # resumen de la fase actual para revisión
+  BITACORA.md               # registro de fases integradas a desarrollo
+  PENDIENTES-CLIENTE.md     # lo que el cliente debe entregar o confirmar
 ```
 
 ## Capa de datos

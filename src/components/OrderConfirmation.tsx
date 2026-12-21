@@ -27,7 +27,10 @@ export default function OrderConfirmation() {
     if (raw === null) return undefined
     try {
       const data = raw ? (JSON.parse(raw) as Order) : null
-      return data && typeof data.number === 'string' && Array.isArray(data.items) ? data : null
+      const valid =
+        !!data && typeof data.number === 'string' && Array.isArray(data.items) &&
+        typeof data.customer?.firstName === 'string' && typeof data.totals?.total === 'number'
+      return valid ? data : null
     } catch {
       return null
     }

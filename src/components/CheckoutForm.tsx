@@ -25,7 +25,8 @@ function validate(data: FormData): Errors {
   if (!v('lastName')) errors.lastName = 'Escribe tus apellidos.'
   if (!EMAIL.test(v('email'))) errors.email = 'Escribe un correo válido, ej. nombre@correo.com.'
   if (!/^3\d{9}$/.test(v('phone').replace(/\D/g, ''))) errors.phone = 'Escribe un celular de 10 dígitos que empiece por 3.'
-  if (!/^[A-Za-z0-9]{5,12}$/.test(v('documentNumber'))) errors.documentNumber = 'Escribe el número de documento, sin puntos (5 a 12 caracteres).'
+  // Sin puntos; el NIT puede llevar el dígito de verificación con guion (900123456-7).
+  if (!/^[A-Za-z0-9]{5,12}(-\d)?$/.test(v('documentNumber'))) errors.documentNumber = 'Escribe el número de documento sin puntos (5 a 12 caracteres; el NIT puede llevar -dígito).'
   if (!v('department')) errors.department = 'Elige el departamento.'
   if (!v('city')) errors.city = 'Escribe la ciudad o municipio.'
   if (v('address').length < 5) errors.address = 'Escribe la dirección completa, ej. Calle 10 # 20-30.'

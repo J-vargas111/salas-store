@@ -1,60 +1,49 @@
-# Revisión — Fase 3: Producto
+# Revisión — Fase 4: Compra (modo autónomo)
 
-Rama: `fase/producto` (sobre `main` con la fase 2 ya integrada)
+Rama: `fase/compra` (sale de `desarrollo`)
 
 ## Qué se hizo
-- **`/producto/[slug]`** estática para los 32 productos, con ruta de navegación, badge y descuento, corazón de favoritos (solo visual), descripción, SKU y acordeones "Envíos y cambios" y "Medios de pago". Los slugs que no existen dan 404.
-- **Galería**: carrusel deslizable con puntos en móvil; imagen grande con miniaturas en escritorio. Sin fotos muestra la ilustración en 3 vistas. Ya está lista para `images[]`.
-- **Selector de talla** sin preselección (tallas agotadas tachadas, "¡Últimas N unidades!"), **guía de tallas** en el `BottomSheet` (prendas, cintura o calzado según las tallas) y **barra fija** en móvil. Si se toca "Agregar" sin talla, la página baja al selector y lo resalta.
-- **"Pedir por WhatsApp"** con producto, talla (o "por confirmar"), precio y link (dominio de `NEXT_PUBLIC_SITE_URL`). Para productos agotados: "Agotado" y "Avisarme cuando llegue"; la tarjeta del catálogo también muestra "Agotado".
-- **Tarjeta**: imagen y nombre enlazan al producto (dos links separados, nada interactivo adentro). **Relacionados**: 4 de la misma categoría, completando con novedades.
-
-## Ajustes después de la revisión
-- URL del sitio con fallback a `VERCEL_PROJECT_PRODUCTION_URL`, calculada en `next.config.ts` para que no rompa la hidratación.
-- Nuevo `docs/PENDIENTES-CLIENTE.md` con todo lo que el cliente debe entregar o confirmar.
-- Padding del body verificado al navegar. Se corrigió que la talla, la foto activa y el corazón se conservaran al pasar de un producto a otro.
+- **Carrito persistente** en `localStorage`, leído con `useSyncExternalStore` (sin romper la hidratación). Se sincroniza entre pestañas, descarta datos dañados y limita la cantidad al stock de la talla.
+- **`/carrito`**: cantidades, eliminar, subtotal, envío (gratis desde $200.000; si no, $12.000 de ejemplo), total, "Continuar al pago" y "Pedir por WhatsApp" con el resumen. Carrito vacío con sugerencias.
+- **`/checkout`** (solo interfaz): contacto, documento, envío con los departamentos de Colombia, medio de pago y aceptación de términos. Validación en español con foco en el primer error, `autocomplete` y aviso visible de tienda de demostración.
+- **`/pedido-confirmado`**: número de pedido, productos, totales, datos de envío y botón "Enviar pedido por WhatsApp" con todo el pedido. El carrito se vacía al confirmar.
+- El panel lateral enlaza a "Finalizar compra" y "Ver carrito". El botón flotante de WhatsApp se oculta en las tres páginas de compra, porque ya tienen el suyo.
 
 ## Archivos tocados
-- **Nuevos**: `src/app/producto/[slug]/page.tsx`, `src/components/ProductGallery.tsx`, `src/components/ProductInfo.tsx`, `src/data/size-guides.ts`, `.env.example`, `docs/PENDIENTES-CLIENTE.md`.
-- **Modificados**: `src/components/ProductCard.tsx`, `BottomSheet.tsx` (centrado y más angosto en escritorio), `WhatsAppButton.tsx` (sube en móvil en la página de producto), `src/lib/catalog.ts` (relacionados completan con novedades), `src/data/store.ts` (`siteUrl`, textos de los acordeones), `src/data/products.ts` (un producto agotado), `next.config.ts` (URL del sitio), `CLAUDE.md`, `README.md`, `docs/DECISIONES.md`.
+- **Nuevos**: `src/app/carrito/page.tsx`, `src/app/checkout/page.tsx`, `src/app/pedido-confirmado/page.tsx`, `src/components/CartLine.tsx`, `CartView.tsx`, `CheckoutForm.tsx`, `OrderConfirmation.tsx`, `OrderTotals.tsx`, `src/lib/order.ts`, `src/data/colombia.ts`.
+- **Modificados**: `src/context/CartContext.tsx`, `src/types.ts` (`stock` en `CartItem`), `src/data/store.ts` (`shippingCost`, medios de pago con `id`), `src/components/CartDrawer.tsx`, `ProductInfo.tsx`, `WhatsAppButton.tsx`, `CLAUDE.md`, `README.md`, `docs/DECISIONES.md`, `docs/PENDIENTES-CLIENTE.md`.
 
 ## Decisiones y dudas abiertas
-- Las decisiones del grilling (Q1–Q13 con los ajustes) están en `docs/DECISIONES.md`, sección "Fase 3".
-- El espacio para la barra fija de móvil se reserva con padding en `<body>`, solo mientras la página de producto está abierta. Si se pusiera en la página, la barra taparía el final del footer.
-- El "Buzo Hoodie Negro Logo" de ejemplo quedó sin stock a propósito, para probar el estado "Agotado".
-- En Vercel, sin `NEXT_PUBLIC_SITE_URL`, los links de WhatsApp usan el dominio de producción del proyecto (`*.vercel.app`). Con dominio propio, hay que configurar `NEXT_PUBLIC_SITE_URL`.
-- **Duda**: las medidas de la guía de tallas y los textos de "Envíos y cambios" son de ejemplo. ¿El cliente tiene los suyos?
+- Todas las decisiones de esta fase son `[AUTÓNOMA]`: ver `docs/DECISIONES.md`, "Fase 4".
+- Los links a `/terminos` y `/privacidad` del checkout dan 404 hasta la fase 5.
+- **Para Juan Camilo**: el costo de envío fijo ($12.000) y que el pedido real se cierre por WhatsApp (sin pasarela) son supuestos. Quedan en `docs/PENDIENTES-CLIENTE.md`.
 
 ## Cómo probarlo
-1. `npm run build` (sin errores) y `npm run lint` (sin avisos). Luego `npm run dev`.
-2. En `/tienda`, clic en la imagen o en el nombre de una tarjeta: abre el producto. El corazón y el "+" no navegan.
-3. `/producto/chaqueta-bomber-urban` en 1440px: clic en las miniaturas. Tocar "Selecciona una talla": se resalta el selector. Elegir XL: sale "¡Últimas 2 unidades!". "Guía de tallas" abre la tabla de prendas.
-4. Revisar el link de "Pedir por WhatsApp" con y sin talla elegida.
-5. `/producto/jean-recto-negro` → guía de cintura; `/producto/bota-chelsea-cuero` → guía de calzado; `/producto/reloj-minimal-negro` → sin selector y agrega directo.
-6. `/producto/buzo-hoodie-negro-logo` → "Agotado" y "Avisarme cuando llegue". En `/categoria/ropa` su tarjeta también dice "Agotado".
-7. En 390px: deslizar la galería (los puntos cambian), tocar "Elegir talla" en la barra fija (baja al selector) y bajar hasta el final: la barra no tapa el footer y el botón de WhatsApp queda encima de la barra.
-8. `/producto/no-existe` → 404.
-9. Elegir una talla, abrir un producto relacionado: la talla y la foto vuelven al inicio. Ir al inicio: en móvil ya no queda espacio extra al final de la página.
+1. `npm run build` y `npm run lint` limpios; `npm run dev`.
+2. Agregar productos, recargar la página: el carrito sigue. Con la talla XL de la chaqueta (stock 2), el "+" se deshabilita en 2.
+3. `/carrito`: con más de $200.000 el envío dice "Gratis"; solo con la gorra ($59.900) dice $12.000 y "Te faltan…". Revisar el mensaje de "Pedir por WhatsApp".
+4. `/checkout`: "Confirmar pedido" vacío muestra 10 errores y el foco va a Nombre. Un celular que no empieza por 3 da error.
+5. Completar y confirmar: lleva a `/pedido-confirmado`, el carrito queda vacío y "Enviar pedido por WhatsApp" lleva el pedido completo.
+6. En 390px: el resumen del checkout es plegable, no hay scroll horizontal y no aparece el botón flotante de WhatsApp.
 
-## Reporte del revisor (agente `revisor`, ronda 1)
+## Reporte del revisor (ronda 2 de 2)
 
 ```
 VEREDICTO: APROBADO
 
 BLOQUEANTES: ninguno.
 
-MENORES (todos corregidos después del reporte):
-- ProductInfo: <legend> dentro de un <div> (HTML inválido) → el selector ahora es role="group" con aria-labelledby.
-- ProductInfo: botón "Guía de tallas" de 20 px de alto en móvil → min-h-11 (44 px).
-- ProductInfo: setTimeout del resaltado sin limpiar → se guarda en un ref y se limpia antes de crear otro y al desmontar.
-- ProductInfo: SKU no aparecía en talla única → se muestra siempre que haya variante.
-- ProductCard: tarjeta agotada mostraba el ícono "+" con "Agotado" → se oculta el ícono.
-- ProductGallery: aria-label en <div> sin role → role="region" en el carrusel y role="group" en cada vista.
-- ProductInfo: onClose inline en BottomSheet → useCallback.
+MENORES:
+- CheckoutForm: el NIT con dígito de verificación ("900123456-7") no pasaba la validación → corregido (acepta "-dígito").
+- OrderConfirmation: si el pedido guardado no tenía customer o totals, la página fallaba → corregido (se valida y muestra "no hay pedido reciente").
+- Links a /terminos y /privacidad dan 404 hasta la fase 5 (anotado en DECISIONES.md).
+
+Ronda 1 (CAMBIOS REQUERIDOS) verificada: shippingCost en PENDIENTES-CLIENTE.md (bloqueante), correo prometido,
+<p> dentro de <dl>, WhatsApp flotante sobre el resumen en móvil e inputMode con pasaporte: todo corregido.
 
 VERIFICADO:
-- build: ok (41 páginas, 32 /producto/[slug] SSG) · lint: ok · decisiones cumplidas: sí
-- 404 en slug inexistente; link de WhatsApp con SITE_URL igual en servidor y cliente; cero errores de
-  consola/hidratación; 390px sin scroll horizontal, barra fija y WhatsApp sin choque, padding del body
-  correcto al navegar; 1440px sin scroll horizontal, galería y BottomSheet centrado.
+- build: ok (44 páginas) · lint: ok · decisiones cumplidas: sí
+- 390px y 1440px sin scroll horizontal; localStorage con línea inválida y qty > stock: se descarta y se limita;
+  checkout vacío: 10 errores y foco en firstName; confirmación vacía el carrito y sobrevive a recargar;
+  HTML en el nombre se muestra escapado; sin errores de hidratación.
 ```
