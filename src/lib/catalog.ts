@@ -173,6 +173,11 @@ export async function getFacets(filters: ProductFilters = {}): Promise<Facets> {
   }
 }
 
+/** Todos los productos, activos e inactivos (para el panel de administración). */
+export async function getAllProducts(): Promise<Product[]> {
+  return products
+}
+
 export async function getProductBySlug(slug: string): Promise<Product | null> {
   return products.find((p) => p.slug === slug && p.is_active) ?? null
 }

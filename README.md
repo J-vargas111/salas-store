@@ -22,7 +22,10 @@ npm run lint     # oxlint
 ```
 src/
   app/
-    layout.tsx              # layout global: anuncios, navbar, footer, carrito, WhatsApp, fuentes
+    layout.tsx              # layout raíz: <html>, fuentes, metadata y link de salto
+    (tienda)/               # grupo de rutas de la tienda (las URLs no llevan "(tienda)")
+      layout.tsx            # marco de la tienda (StoreShell: anuncios, navbar, footer, carrito, WhatsApp)
+    admin/                  # panel de administrador de demo (solo interfaz, datos en el navegador)
     globals.css             # colores, fuentes y animaciones (tokens del tema)
     page.tsx                # portada (arma la página por secciones)
     tienda/                 # catálogo completo con filtros, orden y búsqueda
@@ -47,6 +50,7 @@ src/
     products.ts             # catálogo de muestra (32 productos) con variantes por talla y stock
     size-guides.ts          # guías de tallas (medidas de ejemplo)
     colombia.ts             # departamentos y tipos de documento
+    orders.ts               # pedidos de ejemplo del panel de administrador
     content.ts              # textos largos de ayuda, legales y preguntas frecuentes
   lib/
     catalog.ts              # capa de datos async: getProducts, getFacets, getProductBySlug, getCategories...
@@ -58,6 +62,9 @@ src/
     favorites.ts            # favoritos en localStorage (useSyncExternalStore)
     seo.ts                  # pageMetadata (canónica + Open Graph) y JSON-LD
     use-modal.ts            # Escape, foco atrapado y retorno de foco en paneles
+    order-inbox.ts          # pedidos del checkout que llegan al panel (sin número de documento)
+    admin/                  # datos del panel de demo: localStorage (productos, pedidos, umbral),
+                            # IndexedDB (fotos), sesión de demo y datos iniciales
   context/CartContext.tsx   # carrito guardado en localStorage (useSyncExternalStore)
   components/               # Navbar, Hero, Categories, ProductGrid, ProductCard,
                             # GiftBanner, Benefits, BrandStory, Newsletter, Footer,
@@ -66,7 +73,9 @@ src/
                             # ProductGallery, ProductInfo, CartLine, CartView,
                             # OrderTotals, CheckoutForm, OrderConfirmation,
                             # ContentPage, SizeGuideTable, FavoriteButton, FavoritesView,
-                            # FormField, ContactForm, AuthForm, JsonLd, Select
+                            # FormField, ContactForm, AuthForm, JsonLd, Select, StoreShell
+    admin/                  # componentes del panel: AdminShell, Dashboard, ProductList, ProductForm,
+                            # PhotoManager, Inventory, OrderList, OrderDetail, ConfirmDialog…
 docs/
   DECISIONES.md             # decisiones tomadas (una línea por decisión, con fecha)
   ESQUEMA.md                # borrador del esquema de base de datos (Supabase, fase 7)

@@ -2,13 +2,6 @@ import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { Anton, Manrope } from 'next/font/google'
 import './globals.css'
-import AnnouncementBar from '@/components/AnnouncementBar'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import CartDrawer from '@/components/CartDrawer'
-import WhatsAppButton from '@/components/WhatsAppButton'
-import { CartProvider } from '@/context/CartContext'
-import { getCategories } from '@/lib/catalog'
 import { store } from '@/data/store'
 import { baseOpenGraph, INDEXABLE } from '@/lib/seo'
 
@@ -29,9 +22,7 @@ export const viewport: Viewport = {
   themeColor: '#f2ede4',
 }
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
-  const categories = await getCategories()
-
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // suppressHydrationWarning: algunas extensiones del navegador agregan atributos a <html>.
     <html lang="es-CO" className={`${anton.variable} ${manrope.variable}`} suppressHydrationWarning>
@@ -42,14 +33,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         >
           Saltar al contenido
         </a>
-        <CartProvider>
-          <AnnouncementBar />
-          <Navbar categories={categories} />
-          <main id="contenido" tabIndex={-1} className="outline-none">{children}</main>
-          <Footer categories={categories} />
-          <CartDrawer />
-          <WhatsAppButton />
-        </CartProvider>
+        {/* Cada sección (tienda o admin) pone su propio marco y su <main id="contenido">. */}
+        {children}
       </body>
     </html>
   )
