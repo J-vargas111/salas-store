@@ -25,3 +25,5 @@ Una línea por decisión, con la fecha.
 - 2026-12-21 · La columna "Tienda" del footer se arma con `getCategories()`; `footerColumns` en `store.ts` solo tiene Ayuda y Empresa.
 - 2026-12-21 · Todos los imports internos usan el alias `@/` (apunta a `src/`).
 - 2026-12-21 · La tarjeta de producto usa `next/image` para las fotos reales. Cuando las fotos vengan de un dominio externo (ej. Supabase Storage), hay que agregarlo en `images.remotePatterns` de `next.config.ts`.
+- 2026-12-21 · El bottom sheet es un componente reutilizable (`components/BottomSheet.tsx`); `SizeSheet` lo usa para el selector de talla y la fase 2 lo reutiliza para los filtros en móvil.
+- 2026-12-21 · Se agrega `vercel.json` con `{ "framework": "nextjs" }`: el proyecto en Vercel había quedado configurado como Vite y fallaba con "No Output Directory named 'dist' found".
