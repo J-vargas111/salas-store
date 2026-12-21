@@ -20,6 +20,17 @@ export const store = {
   paymentMethods: ['Tarjeta débito y crédito', 'PSE', 'Nequi', 'Contra entrega'],
 }
 
+/**
+ * Rangos de precio del filtro del catálogo (en COP). `id` es el valor que va en la URL (`?precio=100-200`).
+ * `min` incluido, `max` excluido.
+ */
+export const priceRanges: { id: string; label: string; min?: number; max?: number }[] = [
+  { id: 'hasta-100', label: 'Menos de $100.000', max: 100000 },
+  { id: '100-200', label: '$100.000 – $200.000', min: 100000, max: 200000 },
+  { id: '200-300', label: '$200.000 – $300.000', min: 200000, max: 300000 },
+  { id: 'desde-300', label: 'Más de $300.000', min: 300000 },
+]
+
 /** Mensajes de la barra de anuncios superior. El primero se ve también en móvil. */
 export const announcements: string[] = [
   'Envío gratis en compras desde {freeShipping}',

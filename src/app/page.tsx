@@ -9,7 +9,7 @@ import Newsletter from '@/components/Newsletter'
 import { getCategories, getProducts } from '@/lib/catalog'
 
 export default async function HomePage() {
-  const [categories, products] = await Promise.all([getCategories(), getProducts()])
+  const [categories, products] = await Promise.all([getCategories(), getProducts({ sort: 'novedad' })])
 
   return (
     <>

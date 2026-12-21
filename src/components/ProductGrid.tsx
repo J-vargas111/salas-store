@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import ProductCard from '@/components/ProductCard'
 import SectionTitle from '@/components/SectionTitle'
 import type { Category, Product } from '@/types'
@@ -10,11 +12,16 @@ interface Props {
   categories: Category[]
 }
 
+const MAX_ITEMS = 8
+
 export default function ProductGrid({ products, categories }: Props) {
   const [active, setActive] = useState<string>('todo')
   const tabs = [{ id: 'todo', name: 'Todo' }, ...categories.map((c) => ({ id: c.id, name: c.name }))]
   const inTab = (id: string) => (id === 'todo' ? products : products.filter((p) => p.category_id === id))
-  const list = inTab(active)
+  // La portada muestra pocos productos por pestaña; el resto está en el catálogo.
+  const list = inTab(active).slice(0, MAX_ITEMS)
+  const slug = categories.find((c) => c.id === active)?.slug
+  const moreHref = slug ? `/categoria/${slug}` : '/tienda'
 
   return (
     <section id="productos" className="bg-sand/60">
@@ -49,6 +56,16 @@ export default function ProductGrid({ products, categories }: Props) {
           {list.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
+        </div>
+
+        <div className="mt-14 text-center">
+          <Link
+            href={moreHref}
+            className="group inline-flex h-14 items-center gap-3 rounded-full border-2 border-ink px-7 font-bold transition hover:bg-ink hover:text-bone"
+          >
+            Ver todos los productos
+            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>

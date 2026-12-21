@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 import ProductArt from '@/components/ProductArt'
 
 export default function GiftBanner() {
@@ -18,13 +19,13 @@ export default function GiftBanner() {
             Combos de reloj + loción, kits de ropa y tarjetas de regalo. Empacamos listo para entregar.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-6">
-            <a
-              href="#productos"
+            <Link
+              href="/tienda?oferta=1"
               className="group inline-flex h-14 items-center gap-3 rounded-full bg-blood px-7 font-bold text-white transition hover:bg-bone hover:text-ink"
             >
               Ver combos
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-            </a>
+            </Link>
             <p className="text-sm text-bone/60">
               Hasta <span className="font-display text-2xl text-bone">30%</span> de descuento
             </p>

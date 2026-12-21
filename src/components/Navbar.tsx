@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Menu, Search, ShoppingBag, User, X } from 'lucide-react'
 import Logo from '@/components/Logo'
+import SearchOverlay from '@/components/SearchOverlay'
 import { useCart } from '@/context/CartContext'
 import type { Category } from '@/types'
 
@@ -15,6 +16,12 @@ export default function Navbar({ categories }: Props) {
   const { count, open } = useCart()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  // "Tienda" (todo el catálogo) va primero; luego las categorías.
+  const links = [
+    { id: 'tienda', name: 'Tienda', href: '/tienda' },
+    ...categories.map((c) => ({ id: c.id, name: c.name, href: `/categoria/${c.slug}` })),
+  ]
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -46,10 +53,10 @@ export default function Navbar({ categories }: Props) {
         </div>
 
         <ul className="hidden items-center gap-8 lg:flex">
-          {categories.map((c) => (
+          {links.map((c) => (
             <li key={c.id}>
               <Link
-                href={`/categoria/${c.slug}`}
+                href={c.href}
                 className="relative py-2 text-[15px] font-semibold after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-blood after:transition-transform hover:after:scale-x-100"
               >
                 {c.name}
@@ -57,12 +64,16 @@ export default function Navbar({ categories }: Props) {
             </li>
           ))}
           <li>
-            <Link href="/#ofertas" className="text-[15px] font-bold text-blood">Ofertas</Link>
+            <Link href="/tienda?oferta=1" className="text-[15px] font-bold text-blood">Ofertas</Link>
           </li>
         </ul>
 
         <div className="flex items-center gap-1">
-          <button className="hidden h-11 w-11 place-items-center rounded-full hover:bg-ink/5 sm:grid" aria-label="Buscar">
+          <button
+            onClick={() => setSearchOpen(true)}
+            className="grid h-11 w-11 place-items-center rounded-full hover:bg-ink/5"
+            aria-label="Buscar"
+          >
             <Search size={20} />
           </button>
           <button className="hidden h-11 w-11 place-items-center rounded-full hover:bg-ink/5 sm:grid" aria-label="Mi cuenta">
@@ -82,6 +93,8 @@ export default function Navbar({ categories }: Props) {
           </button>
         </div>
       </nav>
+
+      {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
 
       {/* Menú móvil */}
       <div
@@ -104,10 +117,10 @@ export default function Navbar({ categories }: Props) {
             </button>
           </div>
           <ul className="flex-1 px-5 pt-4">
-            {categories.map((c, i) => (
+            {links.map((c, i) => (
               <li key={c.id} className="border-b border-bone/10">
                 <Link
-                  href={`/categoria/${c.slug}`}
+                  href={c.href}
                   onClick={() => setMenuOpen(false)}
                   className="flex w-full items-baseline justify-between py-4 text-left"
                 >
@@ -117,7 +130,7 @@ export default function Navbar({ categories }: Props) {
               </li>
             ))}
             <li>
-              <Link href="/#ofertas" onClick={() => setMenuOpen(false)} className="block py-4 font-display text-4xl tracking-wide text-blood">
+              <Link href="/tienda?oferta=1" onClick={() => setMenuOpen(false)} className="block py-4 font-display text-4xl tracking-wide text-blood">
                 OFERTAS
               </Link>
             </li>

@@ -1,4 +1,5 @@
 import { ArrowRight, MessageCircle } from 'lucide-react'
+import Link from 'next/link'
 import ProductArt from '@/components/ProductArt'
 import { formatCOP } from '@/lib/format'
 import { whatsappLink } from '@/data/store'
@@ -27,13 +28,13 @@ export default function Hero() {
             Ropa, zapatos, relojes y lociones para el hombre que sabe lo que quiere. Todo tu estilo en un solo lugar.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#productos"
+            <Link
+              href="/tienda"
               className="group inline-flex h-14 items-center gap-3 rounded-full bg-ink px-7 font-bold text-bone transition hover:bg-blood"
             >
               Ver colección
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-            </a>
+            </Link>
             <a
               href={whatsappLink()}
               target="_blank"

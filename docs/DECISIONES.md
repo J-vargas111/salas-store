@@ -27,3 +27,25 @@ Una línea por decisión, con la fecha.
 - 2026-12-21 · La tarjeta de producto usa `next/image` para las fotos reales. Cuando las fotos vengan de un dominio externo (ej. Supabase Storage), hay que agregarlo en `images.remotePatterns` de `next.config.ts`.
 - 2026-12-21 · El bottom sheet es un componente reutilizable (`components/BottomSheet.tsx`); `SizeSheet` lo usa para el selector de talla y la fase 2 lo reutiliza para los filtros en móvil.
 - 2026-12-21 · Se agrega `vercel.json` con `{ "framework": "nextjs" }`: el proyecto en Vercel había quedado configurado como Vite y fallaba con "No Output Directory named 'dist' found".
+
+## Fase 2 — Catálogo (grilling del 2026-12-21)
+- 2026-12-21 · Filtros, orden y búsqueda viven en la URL y se resuelven en el servidor con `getProducts()`. `/tienda` y `/categoria/[slug]` se renderizan en cada visita (ya no son estáticas).
+- 2026-12-21 · Formato de URL fijo: `categoria`, `talla`, `marca`, `color`, `precio`, `oferta`, `q`, `orden`. Valores múltiples separados por coma (`?talla=m,l`). Tallas, marcas y colores van como slug sin tildes. "Novedades" es el orden por defecto y no aparece en la URL.
+- 2026-12-21 · Cada cambio de filtro hace `router.push(..., { scroll: false })` dentro de `useTransition`; mientras carga, la grilla se atenúa y los controles ya muestran la selección nueva (`useOptimistic`).
+- 2026-12-21 · `/tienda` y `/categoria/[slug]` usan el mismo componente de catálogo. En `/tienda` la categoría es un filtro más; en `/categoria/[slug]` es fija.
+- 2026-12-21 · Escritorio: barra lateral de filtros que aplica al instante. Móvil: botón "Filtros" que abre el mismo `BottomSheet` del selector de talla, con botón "Ver N productos". Filtros activos como chips con ✕ y "Limpiar todo".
+- 2026-12-21 · Las opciones de cada filtro salen de los productos de la vista (`getFacets()`), calculadas con todos los filtros activos **excepto el propio** (si elijo talla M siguen apareciendo las otras tallas). Sin contadores. Los rangos de precio sin productos no se muestran.
+- 2026-12-21 · Dentro de un filtro las opciones suman (talla M o L); entre filtros se cruzan (talla M y marca Tempo). El filtro de talla solo cuenta tallas con stock. "Única" no aparece como opción de talla.
+- 2026-12-21 · Precio con rangos fijos definidos en `store.ts` (menos de $100.000, $100.000–$200.000, $200.000–$300.000, más de $300.000), no con slider.
+- 2026-12-21 · Orden: Novedades (por defecto), Precio menor a mayor, Precio mayor a menor.
+- 2026-12-21 · La lupa del navbar (visible también en móvil) abre un buscador que lleva a `/tienda?q=...`. El catálogo tiene su propio campo de búsqueda. Sin sugerencias en vivo por ahora.
+- 2026-12-21 · "Ofertas" del navbar lleva a `/tienda?oferta=1` (filtro "En oferta": productos con `compare_at_price`).
+- 2026-12-21 · Botones de la portada: "Ver colección" y "Conoce la colección" van a `/tienda`; "Ver combos" va a `/tienda?oferta=1`.
+- 2026-12-21 · El catálogo de ejemplo pasa de 12 a 32 productos con las mismas 10 ilustraciones. Siguen siendo datos de ejemplo.
+- 2026-12-21 · Sin paginación en esta fase; en la fase 7 se agrega "Cargar más".
+- 2026-12-21 · Sin resultados: mensaje, botón "Limpiar filtros" y 4 novedades sugeridas.
+
+## Fase 2 — Ajustes de la revisión (2026-12-21)
+- 2026-12-21 · "Tienda" (`/tienda`) es el primer link del navbar y del menú móvil, antes de las categorías.
+- 2026-12-21 · Los rangos de precio (`priceRanges` en `src/data/store.ts`) se quedan como están. **Pendiente**: revisarlos cuando llegue el catálogo real del cliente.
+- 2026-12-21 · Búsqueda: la consulta se divide en palabras y un producto coincide si aparecen **todas**. Busca en nombre, marca, descripción, color y nombre de la categoría. Plurales simples normalizados en consulta y texto (quita "es" o "s" final en palabras de más de 3 letras): "relojes", "zapatos", "camisetas", "lociones" y "reloj negro" ya dan resultados.
