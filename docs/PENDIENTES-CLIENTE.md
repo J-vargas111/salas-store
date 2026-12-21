@@ -9,6 +9,7 @@ el archivo donde se cambia, para que el reemplazo sea solo de datos.
 - [ ] Usuario y link de Instagram (`instagram`, `instagramUrl`).
 - [ ] Ciudad o ciudades donde está la tienda (`city`).
 - [ ] Monto mínimo para envío gratis (`freeShippingFrom`, hoy $200.000).
+- [ ] Costo de envío cuando no aplica envío gratis (`shippingCost`, hoy $12.000 de ejemplo). Si la transportadora cobra distinto por ciudad, hay que definir las tarifas.
 - [ ] Medios de pago que de verdad se aceptan (`paymentMethods`, hoy: tarjeta, PSE, Nequi y contra entrega).
 - [ ] Dominio definitivo de la tienda. Se configura en Vercel con la variable `NEXT_PUBLIC_SITE_URL` (ver `.env.example`).
 

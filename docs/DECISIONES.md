@@ -85,3 +85,6 @@ Una línea por decisión, con la fecha.
 - 2026-12-21 · [AUTÓNOMA] Al confirmar: se genera un número de pedido (`SS-` + base36 de la hora), se guarda el pedido en `sessionStorage`, se vacía el carrito y se va a `/pedido-confirmado`. Esa página muestra número, productos, totales y datos de envío, con el botón "Enviar pedido por WhatsApp" (mensaje con todo el pedido). Si no hay pedido reciente, muestra un mensaje con link a la tienda.
 - 2026-12-21 · [AUTÓNOMA] El texto del pedido para WhatsApp se arma en `src/lib/order.ts` (una sola función para `/carrito` y `/pedido-confirmado`).
 - 2026-12-21 · [AUTÓNOMA] `/carrito`, `/checkout` y `/pedido-confirmado` llevan `robots: noindex`. El layout global se mantiene igual en el checkout (sin cabecera reducida), para no cambiar algo ya aprobado.
+- 2026-12-21 · [AUTÓNOMA] El botón flotante de WhatsApp se oculta en `/carrito`, `/checkout` y `/pedido-confirmado`: esas páginas ya tienen su propio botón de WhatsApp y en móvil el flotante tapaba el resumen y "Confirmar pedido" (hallazgo del revisor).
+- 2026-12-21 · [AUTÓNOMA] Los links del checkout a `/terminos` y `/privacidad` dan 404 hasta la fase 5, que crea esas páginas.
+- 2026-12-21 · [AUTÓNOMA] En el checkout, el número de documento usa teclado numérico solo con CC o NIT; con CE y pasaporte, teclado de texto.

@@ -40,6 +40,8 @@ export default function CheckoutForm() {
   const { items, ready, clear } = useCart()
   const [errors, setErrors] = useState<Errors>({})
   const [submitting, setSubmitting] = useState(false)
+  // Teclado numérico solo para documentos que son solo números (el pasaporte lleva letras).
+  const [documentType, setDocumentType] = useState('CC')
   const totals = orderTotals(items)
   const count = items.reduce((n, i) => n + i.qty, 0)
 
@@ -148,10 +150,15 @@ export default function CheckoutForm() {
               <Input name="lastName" label="Apellidos" autoComplete="family-name" error={errors.lastName} />
               <Input name="email" label="Correo electrónico" type="email" autoComplete="email" inputMode="email" error={errors.email} />
               <Input name="phone" label="Celular" type="tel" autoComplete="tel-national" inputMode="numeric" placeholder="300 000 0000" error={errors.phone} />
-              <Select name="documentType" label="Tipo de documento" defaultValue="CC">
+              <Select name="documentType" label="Tipo de documento" value={documentType} onChange={(e) => setDocumentType(e.target.value)}>
                 {documentTypes.map((d) => <option key={d.id} value={d.id}>{d.label}</option>)}
               </Select>
-              <Input name="documentNumber" label="Número de documento" inputMode="numeric" error={errors.documentNumber} />
+              <Input
+                name="documentNumber"
+                label="Número de documento"
+                inputMode={documentType === 'CC' || documentType === 'NIT' ? 'numeric' : 'text'}
+                error={errors.documentNumber}
+              />
             </div>
           </Block>
 

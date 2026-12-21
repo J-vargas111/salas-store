@@ -88,7 +88,7 @@ export default function OrderConfirmation() {
         <div>
           <h2 className="mb-3 font-display text-2xl">PAGO</h2>
           <p className="text-[15px]">{paymentLabel(order.payment)}</p>
-          <p className="mt-1 text-sm text-smoke">Te enviaremos la confirmación a {c.email}.</p>
+          <p className="mt-1 text-sm text-smoke">Correo: {c.email}</p>
         </div>
       </div>
 

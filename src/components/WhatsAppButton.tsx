@@ -5,7 +5,11 @@ import { whatsappLink } from '@/data/store'
 
 export default function WhatsAppButton() {
   // En la página de producto hay una barra fija abajo en móvil: el botón sube para no taparla.
-  const raised = usePathname().startsWith('/producto/')
+  const pathname = usePathname()
+  const raised = pathname.startsWith('/producto/')
+  // En el carrito, el checkout y la confirmación ya hay un botón de WhatsApp propio:
+  // el flotante se oculta para no tapar el resumen ni el botón de confirmar.
+  if (['/carrito', '/checkout', '/pedido-confirmado'].includes(pathname)) return null
   return (
     <a
       href={whatsappLink()}
