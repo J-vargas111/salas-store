@@ -3,17 +3,23 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ChevronDown, Info, Lock } from 'lucide-react'
+import { ChevronDown, Info, Lock, MapPin, Store, Truck, type LucideIcon } from 'lucide-react'
 import CartLine from '@/components/CartLine'
 import OrderTotals from '@/components/OrderTotals'
+import Select from '@/components/Select'
 import { useCart } from '@/context/CartContext'
 import { departments, documentTypes } from '@/data/colombia'
 import { store } from '@/data/store'
 import { formatCOP } from '@/lib/format'
-import { LAST_ORDER_KEY, newOrderNumber, orderTotals, type Customer, type Order } from '@/lib/order'
+import { LAST_ORDER_KEY, newOrderNumber, orderTotals, type Customer, type Delivery, type Order } from '@/lib/order'
 
-type Field = keyof Customer | 'payment' | 'terms'
+type Field = keyof Customer | 'payment' | 'terms' | 'delivery'
 type Errors = Partial<Record<Field, string>>
+
+const DELIVERY_OPTIONS: { id: Delivery; label: string; hint: string; icon: LucideIcon }[] = [
+  { id: 'domicilio', label: 'Envío a domicilio', hint: `Gratis desde ${formatCOP(store.freeShippingFrom)}`, icon: Truck },
+  { id: 'recoger', label: 'Recoger en tienda (gratis)', hint: 'Listo para recoger en el local', icon: Store },
+]
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -27,9 +33,12 @@ function validate(data: FormData): Errors {
   if (!/^3\d{9}$/.test(v('phone').replace(/\D/g, ''))) errors.phone = 'Escribe un celular de 10 dígitos que empiece por 3.'
   // Sin puntos; el NIT puede llevar el dígito de verificación con guion (900123456-7).
   if (!/^[A-Za-z0-9]{5,12}(-\d)?$/.test(v('documentNumber'))) errors.documentNumber = 'Escribe el número de documento sin puntos (5 a 12 caracteres; el NIT puede llevar -dígito).'
-  if (!v('department')) errors.department = 'Elige el departamento.'
-  if (!v('city')) errors.city = 'Escribe la ciudad o municipio.'
-  if (v('address').length < 5) errors.address = 'Escribe la dirección completa, ej. Calle 10 # 20-30.'
+  // Recogiendo en tienda no se pide dirección.
+  if (v('delivery') !== 'recoger') {
+    if (!v('department')) errors.department = 'Elige el departamento.'
+    if (!v('city')) errors.city = 'Escribe la ciudad o municipio.'
+    if (v('address').length < 5) errors.address = 'Escribe la dirección completa, ej. Calle 10 # 20-30.'
+  }
   if (!v('payment')) errors.payment = 'Elige cómo quieres pagar.'
   if (!data.get('terms')) errors.terms = 'Debes aceptar los términos y la política de privacidad.'
   return errors
@@ -43,7 +52,9 @@ export default function CheckoutForm() {
   const [submitting, setSubmitting] = useState(false)
   // Teclado numérico solo para documentos que son solo números (el pasaporte lleva letras).
   const [documentType, setDocumentType] = useState('CC')
-  const totals = orderTotals(items)
+  const [delivery, setDelivery] = useState<Delivery>('domicilio')
+  const pickup = delivery === 'recoger'
+  const totals = orderTotals(items, delivery)
   const count = items.reduce((n, i) => n + i.qty, 0)
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -71,11 +82,12 @@ export default function CheckoutForm() {
         phone: v('phone').replace(/\D/g, ''),
         documentType: v('documentType'),
         documentNumber: v('documentNumber'),
-        department: v('department'),
-        city: v('city'),
-        address: v('address'),
-        neighborhood: v('neighborhood'),
-        notes: v('notes'),
+        // Recogiendo en tienda no se guarda la dirección (los campos ocultos pueden traer texto).
+        department: pickup ? '' : v('department'),
+        city: pickup ? '' : v('city'),
+        address: pickup ? '' : v('address'),
+        neighborhood: pickup ? '' : v('neighborhood'),
+        notes: pickup ? '' : v('notes'),
       },
     }
     setSubmitting(true)
@@ -151,9 +163,9 @@ export default function CheckoutForm() {
               <Input name="lastName" label="Apellidos" autoComplete="family-name" error={errors.lastName} />
               <Input name="email" label="Correo electrónico" type="email" autoComplete="email" inputMode="email" error={errors.email} />
               <Input name="phone" label="Celular" type="tel" autoComplete="tel-national" inputMode="numeric" placeholder="300 000 0000" error={errors.phone} />
-              <Select name="documentType" label="Tipo de documento" value={documentType} onChange={(e) => setDocumentType(e.target.value)}>
+              <SelectField name="documentType" label="Tipo de documento" value={documentType} onChange={(e) => setDocumentType(e.target.value)}>
                 {documentTypes.map((d) => <option key={d.id} value={d.id}>{d.label}</option>)}
-              </Select>
+              </SelectField>
               <Input
                 name="documentNumber"
                 label="Número de documento"
@@ -163,22 +175,62 @@ export default function CheckoutForm() {
             </div>
           </Block>
 
-          <Block title="2. Envío">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Select name="department" label="Departamento" defaultValue="" autoComplete="address-level1" error={errors.department}>
-                <option value="" disabled>Elige…</option>
-                {departments.map((d) => <option key={d} value={d}>{d}</option>)}
-              </Select>
-              <Input name="city" label="Ciudad o municipio" autoComplete="address-level2" error={errors.city} />
-              <div className="sm:col-span-2">
-                <Input name="address" label="Dirección" autoComplete="street-address" placeholder="Calle 10 # 20-30, apto 501" error={errors.address} />
+          <Block title="2. Entrega">
+            <fieldset className="mb-6">
+              <legend className="sr-only">Forma de entrega</legend>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {DELIVERY_OPTIONS.map(({ id, label, hint, icon: Icon }) => (
+                  <label
+                    key={id}
+                    className="flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border-2 border-ink/15 bg-white px-4 py-3 transition has-checked:border-ink"
+                  >
+                    <input
+                      type="radio"
+                      name="delivery"
+                      value={id}
+                      checked={delivery === id}
+                      onChange={() => setDelivery(id)}
+                      className="h-5 w-5 shrink-0 accent-ink"
+                    />
+                    <Icon size={20} className="shrink-0" aria-hidden="true" />
+                    <span>
+                      <span className="block font-semibold">{label}</span>
+                      <span className="block text-sm text-smoke">{hint}</span>
+                    </span>
+                  </label>
+                ))}
               </div>
-              <Input name="neighborhood" label="Barrio (opcional)" />
-              <Input name="notes" label="Indicaciones (opcional)" placeholder="Ej. portería, torre 2" />
+            </fieldset>
+
+            {pickup && (
+              <div className="flex items-start gap-3 rounded-2xl bg-sand/60 px-5 py-4">
+                <MapPin size={20} className="mt-0.5 shrink-0 text-blood" aria-hidden="true" />
+                <div className="text-[15px]">
+                  <p className="font-bold">Recoge tu pedido en nuestro local</p>
+                  <p className="mt-1">{store.pickupAddress}</p>
+                  <p className="text-smoke">{store.pickupHours}</p>
+                  <p className="mt-2 text-sm text-smoke">Te avisamos por WhatsApp cuando esté listo para recoger.</p>
+                </div>
+              </div>
+            )}
+            {/* Los campos de dirección se ocultan (no se desmontan) para no borrar lo escrito si el cliente cambia de opción. */}
+            <div hidden={pickup}>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <SelectField name="department" label="Departamento" defaultValue="" autoComplete="address-level1" error={errors.department}>
+                  <option value="" disabled>Elige…</option>
+                  {departments.map((d) => <option key={d} value={d}>{d}</option>)}
+                </SelectField>
+                <Input name="city" label="Ciudad o municipio" autoComplete="address-level2" error={errors.city} />
+                <div className="sm:col-span-2">
+                  <Input name="address" label="Dirección" autoComplete="street-address" placeholder="Calle 10 # 20-30, apto 501" error={errors.address} />
+                </div>
+                <Input name="neighborhood" label="Barrio (opcional)" />
+                <Input name="notes" label="Indicaciones (opcional)" placeholder="Ej. portería, torre 2" />
+              </div>
+              <p className="mt-4 text-sm text-smoke">
+                Envío {totals.shipping === 0 ? 'gratis' : `de ${formatCOP(totals.shipping)}`} · gratis desde {formatCOP(store.freeShippingFrom)}.
+              </p>
             </div>
-            <p className="mt-4 text-sm text-smoke">
-              Envío {totals.shipping === 0 ? 'gratis' : `de ${formatCOP(totals.shipping)}`} · gratis desde {formatCOP(store.freeShippingFrom)}.
-            </p>
           </Block>
 
           <Block title="3. Pago">
@@ -272,12 +324,12 @@ interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   error?: string
 }
 
-function Select({ name, label, error, children, ...rest }: SelectProps) {
+function SelectField({ name, label, error, children, ...rest }: SelectProps) {
   const id = `checkout-${name}`
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-bold">{label}</label>
-      <select
+      <Select
         id={id}
         name={name}
         aria-invalid={!!error}
@@ -286,7 +338,7 @@ function Select({ name, label, error, children, ...rest }: SelectProps) {
         {...rest}
       >
         {children}
-      </select>
+      </Select>
       {error && <p id={`${id}-error`} className="mt-1.5 text-sm font-semibold text-blood">{error}</p>}
     </div>
   )

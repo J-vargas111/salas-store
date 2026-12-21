@@ -4,7 +4,7 @@ import { getProducts } from '@/lib/catalog'
 
 export const metadata: Metadata = {
   title: 'Carrito',
-  robots: { index: false },
+  robots: { index: false, follow: false },
 }
 
 export default async function CartPage() {

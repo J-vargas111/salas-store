@@ -17,6 +17,9 @@ export const store = {
   city: 'Colombia',
   /** Frase corta de cobertura de envíos (descripciones de categorías para buscadores). */
   shippingCoverage: 'Envíos a todo Colombia.',
+  /** Local para "Recoger en tienda". ⚠️ DIRECCIÓN Y HORARIO DE EJEMPLO: confirmar con el cliente. */
+  pickupAddress: 'Calle 10 # 20-30, local 101 (dirección de ejemplo)',
+  pickupHours: 'Lunes a sábado, 10:00 a. m. a 7:00 p. m.',
   schedule: 'Lunes a sábado, 9:00 a. m. a 7:00 p. m.',
   /** Datos legales para términos y privacidad. Razón social y NIT de ejemplo. */
   legalName: 'Salas Store S.A.S.',

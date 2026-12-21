@@ -3,7 +3,7 @@ import CheckoutForm from '@/components/CheckoutForm'
 
 export const metadata: Metadata = {
   title: 'Finalizar compra',
-  robots: { index: false },
+  robots: { index: false, follow: false },
 }
 
 export default function CheckoutPage() {

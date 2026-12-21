@@ -4,6 +4,13 @@ import type { Metadata } from 'next'
 import { store } from '@/data/store'
 import type { Category, Product } from '@/types'
 
+/**
+ * ¿Se deja indexar el sitio? Solo con NEXT_PUBLIC_INDEXABLE="true" (producción con dominio y datos reales).
+ * Si no: robots.txt bloquea todo, la metadata global lleva noindex/nofollow y no se publica JSON-LD.
+ * Se lee al compilar: tras cambiar la variable en Vercel hay que volver a desplegar.
+ */
+export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === 'true'
+
 /** URL absoluta a partir de una ruta del sitio. */
 export const absoluteUrl = (path = '/') => new URL(path, store.siteUrl).toString()
 

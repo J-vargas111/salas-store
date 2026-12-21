@@ -1,65 +1,72 @@
-# Revisión — Fase 6: Pulido
+# Revisión — Ajustes antes del merge a main
 
-Rama: `fase/pulido` (sale de `desarrollo`). Modo autónomo: las decisiones están marcadas `[AUTÓNOMA]` en `docs/DECISIONES.md`, sección "Fase 6".
+Rama: `ajustes/pre-main` (sale de `desarrollo` y se integra a `desarrollo`). Son los cambios que pidió Juan Camilo; las decisiones están en `docs/DECISIONES.md`, sección "Ajustes antes del merge a main".
 
 ## Qué se hizo
-- **SEO**:
-  - Cada página indexable tiene URL canónica y Open Graph propio (`pageMetadata` en `src/lib/seo.ts`). En `/tienda` y en las categorías, la canónica apunta a la ruta sin filtros.
-  - Se generan con código la imagen para redes (1200×630), el ícono de iPhone y el `manifest`.
-  - Se agregan `sitemap.xml` (47 URLs) y `robots.txt`.
-- **JSON-LD**:
-  - Portada: `ClothingStore` y `WebSite` con búsqueda.
-  - Producto: `Product` con `Offer` en COP y disponibilidad según stock, más `BreadcrumbList`.
-  - Categoría: `BreadcrumbList`.
-- **Accesibilidad**:
-  - Un hook común, `useModal`, controla carrito, menú, buscador y bottom sheet: cierre con Escape, foco atrapado y foco devuelto al botón que abrió el panel.
-  - Los paneles cerrados quedan `inert`.
-  - Se agregan el link "Saltar al contenido" y `aria-expanded` en el menú.
-  - Se activa el plugin `jsx-a11y` en oxlint.
-- **Animaciones**: aparición al hacer scroll en títulos, tarjetas y categorías, solo con CSS. Respeta `prefers-reduced-motion`.
-- **Errores y rendimiento**: página de error propia. Medición en 390px con CPU 4x más lenta: LCP ~0,5 s, CLS 0 y ~170 KB de JS comprimido. No hubo que optimizar nada.
+- **Indexación**: se agregó `NEXT_PUBLIC_INDEXABLE`. Mientras no valga `"true"`:
+  - `robots.txt` responde `Disallow: /` y no lista el sitemap.
+  - Todas las páginas llevan `noindex, nofollow`.
+  - No se publica JSON-LD.
+- **Confirmación del pedido**:
+  - Título "¡CASI LISTO!", sin el ✓ de completado.
+  - Aviso destacado: "Tu pedido aún no ha llegado a la tienda…".
+  - WhatsApp es la acción principal: arriba y a todo el ancho.
+- **Recoger en tienda**:
+  - Si se elige, el envío queda en $0 y se ocultan los campos de dirección (no se borra lo escrito).
+  - Se muestran la dirección y el horario del local, que salen de `store.ts`.
+  - Lo reflejan el resumen, la confirmación, el WhatsApp, Envíos y la FAQ.
+- **Componente `Select`**: flecha propia a 16 px del borde. Se usa en el orden del catálogo, el tipo de documento y el departamento.
+- **BottomSheet en escritorio**: centrado, `max-h-[85vh]` y con scroll interno. El foco del botón cerrar es redondo.
+- **ESQUEMA.md**: en la fase 7 el servidor revalida precio y stock al crear el pedido.
 
 ## Archivos tocados
-- **Nuevos**:
-  - `src/lib/seo.ts`, `src/lib/use-modal.ts` y `src/components/JsonLd.tsx`.
-  - En `src/app/`: `sitemap.ts`, `robots.ts`, `manifest.ts`, `opengraph-image.tsx`, `apple-icon.tsx` y `error.tsx`.
-  - `src/app/icon.svg`, que antes era `public/favicon.svg`.
-- **Modificados**:
-  - `layout.tsx` (`metadataBase`, Open Graph base y link de salto) y `page.tsx`.
-  - Las páginas de tienda, categoría, producto, ayuda y legales (`pageMetadata`).
-  - Los componentes `CartDrawer`, `Navbar`, `SearchOverlay`, `BottomSheet`, `FilterPanel`, `ProductCard`, `SectionTitle` y `Categories`.
-  - `globals.css` (utilidad `reveal`), `.oxlintrc.json` y `store.ts` (`shippingCoverage`).
-  - Los docs.
+- Nuevo: `src/components/Select.tsx`.
+- Modificados:
+  - Componentes: `CheckoutForm`, `OrderConfirmation`, `OrderTotals`, `Catalog`, `BottomSheet` y `JsonLd`.
+  - `src/lib/order.ts`, `seo.ts` y `store-text.ts`.
+  - `src/data/store.ts` y `content.ts`.
+  - En `src/app/`: `layout.tsx`, `robots.ts`, la página de `pedido-confirmado` y las páginas privadas (`nofollow`).
+  - `.env.example`.
+- Docs: `ESQUEMA.md`, `DECISIONES.md`, `PENDIENTES-CLIENTE.md`, `CLAUDE.md` y `README.md`.
 
 ## Decisiones y dudas abiertas
-- Las decisiones están en `docs/DECISIONES.md`, sección "Fase 6".
-- Se apagó la regla `prefer-tag-over-role` de oxlint; el motivo está anotado.
-- No se tocaron el deploy de producción, el dominio, las variables de Vercel ni Search Console. Quedan en `PENDIENTES-CLIENTE.md`, §7.
-- Se aceptan dos menores: la imagen OG de las páginas con Open Graph propio no lleva el hash de versión, y no existe `/favicon.ico`. Este último se agrega cuando llegue el logo.
+- La forma de entrega viaja en `OrderTotals.delivery`. Los pedidos guardados antes de este cambio se tratan como envío a domicilio.
+- Las páginas privadas pasan a `noindex, nofollow`, para no anular el `nofollow` global.
+- `NEXT_PUBLIC_INDEXABLE` se lee al compilar: si se cambia en Vercel, hay que volver a desplegar.
+- Dudas para el cliente:
+  - La dirección y el horario reales del local. Si no hay local, se quita la opción.
+  - Si "Contra entrega" con recogida significa pagar en el local.
 
 ## Cómo probarlo
-1. Correr `npm run build && npm run start`.
-2. Abrir `/sitemap.xml`, `/robots.txt`, `/opengraph-image` y `/manifest.webmanifest`.
-3. Ver el código fuente de un producto: tiene `canonical`, `og:*` y un `<script type="application/ld+json">` con `Product`. Se puede validar en https://search.google.com/test/rich-results cuando haya URL pública.
-4. Teclado en la portada:
-   - El primer Tab muestra "Saltar al contenido".
-   - Al abrir el carrito con Enter, el foco queda dentro; Tab no sale del panel y Escape lo cierra y devuelve el foco.
-   - Repetir con el menú en 390px y con el buscador.
-5. Hacer scroll en `/tienda`: las tarjetas aparecen suavemente. Con "reducir movimiento" del sistema activado no hay animación.
+1. Correr `npm run build && npm run start`. `/robots.txt` debe mostrar `Disallow: /` y el código fuente, `noindex, nofollow`.
+2. Repetir el build con `NEXT_PUBLIC_INDEXABLE=true`: `robots.txt` abierto con sitemap y JSON-LD en las páginas de producto.
+3. Agregar un producto de menos de $200.000 e ir a `/checkout`. Con "Recoger en tienda (gratis)":
+   - el envío pasa a $0,
+   - la dirección se oculta,
+   - aparece el local.
+4. Volver a domicilio: lo escrito sigue ahí.
+5. Confirmar el pedido. Debe aparecer "¡CASI LISTO!" con el aviso. El WhatsApp debe decir "Entrega: Recoger en tienda (gratis)", con la dirección y el horario.
+6. En 1440, abrir la guía de tallas: el panel queda centrado. Con una ventana baja, hace scroll por dentro. Con Tab, el foco de cerrar se ve redondo.
 
-## Reporte del revisor (ronda 2)
+Verificado con Chrome headless en 390px y 1440px: pruebas nuevas de los ajustes y la prueba de compra de la fase 4, todo OK.
+
+## Reporte del revisor
 ```
 VEREDICTO: APROBADO
 
-BLOQUEANTES: Ninguno.
-(Ronda 1: CAMBIOS REQUERIDOS por 1 bloqueante, apple-icon sin enlazar. Se corrigió moviendo el favicon a
-app/icon.svg; Next enlaza ahora icon, apple-touch-icon y manifest en todas las páginas.)
+BLOQUEANTES: Ninguno. Los 6 puntos del pedido se cumplen; verificado ejecutando la app.
 
-MENORES:
-- /favicon.ico responde 404 (solo afecta a lectores RSS y rastreadores viejos). Anotado en PENDIENTES §7.
-- og:image sin hash en las páginas con openGraph propio. Aceptado en la ronda 1.
+MENORES (corregidos después del reporte):
+- <div> dentro de <label> en Select → <span class="relative block">.
+- Cambiar de domicilio a recoger y volver borraba la dirección → campos ocultos con `hidden`, no desmontados;
+  la dirección no se guarda si se recoge.
+- WhatsApp con "Envío:" + "Entrega:" y paréntesis anidados, sin horario → "Entrega: Recoger en tienda (gratis)",
+  "Recoger en: …" y "Horario: …".
+- role="alert" en un aviso fijo → role="status".
+- "Contra entrega" al recoger: anotado para el cliente en PENDIENTES.
 
-VERIFICADO: build ok (61 páginas) · lint ok · decisiones cumplidas · apple-touch-icon, icon y manifest en 9
-rutas · recursos 200 · link de salto de 48 px con foco en #contenido · shippingCoverage desde store.ts ·
-seller en línea en el JSON-LD · sin regresiones.
+VERIFICADO: build y lint ok · robots, noindex/nofollow y JSON-LD con y sin NEXT_PUBLIC_INDEXABLE (worktree
+aparte) · confirmación · ESQUEMA · Select (appearance none, pl 16, pr 44, flecha a 16 px) · BottomSheet
+centrado en 1440x900, 85vh con scroll en 1440x500, foco redondo · recoger en tienda en 390 y 1440 · sin
+scroll horizontal.
 ```

@@ -10,7 +10,7 @@ import WhatsAppButton from '@/components/WhatsAppButton'
 import { CartProvider } from '@/context/CartContext'
 import { getCategories } from '@/lib/catalog'
 import { store } from '@/data/store'
-import { baseOpenGraph } from '@/lib/seo'
+import { baseOpenGraph, INDEXABLE } from '@/lib/seo'
 
 const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--font-anton', display: 'swap' })
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' })
@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   description: `${store.name} — ${store.description}`,
   metadataBase: new URL(store.siteUrl),
   openGraph: baseOpenGraph,
+  // Sin NEXT_PUBLIC_INDEXABLE="true" ninguna página se indexa (las páginas no lo sobrescriben con index: true).
+  ...(INDEXABLE ? {} : { robots: { index: false, follow: false } }),
   twitter: { card: 'summary_large_image' },
 }
 
