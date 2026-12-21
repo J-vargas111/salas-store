@@ -19,7 +19,7 @@ export default function OrderStatusSelect({ order, onError }: { order: AdminOrde
       }}
       aria-label={`Estado del pedido ${order.number}`}
       wrapperClassName={`rounded-full ${statusTone[order.status].replace('line-through', '')}`}
-      className={`h-11 rounded-full border-0 text-sm font-bold outline-none focus-visible:ring-2 focus-visible:ring-ink ${statusTone[order.status].replace('line-through', '')}`}
+      className={`h-11 rounded-full border-0 text-sm font-bold outline-none focus-visible:ring-2 focus-visible:ring-ink bg-transparent text-inherit`}
     >
       {STATUSES.map((s) => <option key={s} value={s}>{statusLabel(s, order)}</option>)}
     </Select>
