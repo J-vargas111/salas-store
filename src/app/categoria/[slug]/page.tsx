@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Catalog from '@/components/Catalog'
+import JsonLd from '@/components/JsonLd'
 import { getCategories, getCategoryBySlug, getFacets, getProducts } from '@/lib/catalog'
 import { parseFilters, type SearchParams } from '@/lib/catalog-params'
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo'
+import { store } from '@/data/store'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -19,7 +22,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const category = await getCategoryBySlug(slug)
-  return category ? { title: category.name, description: category.tagline } : {}
+  return category ? pageMetadata({ title: category.name, description: `${category.name} para hombre: ${category.tagline.toLowerCase()}. ${store.shippingCoverage}`, path: `/categoria/${category.slug}` }) : {}
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {
@@ -34,7 +37,14 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const suggestions = products.length ? [] : await getProducts({ categories: [slug], sort: 'novedad', limit: 4 })
 
   return (
-    <Catalog
+    <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Inicio', path: '/' },
+          { name: category.name, path: `/categoria/${category.slug}` },
+        ])}
+      />
+      <Catalog
       basePath={`/categoria/${slug}`}
       title={category.name.toUpperCase()}
       kicker={category.tagline}
@@ -44,6 +54,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       products={products}
       suggestions={suggestions}
       fixedCategory
-    />
+      />
+    </>
   )
 }

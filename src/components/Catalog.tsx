@@ -8,6 +8,7 @@ import BottomSheet from '@/components/BottomSheet'
 import FilterPanel from '@/components/FilterPanel'
 import ProductCard from '@/components/ProductCard'
 import SectionTitle from '@/components/SectionTitle'
+import Select from '@/components/Select'
 import type { Facets, ProductSort } from '@/lib/catalog'
 import { catalogHref, LIST_KEYS, type CatalogFilters, type ListKey } from '@/lib/catalog-params'
 import type { Product } from '@/types'
@@ -141,16 +142,16 @@ export default function Catalog(props: Props) {
 
           <label className="ml-auto flex items-center gap-2 text-sm">
             <span className="hidden text-smoke sm:inline">Ordenar por</span>
-            <select
+            <Select
               value={filters.sort}
               onChange={(e) => apply({ ...filters, sort: e.target.value as ProductSort })}
-              className="h-12 rounded-full border-2 border-ink/15 bg-bone px-4 font-bold outline-none focus:border-ink"
+              className="h-12 rounded-full border-2 border-ink/15 bg-bone font-bold outline-none focus:border-ink"
               aria-label="Ordenar productos"
             >
               {SORT_OPTIONS.map((o) => (
                 <option key={o.value} value={o.value}>{o.label}</option>
               ))}
-            </select>
+            </Select>
           </label>
         </div>
 

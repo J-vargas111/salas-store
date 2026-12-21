@@ -1,33 +1,72 @@
-# Revisión — Fase 2: Catálogo
+# Revisión — Ajustes antes del merge a main
 
-Rama: `fase/catalogo` (sobre `main` con la fase 1 ya integrada)
+Rama: `ajustes/pre-main` (sale de `desarrollo` y se integra a `desarrollo`). Son los cambios que pidió Juan Camilo; las decisiones están en `docs/DECISIONES.md`, sección "Ajustes antes del merge a main".
 
 ## Qué se hizo
-- **`/tienda`** (todo el catálogo) y **`/categoria/[slug]`** usan el mismo componente `Catalog`: filtros por categoría, talla, precio, marca, color y "solo ofertas"; orden (novedades, precio ↑, precio ↓) y búsqueda.
-- **Filtros en la URL** con formato fijo (`?talla=m,l&marca=tempo&color=negro&precio=100-200&oferta=1&q=reloj&orden=precio-asc`), resueltos en el servidor. Cada cambio usa `router.push(..., { scroll: false })` dentro de `useTransition`; mientras carga, la grilla se atenúa y los controles ya muestran la selección (`useOptimistic`).
-- **Opciones de cada filtro** con `getFacets()`: se calculan con los demás filtros activos excepto el propio. Los rangos de precio sin productos no se muestran. Las opciones ya seleccionadas siempre aparecen para poder desmarcarlas.
-- **Escritorio**: barra lateral + chips de filtros activos con "Limpiar todo". **Móvil**: botón "Filtros" que abre el `BottomSheet` con "Ver N productos". **Sin resultados**: mensaje, "Limpiar filtros" y 4 novedades sugeridas.
-- **Búsqueda** desde la lupa del navbar (ahora visible también en móvil), que lleva a `/tienda?q=...`. "Ofertas" lleva a `/tienda?oferta=1`. Los botones de la portada llevan a `/tienda`. Catálogo de ejemplo ampliado a 32 productos.
+- **Indexación**: se agregó `NEXT_PUBLIC_INDEXABLE`. Mientras no valga `"true"`:
+  - `robots.txt` responde `Disallow: /` y no lista el sitemap.
+  - Todas las páginas llevan `noindex, nofollow`.
+  - No se publica JSON-LD.
+- **Confirmación del pedido**:
+  - Título "¡CASI LISTO!", sin el ✓ de completado.
+  - Aviso destacado: "Tu pedido aún no ha llegado a la tienda…".
+  - WhatsApp es la acción principal: arriba y a todo el ancho.
+- **Recoger en tienda**:
+  - Si se elige, el envío queda en $0 y se ocultan los campos de dirección (no se borra lo escrito).
+  - Se muestran la dirección y el horario del local, que salen de `store.ts`.
+  - Lo reflejan el resumen, la confirmación, el WhatsApp, Envíos y la FAQ.
+- **Componente `Select`**: flecha propia a 16 px del borde. Se usa en el orden del catálogo, el tipo de documento y el departamento.
+- **BottomSheet en escritorio**: centrado, `max-h-[85vh]` y con scroll interno. El foco del botón cerrar es redondo.
+- **ESQUEMA.md**: en la fase 7 el servidor revalida precio y stock al crear el pedido.
 
 ## Archivos tocados
-- **Nuevos**: `src/app/tienda/page.tsx`, `src/components/Catalog.tsx`, `src/components/FilterPanel.tsx`, `src/components/SearchOverlay.tsx`, `src/lib/catalog-params.ts`, `src/lib/slug.ts`.
-- **Modificados**: `src/app/categoria/[slug]/page.tsx`, `src/app/page.tsx`, `src/lib/catalog.ts`, `src/data/products.ts`, `src/data/store.ts` (rangos de precio), `src/components/Navbar.tsx`, `ProductGrid.tsx`, `Hero.tsx`, `GiftBanner.tsx`, `BrandStory.tsx`, `CLAUDE.md`, `README.md`, `docs/DECISIONES.md`.
+- Nuevo: `src/components/Select.tsx`.
+- Modificados:
+  - Componentes: `CheckoutForm`, `OrderConfirmation`, `OrderTotals`, `Catalog`, `BottomSheet` y `JsonLd`.
+  - `src/lib/order.ts`, `seo.ts` y `store-text.ts`.
+  - `src/data/store.ts` y `content.ts`.
+  - En `src/app/`: `layout.tsx`, `robots.ts`, la página de `pedido-confirmado` y las páginas privadas (`nofollow`).
+  - `.env.example`.
+- Docs: `ESQUEMA.md`, `DECISIONES.md`, `PENDIENTES-CLIENTE.md`, `CLAUDE.md` y `README.md`.
 
 ## Decisiones y dudas abiertas
-- Las decisiones del grilling (Q1–Q13 con los ajustes) están en `docs/DECISIONES.md`, sección "Fase 2".
-- **Cambio no discutido en el grilling**: con 32 productos, la grilla "Destacados" de la portada muestra como máximo 8 por pestaña (las novedades primero) y agrega el botón "Ver todos los productos" (a `/tienda` o a la categoría de la pestaña).
-- **Cambio no discutido en el grilling**: las opciones seleccionadas se siguen mostrando aunque se queden sin productos (ej. `talla=m` + `marca=tempo`); si no, no habría forma de desmarcarlas desde la barra lateral.
-- `/tienda` y `/categoria/[slug]` ya no son estáticas: se renderizan en cada visita.
-- Ajuste de la revisión: "Tienda" (`/tienda`) es el primer link del navbar y del menú móvil.
-- Ajuste de la revisión: búsqueda por palabras (todas deben aparecer) en nombre, marca, descripción, color y categoría, con plurales simples ("relojes" encuentra "Reloj").
-- Pendiente: revisar los rangos de precio (`priceRanges` en `src/data/store.ts`) cuando llegue el catálogo real.
+- La forma de entrega viaja en `OrderTotals.delivery`. Los pedidos guardados antes de este cambio se tratan como envío a domicilio.
+- Las páginas privadas pasan a `noindex, nofollow`, para no anular el `nofollow` global.
+- `NEXT_PUBLIC_INDEXABLE` se lee al compilar: si se cambia en Vercel, hay que volver a desplegar.
+- Dudas para el cliente:
+  - La dirección y el horario reales del local. Si no hay local, se quita la opción.
+  - Si "Contra entrega" con recogida significa pagar en el local.
 
 ## Cómo probarlo
-1. `npm run build` (sin errores) y `npm run lint` (sin avisos). Luego `npm run dev`.
-2. En escritorio (1440px), abrir `/tienda` y marcar filtros: la URL cambia (ej. `?marca=tempo`), la página no sube al inicio y aparecen chips con ✕.
-3. Elegir la talla M: las demás tallas siguen visibles. Ir a `/categoria/relojes`: solo salen los rangos de precio que tienen relojes y no hay filtro de talla.
-4. Abrir `/tienda?talla=m&marca=tempo`: sale "Sin resultados" con sugerencias; "Limpiar filtros" vuelve a `/tienda`.
-5. Cambiar el orden a "Precio: menor a mayor" y revisar los precios.
-6. "Tienda" en el navbar (y en el menú móvil) → `/tienda`. Lupa del navbar → escribir "reloj" → Enter: lleva a `/tienda?q=reloj`. "Ofertas" del navbar → `/tienda?oferta=1`.
-7. Buscar "relojes", "zapatos", "camisetas", "lociones" y "reloj negro": todas dan resultados. "xyz" da "Sin resultados".
-8. En móvil (390px), abrir `/categoria/zapatos` → "Filtros" → talla 43: el botón dice "Ver 5 productos" y al tocarlo se cierra el panel.
+1. Correr `npm run build && npm run start`. `/robots.txt` debe mostrar `Disallow: /` y el código fuente, `noindex, nofollow`.
+2. Repetir el build con `NEXT_PUBLIC_INDEXABLE=true`: `robots.txt` abierto con sitemap y JSON-LD en las páginas de producto.
+3. Agregar un producto de menos de $200.000 e ir a `/checkout`. Con "Recoger en tienda (gratis)":
+   - el envío pasa a $0,
+   - la dirección se oculta,
+   - aparece el local.
+4. Volver a domicilio: lo escrito sigue ahí.
+5. Confirmar el pedido. Debe aparecer "¡CASI LISTO!" con el aviso. El WhatsApp debe decir "Entrega: Recoger en tienda (gratis)", con la dirección y el horario.
+6. En 1440, abrir la guía de tallas: el panel queda centrado. Con una ventana baja, hace scroll por dentro. Con Tab, el foco de cerrar se ve redondo.
+
+Verificado con Chrome headless en 390px y 1440px: pruebas nuevas de los ajustes y la prueba de compra de la fase 4, todo OK.
+
+## Reporte del revisor
+```
+VEREDICTO: APROBADO
+
+BLOQUEANTES: Ninguno. Los 6 puntos del pedido se cumplen; verificado ejecutando la app.
+
+MENORES (corregidos después del reporte):
+- <div> dentro de <label> en Select → <span class="relative block">.
+- Cambiar de domicilio a recoger y volver borraba la dirección → campos ocultos con `hidden`, no desmontados;
+  la dirección no se guarda si se recoge.
+- WhatsApp con "Envío:" + "Entrega:" y paréntesis anidados, sin horario → "Entrega: Recoger en tienda (gratis)",
+  "Recoger en: …" y "Horario: …".
+- role="alert" en un aviso fijo → role="status".
+- "Contra entrega" al recoger: anotado para el cliente en PENDIENTES.
+
+VERIFICADO: build y lint ok · robots, noindex/nofollow y JSON-LD con y sin NEXT_PUBLIC_INDEXABLE (worktree
+aparte) · confirmación · ESQUEMA · Select (appearance none, pl 16, pr 44, flecha a 16 px) · BottomSheet
+centrado en 1440x900, 85vh con scroll en 1440x500, foco redondo · recoger en tienda en 390 y 1440 · sin
+scroll horizontal.
+```

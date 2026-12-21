@@ -42,7 +42,6 @@ export default function FilterPanel({ facets, filters, fixedCategory, onToggle, 
             Solo productos en oferta
             <input
               type="checkbox"
-              role="switch"
               checked={!!filters.onSale}
               onChange={onToggleSale}
               className="h-5 w-5 shrink-0 accent-blood"

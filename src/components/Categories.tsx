@@ -29,7 +29,7 @@ export default function Categories({ categories }: Props) {
               key={c.id}
               href={`/categoria/${c.slug}`}
               style={{ backgroundColor: c.art.bg }}
-              className={`group relative overflow-hidden rounded-3xl p-6 text-left ${spans[i]}`}
+              className={`reveal group relative overflow-hidden rounded-3xl p-6 text-left ${spans[i]}`}
             >
               <div className={`relative z-10 ${dark ? 'text-bone' : 'text-ink'}`}>
                 <h3 className={`font-display leading-none ${i === 0 ? 'text-6xl lg:text-8xl' : 'text-4xl'}`}>
