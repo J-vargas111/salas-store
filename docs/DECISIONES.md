@@ -65,3 +65,9 @@ Una línea por decisión, con la fecha.
 - 2026-12-21 · Ruta de navegación Inicio / Categoría / Producto; corazón de favoritos solo visual (favoritos reales en fase 5); badge, % de descuento y precio anterior.
 - 2026-12-21 · Producto agotado (todas las tallas en 0): botón "Agotado" deshabilitado y WhatsApp "Avisarme cuando llegue". En la tarjeta del catálogo también se ve "Agotado" y el "+" queda deshabilitado. Para probarlo, el "Buzo Hoodie Negro Logo" de ejemplo queda sin stock.
 - 2026-12-21 · `generateMetadata` por producto (título y descripción). Open Graph con imagen y JSON-LD quedan para la fase 6.
+
+## Fase 3 — Ajustes de la revisión (2026-12-21)
+- 2026-12-21 · URL del sitio: `NEXT_PUBLIC_SITE_URL`; si no está, `https://` + `VERCEL_PROJECT_PRODUCTION_URL` (la define Vercel en cada build); si no, el dominio de ejemplo. Se calcula en `next.config.ts` al compilar y se expone como `SITE_URL`, para que servidor y navegador usen el mismo valor (`VERCEL_PROJECT_PRODUCTION_URL` no llega al navegador y rompería la hidratación del link de WhatsApp).
+- 2026-12-21 · Lo que el cliente debe entregar o confirmar queda en `docs/PENDIENTES-CLIENTE.md`, con el archivo donde se cambia cada dato.
+- 2026-12-21 · Padding del body verificado al navegar del lado del cliente: se mantiene de producto a producto, se quita al salir (inicio, tienda) y vuelve con "atrás".
+- 2026-12-21 · `ProductInfo` y `ProductGallery` llevan `key={product.id}`: al pasar de un producto a otro (ej. desde relacionados) se reinician la talla elegida, la foto activa y el corazón. Antes se conservaban del producto anterior.

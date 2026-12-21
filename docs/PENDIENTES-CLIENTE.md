@@ -1,0 +1,48 @@
+# Pendientes del cliente
+
+Lista de lo que Salas Store debe entregar o confirmar antes de publicar la tienda.
+**Todo lo que aparece hoy en el sitio en estos puntos es de ejemplo.** Al lado de cada punto está
+el archivo donde se cambia, para que el reemplazo sea solo de datos.
+
+## 1. Datos de contacto y de la tienda — `src/data/store.ts`
+- [ ] Número de WhatsApp (`whatsapp`, formato `57XXXXXXXXXX`) y cómo se muestra (`whatsappLabel`).
+- [ ] Usuario y link de Instagram (`instagram`, `instagramUrl`).
+- [ ] Ciudad o ciudades donde está la tienda (`city`).
+- [ ] Monto mínimo para envío gratis (`freeShippingFrom`, hoy $200.000).
+- [ ] Medios de pago que de verdad se aceptan (`paymentMethods`, hoy: tarjeta, PSE, Nequi y contra entrega).
+- [ ] Dominio definitivo de la tienda. Se configura en Vercel con la variable `NEXT_PUBLIC_SITE_URL` (ver `.env.example`).
+
+## 2. Promesas y condiciones (no publicar sin confirmar)
+Son textos que comprometen a la tienda frente al cliente final.
+- [ ] Tiempos de envío: "2 a 5 días hábiles" — `productInfo.shipping` en `src/data/store.ts`.
+- [ ] Política de cambios: "30 días, con etiquetas y sin uso" — `productInfo.shipping` en `src/data/store.ts`.
+- [ ] Pago contra entrega "en las principales ciudades" — `announcements`, `benefits` y `productInfo.payment` en `src/data/store.ts`.
+- [ ] "Compra 100% segura" y "Tus datos y tu pago siempre protegidos" — `announcements` y `benefits` en `src/data/store.ts`.
+- [ ] "Hasta 30% de descuento" y combos de regalo ("Empacamos listo para entregar") — `src/components/GiftBanner.tsx`.
+- [ ] "10% en tu primera compra" por suscribirse — `src/components/Newsletter.tsx`.
+- [ ] Rangos de precio del filtro del catálogo — `priceRanges` en `src/data/store.ts` (revisar cuando llegue el catálogo real).
+
+## 3. Catálogo — `src/data/products.ts` y `src/data/categories.ts`
+- [ ] Lista real de productos: nombre, marca, categoría, precio, precio anterior (si está en oferta), color, descripción.
+- [ ] Tallas y stock por talla de cada producto (incluye cuáles son talla única).
+- [ ] Fotos de cada producto (varias por producto, fondo uniforme), que reemplazan las ilustraciones SVG. Van en `images` de cada producto.
+- [ ] Fotos o confirmación de las categorías (hoy: Ropa, Zapatos, Relojes, Lociones, Accesorios).
+- [ ] Guías de tallas con las medidas reales de sus prendas y calzado — `src/data/size-guides.ts`.
+- Hoy hay 32 productos inventados; uno ("Buzo Hoodie Negro Logo") está agotado a propósito para mostrar ese estado.
+
+## 4. Marca y textos de la portada
+- [ ] Logo en vector (SVG) — `src/components/Logo.tsx`.
+- [ ] Historia de la marca — `src/components/BrandStory.tsx` (hoy dice "Texto de ejemplo").
+- [ ] Texto del hero: "Nueva temporada · Diciembre", frase principal y cifras ("24/7", "1:1") — `src/components/Hero.tsx`.
+- [ ] Textos de beneficios — `benefits` en `src/data/store.ts`.
+
+## 5. Páginas legales y de ayuda (fase 5)
+- [ ] Términos y condiciones.
+- [ ] Política de privacidad y tratamiento de datos (Ley 1581 de 2012).
+- [ ] Política de envíos, y de cambios y devoluciones (con los datos del punto 2).
+- [ ] Preguntas frecuentes.
+- [ ] Texto de "Nosotros" y datos de contacto (dirección física, horario), si aplica.
+
+## 6. Servicios externos (fases 4 y 7)
+- [ ] Pasarela de pago elegida (Wompi, Mercado Pago, ePayco) y su cuenta.
+- [ ] Servicio para el newsletter (Mailchimp, Klaviyo, etc.).

@@ -48,9 +48,10 @@ export default async function ProductPage({ params }: Props) {
           <span className="font-semibold text-ink">{product.name}</span>
         </nav>
 
+        {/* key: al pasar de un producto a otro se reinician talla, foto activa y favoritos */}
         <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-          <ProductGallery name={product.name} images={product.images} art={product.art} />
-          <ProductInfo product={product} />
+          <ProductGallery key={`galeria-${product.id}`} name={product.name} images={product.images} art={product.art} />
+          <ProductInfo key={product.id} product={product} />
         </div>
       </section>
 

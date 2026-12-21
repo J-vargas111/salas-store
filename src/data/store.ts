@@ -17,9 +17,10 @@ export const store = {
 
   /**
    * Dominio público del sitio, para links absolutos (ej. el link del producto en WhatsApp).
-   * Se configura con la variable de entorno NEXT_PUBLIC_SITE_URL (ver .env.example).
+   * Lo calcula next.config.ts: NEXT_PUBLIC_SITE_URL, si no VERCEL_PROJECT_PRODUCTION_URL,
+   * si no un dominio de ejemplo (ver .env.example).
    */
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://salasstore.example').replace(/\/$/, ''),
+  siteUrl: process.env.SITE_URL ?? 'https://salasstore.example',
 
   // Envíos y pagos
   freeShippingFrom: 200000,

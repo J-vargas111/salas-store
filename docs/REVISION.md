@@ -9,15 +9,20 @@ Rama: `fase/producto` (sobre `main` con la fase 2 ya integrada)
 - **"Pedir por WhatsApp"** con producto, talla (o "por confirmar"), precio y link (dominio de `NEXT_PUBLIC_SITE_URL`). Para productos agotados: "Agotado" y "Avisarme cuando llegue"; la tarjeta del catálogo también muestra "Agotado".
 - **Tarjeta**: imagen y nombre enlazan al producto (dos links separados, nada interactivo adentro). **Relacionados**: 4 de la misma categoría, completando con novedades.
 
+## Ajustes después de la revisión
+- URL del sitio con fallback a `VERCEL_PROJECT_PRODUCTION_URL`, calculada en `next.config.ts` para que no rompa la hidratación.
+- Nuevo `docs/PENDIENTES-CLIENTE.md` con todo lo que el cliente debe entregar o confirmar.
+- Padding del body verificado al navegar. Se corrigió que la talla, la foto activa y el corazón se conservaran al pasar de un producto a otro.
+
 ## Archivos tocados
-- **Nuevos**: `src/app/producto/[slug]/page.tsx`, `src/components/ProductGallery.tsx`, `src/components/ProductInfo.tsx`, `src/data/size-guides.ts`, `.env.example`.
-- **Modificados**: `src/components/ProductCard.tsx`, `BottomSheet.tsx` (centrado y más angosto en escritorio), `WhatsAppButton.tsx` (sube en móvil en la página de producto), `src/lib/catalog.ts` (relacionados completan con novedades), `src/data/store.ts` (`siteUrl`, textos de los acordeones), `src/data/products.ts` (un producto agotado), `CLAUDE.md`, `README.md`, `docs/DECISIONES.md`.
+- **Nuevos**: `src/app/producto/[slug]/page.tsx`, `src/components/ProductGallery.tsx`, `src/components/ProductInfo.tsx`, `src/data/size-guides.ts`, `.env.example`, `docs/PENDIENTES-CLIENTE.md`.
+- **Modificados**: `src/components/ProductCard.tsx`, `BottomSheet.tsx` (centrado y más angosto en escritorio), `WhatsAppButton.tsx` (sube en móvil en la página de producto), `src/lib/catalog.ts` (relacionados completan con novedades), `src/data/store.ts` (`siteUrl`, textos de los acordeones), `src/data/products.ts` (un producto agotado), `next.config.ts` (URL del sitio), `CLAUDE.md`, `README.md`, `docs/DECISIONES.md`.
 
 ## Decisiones y dudas abiertas
 - Las decisiones del grilling (Q1–Q13 con los ajustes) están en `docs/DECISIONES.md`, sección "Fase 3".
 - El espacio para la barra fija de móvil se reserva con padding en `<body>`, solo mientras la página de producto está abierta. Si se pusiera en la página, la barra taparía el final del footer.
 - El "Buzo Hoodie Negro Logo" de ejemplo quedó sin stock a propósito, para probar el estado "Agotado".
-- **Duda**: hay que configurar `NEXT_PUBLIC_SITE_URL` en Vercel con el dominio real (fase 6). Mientras tanto, los links de WhatsApp usan `https://salasstore.example`.
+- En Vercel, sin `NEXT_PUBLIC_SITE_URL`, los links de WhatsApp usan el dominio de producción del proyecto (`*.vercel.app`). Con dominio propio, hay que configurar `NEXT_PUBLIC_SITE_URL`.
 - **Duda**: las medidas de la guía de tallas y los textos de "Envíos y cambios" son de ejemplo. ¿El cliente tiene los suyos?
 
 ## Cómo probarlo
@@ -29,3 +34,4 @@ Rama: `fase/producto` (sobre `main` con la fase 2 ya integrada)
 6. `/producto/buzo-hoodie-negro-logo` → "Agotado" y "Avisarme cuando llegue". En `/categoria/ropa` su tarjeta también dice "Agotado".
 7. En 390px: deslizar la galería (los puntos cambian), tocar "Elegir talla" en la barra fija (baja al selector) y bajar hasta el final: la barra no tapa el footer y el botón de WhatsApp queda encima de la barra.
 8. `/producto/no-existe` → 404.
+9. Elegir una talla, abrir un producto relacionado: la talla y la foto vuelven al inicio. Ir al inicio: en móvil ya no queda espacio extra al final de la página.
