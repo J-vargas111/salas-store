@@ -103,3 +103,17 @@ Registro de cada fase integrada a `desarrollo`. En modo autónomo se agrega una 
    - servicio de newsletter.
 
 El modo autónomo termina aquí, como indica CLAUDE.md. No se arranca la fase 7.
+
+---
+
+## Ajustes antes del merge a main (pedidos por Juan Camilo)
+- **Rama**: `ajustes/pre-main` → `desarrollo` (merge `e69befd`)
+- **Veredicto del revisor**: APROBADO en ronda 1, sin bloqueantes. Los 5 menores se corrigieron o se anotaron para el cliente.
+- **Cambios**:
+  - `NEXT_PUBLIC_INDEXABLE`: si no vale `"true"`, el sitio no se indexa y no lleva JSON-LD.
+  - Confirmación "¡CASI LISTO!", con WhatsApp como acción principal.
+  - Recoger en tienda en el checkout, el resumen, la confirmación, WhatsApp, Envíos y la FAQ.
+  - Componente `Select` con flecha propia.
+  - BottomSheet centrado en escritorio, con scroll interno.
+  - Revalidación de precio y stock en el servidor, anotada en ESQUEMA (fase 7).
+- **Pendiente**: Juan Camilo aprueba el merge de `desarrollo` a `main`. No se hizo merge a `main`.
