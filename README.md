@@ -31,6 +31,12 @@ src/
     carrito/                # carrito completo con totales y pedido por WhatsApp
     checkout/               # formulario de compra (solo interfaz)
     pedido-confirmado/      # confirmación con envío del pedido por WhatsApp
+    nosotros/ contacto/     # historia de la marca · canales de contacto y formulario a WhatsApp
+    envios/ cambios-y-devoluciones/ preguntas-frecuentes/ guia-de-tallas/   # ayuda
+    terminos/ privacidad/   # legales (plantillas de ejemplo)
+    favoritos/              # productos guardados en el navegador
+    cuenta/ cuenta/registro/  # ingresar y registro (solo interfaz)
+    not-found.tsx           # página 404
   types.ts                  # tipos con forma de tablas: Category, Product, Variant, ProductImage, CartItem
   data/                     # DATOS DE EJEMPLO (solo se leen desde lib/catalog.ts, salvo store.ts)
     store.ts                # WhatsApp, redes, envío gratis, medios de pago, textos cortos
@@ -38,19 +44,24 @@ src/
     products.ts             # catálogo de muestra (32 productos) con variantes por talla y stock
     size-guides.ts          # guías de tallas (medidas de ejemplo)
     colombia.ts             # departamentos y tipos de documento
+    content.ts              # textos largos de ayuda, legales y preguntas frecuentes
   lib/
     catalog.ts              # capa de datos async: getProducts, getFacets, getProductBySlug, getCategories...
     catalog-params.ts       # filtros <-> URL (?talla=m,l&marca=tempo&orden=precio-asc)
     slug.ts                 # slugify (sin tildes)
     order.ts                # totales, envío y texto del pedido para WhatsApp
     format.ts               # formato de pesos colombianos
+    store-text.ts           # llena marcadores ({freeShipping}, {email}…) con datos de store.ts
+    favorites.ts            # favoritos en localStorage (useSyncExternalStore)
   context/CartContext.tsx   # carrito guardado en localStorage (useSyncExternalStore)
   components/               # Navbar, Hero, Categories, ProductGrid, ProductCard,
                             # GiftBanner, Benefits, BrandStory, Newsletter, Footer,
                             # CartDrawer, WhatsAppButton, ProductArt (ilustraciones SVG),
                             # BottomSheet, SizeSheet, Catalog, FilterPanel, SearchOverlay,
                             # ProductGallery, ProductInfo, CartLine, CartView,
-                            # OrderTotals, CheckoutForm, OrderConfirmation
+                            # OrderTotals, CheckoutForm, OrderConfirmation,
+                            # ContentPage, SizeGuideTable, FavoriteButton, FavoritesView,
+                            # FormField, ContactForm, AuthForm
 docs/
   DECISIONES.md             # decisiones tomadas (una línea por decisión, con fecha)
   ESQUEMA.md                # borrador del esquema de base de datos (Supabase, fase 7)

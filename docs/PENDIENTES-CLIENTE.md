@@ -8,6 +8,8 @@ el archivo donde se cambia, para que el reemplazo sea solo de datos.
 - [ ] Número de WhatsApp (`whatsapp`, formato `57XXXXXXXXXX`) y cómo se muestra (`whatsappLabel`).
 - [ ] Usuario y link de Instagram (`instagram`, `instagramUrl`).
 - [ ] Ciudad o ciudades donde está la tienda (`city`).
+- [ ] Correo de contacto (`email`) y horario de atención (`schedule`).
+- [ ] Razón social y NIT (`legalName`, `nit`), que aparecen en términos y privacidad.
 - [ ] Monto mínimo para envío gratis (`freeShippingFrom`, hoy $200.000).
 - [ ] Costo de envío cuando no aplica envío gratis (`shippingCost`, hoy $12.000 de ejemplo). Si la transportadora cobra distinto por ciudad, hay que definir las tarifas.
 - [ ] Medios de pago que de verdad se aceptan (`paymentMethods`, hoy: tarjeta, PSE, Nequi y contra entrega).
@@ -37,12 +39,14 @@ Son textos que comprometen a la tienda frente al cliente final.
 - [ ] Texto del hero: "Nueva temporada · Diciembre", frase principal y cifras ("24/7", "1:1") — `src/components/Hero.tsx`.
 - [ ] Textos de beneficios — `benefits` en `src/data/store.ts`.
 
-## 5. Páginas legales y de ayuda (fase 5)
-- [ ] Términos y condiciones.
-- [ ] Política de privacidad y tratamiento de datos (Ley 1581 de 2012).
-- [ ] Política de envíos, y de cambios y devoluciones (con los datos del punto 2).
-- [ ] Preguntas frecuentes.
-- [ ] Texto de "Nosotros" y datos de contacto (dirección física, horario), si aplica.
+## 5. Páginas legales y de ayuda — `src/data/content.ts`
+Las páginas ya existen con textos de ejemplo. Los valores de envío, pagos y contacto se toman de `store.ts`.
+- [ ] Términos y condiciones (`termsPage`): **plantilla basada en la Ley 1480 de 2011; debe revisarla un abogado.**
+- [ ] Política de privacidad y tratamiento de datos (`privacyPage`, Ley 1581 de 2012): **debe revisarla un abogado.**
+- [ ] Política de envíos (`shippingPage`): cobertura, tiempos por ciudad, hora de corte (hoy 2:00 p. m.) y contra entrega.
+- [ ] Cambios y devoluciones (`returnsPage`): plazo de 30 días, productos sin cambio (ropa interior, lociones abiertas) y si el primer cambio es gratis.
+- [ ] Preguntas frecuentes (`faq`).
+- [ ] Texto de "Nosotros" (usa `BrandStory`) y dirección física, si hay tienda.
 
 ## 6. Servicios externos (fases 4 y 7)
 - [ ] Pasarela de pago elegida (Wompi, Mercado Pago, ePayco) y su cuenta.

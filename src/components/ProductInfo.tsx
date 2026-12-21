@@ -1,12 +1,15 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ChevronDown, Heart, Plus, Ruler } from 'lucide-react'
+import { ChevronDown, Plus, Ruler } from 'lucide-react'
 import BottomSheet from '@/components/BottomSheet'
+import FavoriteButton from '@/components/FavoriteButton'
+import SizeGuideTable from '@/components/SizeGuideTable'
 import { useCart } from '@/context/CartContext'
 import { productInfo, store, whatsappLink } from '@/data/store'
 import { sizeGuideFor } from '@/data/size-guides'
 import { discount, formatCOP } from '@/lib/format'
+import { fillStoreText } from '@/lib/store-text'
 import type { Product } from '@/types'
 
 const NO_SIZE = 'Única'
@@ -24,7 +27,6 @@ export default function ProductInfo({ product }: { product: Product }) {
   const soldOut = product.variants.every((v) => v.stock === 0)
   const [variantId, setVariantId] = useState<string | undefined>(hasSizes ? undefined : product.variants[0]?.id)
   const variant = product.variants.find((v) => v.id === variantId && v.stock > 0)
-  const [liked, setLiked] = useState(false)
   const [guideOpen, setGuideOpen] = useState(false)
   const [highlight, setHighlight] = useState(false)
   const sizesRef = useRef<HTMLDivElement>(null)
@@ -60,10 +62,6 @@ export default function ProductInfo({ product }: { product: Product }) {
     : `Hola ${store.name}, quiero pedir: ${product.name}${sizeText} · ${formatCOP(product.price)} · ${url}`
 
   const addLabel = soldOut ? 'Agotado' : variant ? 'Agregar al carrito' : 'Selecciona una talla'
-  const fill = (text: string) =>
-    text
-      .replace('{freeShipping}', formatCOP(store.freeShippingFrom))
-      .replace('{paymentMethods}', store.paymentMethods.map((m) => m.label).join(', ').replace(/, ([^,]*)$/, ' o $1').toLowerCase())
 
   return (
     <div className="lg:sticky lg:top-28">
@@ -79,15 +77,7 @@ export default function ProductInfo({ product }: { product: Product }) {
           <p className="text-sm font-semibold text-smoke">{product.brand}</p>
           <h1 className="mt-1 font-display text-5xl leading-[0.95] sm:text-6xl">{product.name.toUpperCase()}</h1>
         </div>
-        <button
-          type="button"
-          onClick={() => setLiked((v) => !v)}
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white transition hover:scale-110"
-          aria-label={liked ? 'Quitar de favoritos' : 'Agregar a favoritos'}
-          aria-pressed={liked}
-        >
-          <Heart size={20} className={liked ? 'fill-blood text-blood' : ''} />
-        </button>
+        <FavoriteButton productId={product.id} name={product.name} size={20} className="h-12 w-12 shrink-0 bg-white" />
       </div>
 
       <p className="mt-5 flex items-baseline gap-3">
@@ -165,10 +155,10 @@ export default function ProductInfo({ product }: { product: Product }) {
         <p className="py-6 text-[15px] leading-relaxed text-smoke">{product.description}</p>
         <Details title="Envíos y cambios">
           <ul className="list-disc space-y-1 pl-5">
-            {productInfo.shipping.map((t) => <li key={t}>{fill(t)}</li>)}
+            {productInfo.shipping.map((t) => <li key={t}>{fillStoreText(t)}</li>)}
           </ul>
         </Details>
-        <Details title="Medios de pago">{fill(productInfo.payment)}</Details>
+        <Details title="Medios de pago">{fillStoreText(productInfo.payment)}</Details>
       </div>
 
       {/* Barra fija inferior en móvil */}
@@ -191,25 +181,8 @@ export default function ProductInfo({ product }: { product: Product }) {
         <BottomSheet onClose={closeGuide} title={<h2 className="font-display text-3xl">GUÍA DE TALLAS</h2>}>
           <p className="mt-4 font-bold">{guide.title}</p>
           <p className="mt-1 text-sm text-smoke">{guide.note}</p>
-          <div className="mt-5 overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b-2 border-ink">
-                  {guide.headers.map((h) => <th key={h} scope="col" className="py-2 pr-4 font-bold">{h}</th>)}
-                </tr>
-              </thead>
-              <tbody>
-                {guide.rows.map((row) => (
-                  <tr key={row[0]} className="border-b border-ink/10">
-                    {row.map((cell, i) => (
-                      i === 0
-                        ? <th key={i} scope="row" className="py-3 pr-4 font-bold">{cell}</th>
-                        : <td key={i} className="py-3 pr-4">{cell}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-5">
+            <SizeGuideTable guide={guide} />
           </div>
           <p className="mt-4 text-xs text-smoke">Medidas de referencia. ¿Dudas? Escríbenos por WhatsApp y te asesoramos.</p>
         </BottomSheet>

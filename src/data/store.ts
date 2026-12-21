@@ -13,7 +13,12 @@ export const store = {
   whatsappGreeting: 'Hola Salas Store, quiero más información',
   instagram: '@salasstore',
   instagramUrl: 'https://instagram.com/salasstore',
+  email: 'hola@salasstore.example',
   city: 'Colombia',
+  schedule: 'Lunes a sábado, 9:00 a. m. a 7:00 p. m.',
+  /** Datos legales para términos y privacidad. Razón social y NIT de ejemplo. */
+  legalName: 'Salas Store S.A.S.',
+  nit: '900.000.000-0',
 
   /**
    * Dominio público del sitio, para links absolutos (ej. el link del producto en WhatsApp).
@@ -75,24 +80,24 @@ export type BenefitIcon = (typeof benefits)[number]['icon']
 
 /**
  * Columnas de enlaces del footer. La columna "Tienda" se arma con las categorías del catálogo.
- * Las páginas de ayuda y empresa se construyen en la fase 5; mientras tanto apuntan a '#'.
  */
 export const footerColumns: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: 'Ayuda',
     links: [
-      { label: 'Envíos', href: '#' },
-      { label: 'Cambios y devoluciones', href: '#' },
-      { label: 'Guía de tallas', href: '#' },
-      { label: 'Preguntas frecuentes', href: '#' },
+      { label: 'Envíos', href: '/envios' },
+      { label: 'Cambios y devoluciones', href: '/cambios-y-devoluciones' },
+      { label: 'Guía de tallas', href: '/guia-de-tallas' },
+      { label: 'Preguntas frecuentes', href: '/preguntas-frecuentes' },
+      { label: 'Contacto', href: '/contacto' },
     ],
   },
   {
     title: 'Empresa',
     links: [
-      { label: 'Sobre nosotros', href: '/#nosotros' },
-      { label: 'Términos y condiciones', href: '#' },
-      { label: 'Política de privacidad', href: '#' },
+      { label: 'Sobre nosotros', href: '/nosotros' },
+      { label: 'Términos y condiciones', href: '/terminos' },
+      { label: 'Política de privacidad', href: '/privacidad' },
     ],
   },
 ]
