@@ -13,10 +13,11 @@ Rama: `fase/base-nextjs`
 - En móvil, el "+" de la tarjeta abre un selector de talla (bottom sheet) si el producto tiene tallas; con talla única agrega directo.
 - La columna "Tienda" del footer sale de `getCategories()`.
 - Todos los imports internos usan `@/`. La tarjeta usa `next/image` (ya no hace falta el comentario `eslint-disable`).
+- `vercel.json` con `{ "framework": "nextjs" }` para que Vercel no busque la carpeta `dist` de Vite.
 - Se corrigió el aviso de hidratación del reloj (`ProductArt`) y de las extensiones del navegador (`<html>`).
 
 ## Archivos tocados
-- **Nuevos**: `src/components/SizeSheet.tsx`, `AGENTS.md` (lo genera `next dev`), `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/categoria/[slug]/page.tsx`, `src/lib/catalog.ts`, `next.config.ts`, `postcss.config.mjs`, `docs/ESQUEMA.md`, `docs/DECISIONES.md`, `docs/REVISION.md`.
+- **Nuevos**: `vercel.json`, `src/components/BottomSheet.tsx`, `src/components/SizeSheet.tsx`, `AGENTS.md` (lo genera `next dev`), `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/categoria/[slug]/page.tsx`, `src/lib/catalog.ts`, `next.config.ts`, `postcss.config.mjs`, `docs/ESQUEMA.md`, `docs/DECISIONES.md`, `docs/REVISION.md`.
 - **Movido**: `src/index.css` → `src/app/globals.css` (las fuentes ahora vienen de `next/font`).
 - **Eliminados**: `index.html`, `vite.config.ts`, `src/main.tsx`, `src/App.tsx`, `tsconfig.app.json`, `tsconfig.node.json`.
 - **Modificados**: `package.json`, `package-lock.json`, `tsconfig.json`, `.oxlintrc.json`, `.gitignore`, `CLAUDE.md`, `README.md`, `src/types.ts`, `src/data/*.ts`, `src/lib/format.ts`, `src/context/CartContext.tsx` y los componentes `AnnouncementBar`, `Benefits`, `CartDrawer`, `Categories`, `Footer`, `Hero`, `Logo`, `Navbar`, `Newsletter`, `ProductArt`, `ProductCard`, `ProductGrid`, `WhatsAppButton`.
