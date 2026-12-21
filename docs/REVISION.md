@@ -18,8 +18,8 @@ Rama: `fase/catalogo` (sobre `main` con la fase 1 ya integrada)
 - **Cambio no discutido en el grilling**: con 32 productos, la grilla "Destacados" de la portada muestra como máximo 8 por pestaña (las novedades primero) y agrega el botón "Ver todos los productos" (a `/tienda` o a la categoría de la pestaña).
 - **Cambio no discutido en el grilling**: las opciones seleccionadas se siguen mostrando aunque se queden sin productos (ej. `talla=m` + `marca=tempo`); si no, no habría forma de desmarcarlas desde la barra lateral.
 - `/tienda` y `/categoria/[slug]` ya no son estáticas: se renderizan en cada visita.
-- **Duda**: el navbar no tiene un link a `/tienda` ("Ver todo"). Hoy se llega desde la portada, "Ofertas" o la búsqueda. ¿Se agrega?
-- **Duda**: ¿los rangos de precio sirven para los productos reales del cliente? Se cambian en `priceRanges` de `src/data/store.ts`.
+- Ajuste de la revisión: "Tienda" (`/tienda`) es el primer link del navbar y del menú móvil.
+- Pendiente: revisar los rangos de precio (`priceRanges` en `src/data/store.ts`) cuando llegue el catálogo real.
 
 ## Cómo probarlo
 1. `npm run build` (sin errores) y `npm run lint` (sin avisos). Luego `npm run dev`.
@@ -27,5 +27,5 @@ Rama: `fase/catalogo` (sobre `main` con la fase 1 ya integrada)
 3. Elegir la talla M: las demás tallas siguen visibles. Ir a `/categoria/relojes`: solo salen los rangos de precio que tienen relojes y no hay filtro de talla.
 4. Abrir `/tienda?talla=m&marca=tempo`: sale "Sin resultados" con sugerencias; "Limpiar filtros" vuelve a `/tienda`.
 5. Cambiar el orden a "Precio: menor a mayor" y revisar los precios.
-6. Lupa del navbar → escribir "reloj" → Enter: lleva a `/tienda?q=reloj`. "Ofertas" del navbar → `/tienda?oferta=1`.
+6. "Tienda" en el navbar (y en el menú móvil) → `/tienda`. Lupa del navbar → escribir "reloj" → Enter: lleva a `/tienda?q=reloj`. "Ofertas" del navbar → `/tienda?oferta=1`.
 7. En móvil (390px), abrir `/categoria/zapatos` → "Filtros" → talla 43: el botón dice "Ver 5 productos" y al tocarlo se cierra el panel.

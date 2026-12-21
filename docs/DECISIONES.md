@@ -44,3 +44,7 @@ Una línea por decisión, con la fecha.
 - 2026-12-21 · El catálogo de ejemplo pasa de 12 a 32 productos con las mismas 10 ilustraciones. Siguen siendo datos de ejemplo.
 - 2026-12-21 · Sin paginación en esta fase; en la fase 7 se agrega "Cargar más".
 - 2026-12-21 · Sin resultados: mensaje, botón "Limpiar filtros" y 4 novedades sugeridas.
+
+## Fase 2 — Ajustes de la revisión (2026-12-21)
+- 2026-12-21 · "Tienda" (`/tienda`) es el primer link del navbar y del menú móvil, antes de las categorías.
+- 2026-12-21 · Los rangos de precio (`priceRanges` en `src/data/store.ts`) se quedan como están. **Pendiente**: revisarlos cuando llegue el catálogo real del cliente.
