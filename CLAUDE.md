@@ -27,11 +27,13 @@ src/
     page.tsx                # portada (arma la página por secciones)
     tienda/                 # catálogo completo con filtros, orden y búsqueda
     categoria/[slug]/       # catálogo de una categoría (mismo componente que /tienda)
+    producto/[slug]/        # detalle de producto (galería, tallas, guía, WhatsApp, relacionados)
   types.ts                  # tipos con forma de tablas: Category, Product, Variant, ProductImage, CartItem
   data/                     # DATOS DE EJEMPLO (solo se leen desde lib/catalog.ts, salvo store.ts)
     store.ts                # WhatsApp, redes, envío gratis, medios de pago, textos cortos
     categories.ts           # categorías
     products.ts             # catálogo de muestra (32 productos) con variantes por talla y stock
+    size-guides.ts          # guías de tallas (medidas de ejemplo)
   lib/
     catalog.ts              # capa de datos async: getProducts, getFacets, getProductBySlug, getCategories...
     catalog-params.ts       # filtros <-> URL (?talla=m,l&marca=tempo&orden=precio-asc)
@@ -41,7 +43,8 @@ src/
   components/               # Navbar, Hero, Categories, ProductGrid, ProductCard,
                             # GiftBanner, Benefits, BrandStory, Newsletter, Footer,
                             # CartDrawer, WhatsAppButton, ProductArt (ilustraciones SVG),
-                            # BottomSheet, SizeSheet, Catalog, FilterPanel, SearchOverlay
+                            # BottomSheet, SizeSheet, Catalog, FilterPanel, SearchOverlay,
+                            # ProductGallery, ProductInfo
 docs/
   DECISIONES.md             # decisiones tomadas (una línea por decisión, con fecha)
   ESQUEMA.md                # borrador del esquema de base de datos (Supabase, fase 7)
@@ -66,7 +69,7 @@ Objetivo: maquetado completo de la tienda con datos de ejemplo, sin backend. El 
 
 - [x] **1. Base**: migrar de Vite a Next.js (App Router + TypeScript + Tailwind v4) conservando el diseño actual. Layout global (barra de anuncios, navbar, footer, carrito lateral, botón de WhatsApp). Capa de datos.
 - [x] **2. Catálogo**: `/tienda` y `/categoria/[slug]` con filtros (talla, precio, marca, color), orden (precio, novedad) y búsqueda.
-- [ ] **3. Producto**: `/producto/[slug]` con galería, selector de talla, guía de tallas, productos relacionados y botón "Pedir por WhatsApp".
+- [x] **3. Producto**: `/producto/[slug]` con galería, selector de talla, guía de tallas, productos relacionados y botón "Pedir por WhatsApp".
 - [ ] **4. Compra**: `/carrito`, `/checkout` (formulario de datos y envío, solo UI), `/pedido-confirmado` y pedido por WhatsApp con el resumen del carrito. Carrito persistente en localStorage.
 - [ ] **5. Páginas restantes**: nosotros, contacto, envíos, cambios y devoluciones, preguntas frecuentes, términos, privacidad, favoritos, cuenta (login/registro solo UI) y 404.
 - [ ] **6. Pulido**: animaciones, accesibilidad, revisión en 390px y 1440px, SEO básico (metadata, Open Graph, sitemap) y deploy a Vercel.

@@ -49,3 +49,25 @@ Una línea por decisión, con la fecha.
 - 2026-12-21 · "Tienda" (`/tienda`) es el primer link del navbar y del menú móvil, antes de las categorías.
 - 2026-12-21 · Los rangos de precio (`priceRanges` en `src/data/store.ts`) se quedan como están. **Pendiente**: revisarlos cuando llegue el catálogo real del cliente.
 - 2026-12-21 · Búsqueda: la consulta se divide en palabras y un producto coincide si aparecen **todas**. Busca en nombre, marca, descripción, color y nombre de la categoría. Plurales simples normalizados en consulta y texto (quita "es" o "s" final en palabras de más de 3 letras): "relojes", "zapatos", "camisetas", "lociones" y "reloj negro" ya dan resultados.
+
+## Fase 3 — Producto (grilling del 2026-12-21)
+- 2026-12-21 · `/producto/[slug]` se genera estática para todos los productos (`generateStaticParams`); los slugs que no existen dan 404.
+- 2026-12-21 · En la tarjeta, la imagen y el nombre son dos `<Link>` separados a `/producto/[slug]`. El corazón, el "+" y el panel de tallas quedan fuera del link: nada interactivo dentro de un `<a>`.
+- 2026-12-21 · Galería: recibe `images[]`; sin fotos muestra la ilustración en 3 vistas (fondo, zoom y ángulo distintos). Móvil: carrusel con scroll-snap y puntos. Escritorio: imagen grande con miniaturas. Sin zoom al pasar el mouse.
+- 2026-12-21 · Distribución: escritorio en dos columnas (galería e info fija al hacer scroll). Móvil: galería arriba, info abajo y barra fija inferior con precio y "Agregar al carrito".
+- 2026-12-21 · En la página de producto, el botón flotante de WhatsApp sube en móvil para no chocar con la barra fija, y se agrega padding inferior a `<body>` (solo en esa página y solo en móvil) para que la barra no tape contenido, incluido el footer.
+- 2026-12-21 · Selector de talla sin preselección; tallas agotadas tachadas; "¡Últimas N unidades!" con 2 o menos. Talla única sin selector. Sin selector de cantidad.
+- 2026-12-21 · Si se toca "Agregar" sin talla elegida (en la barra fija o en el botón principal), la página baja al selector y lo resalta. Nunca un botón que no hace nada.
+- 2026-12-21 · Guía de tallas en `src/data/size-guides.ts` con tres tablas (prendas de arriba, cintura y calzado), medidas de ejemplo. Se abre en el `BottomSheet` (centrado y más angosto en escritorio). La tabla se elige según las tallas del producto: letras → prendas; números hasta 36 → cintura; números mayores → calzado.
+- 2026-12-21 · "Pedir por WhatsApp" con mensaje prellenado: producto, talla ("por confirmar" si no se eligió), precio y link. El dominio sale de `NEXT_PUBLIC_SITE_URL`, con fallback a un dominio de ejemplo.
+- 2026-12-21 · Relacionados: 4 de la misma categoría; si no alcanzan, se completa con novedades de otras categorías. Título "También te puede gustar".
+- 2026-12-21 · Bajo los botones: descripción, acordeones "Envíos y cambios" y "Medios de pago" (textos en `store.ts`) y SKU de la talla elegida.
+- 2026-12-21 · Ruta de navegación Inicio / Categoría / Producto; corazón de favoritos solo visual (favoritos reales en fase 5); badge, % de descuento y precio anterior.
+- 2026-12-21 · Producto agotado (todas las tallas en 0): botón "Agotado" deshabilitado y WhatsApp "Avisarme cuando llegue". En la tarjeta del catálogo también se ve "Agotado" y el "+" queda deshabilitado. Para probarlo, el "Buzo Hoodie Negro Logo" de ejemplo queda sin stock.
+- 2026-12-21 · `generateMetadata` por producto (título y descripción). Open Graph con imagen y JSON-LD quedan para la fase 6.
+
+## Fase 3 — Ajustes de la revisión (2026-12-21)
+- 2026-12-21 · URL del sitio: `NEXT_PUBLIC_SITE_URL`; si no está, `https://` + `VERCEL_PROJECT_PRODUCTION_URL` (la define Vercel en cada build); si no, el dominio de ejemplo. Se calcula en `next.config.ts` al compilar y se expone como `SITE_URL`, para que servidor y navegador usen el mismo valor (`VERCEL_PROJECT_PRODUCTION_URL` no llega al navegador y rompería la hidratación del link de WhatsApp).
+- 2026-12-21 · Lo que el cliente debe entregar o confirmar queda en `docs/PENDIENTES-CLIENTE.md`, con el archivo donde se cambia cada dato.
+- 2026-12-21 · Padding del body verificado al navegar del lado del cliente: se mantiene de producto a producto, se quita al salir (inicio, tienda) y vuelve con "atrás".
+- 2026-12-21 · `ProductInfo` y `ProductGallery` llevan `key={product.id}`: al pasar de un producto a otro (ej. desde relacionados) se reinician la talla elegida, la foto activa y el corazón. Antes se conservaban del producto anterior.

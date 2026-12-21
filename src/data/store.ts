@@ -15,6 +15,13 @@ export const store = {
   instagramUrl: 'https://instagram.com/salasstore',
   city: 'Colombia',
 
+  /**
+   * Dominio público del sitio, para links absolutos (ej. el link del producto en WhatsApp).
+   * Lo calcula next.config.ts: NEXT_PUBLIC_SITE_URL, si no VERCEL_PROJECT_PRODUCTION_URL,
+   * si no un dominio de ejemplo (ver .env.example).
+   */
+  siteUrl: process.env.SITE_URL ?? 'https://salasstore.example',
+
   // Envíos y pagos
   freeShippingFrom: 200000,
   paymentMethods: ['Tarjeta débito y crédito', 'PSE', 'Nequi', 'Contra entrega'],
@@ -30,6 +37,16 @@ export const priceRanges: { id: string; label: string; min?: number; max?: numbe
   { id: '200-300', label: '$200.000 – $300.000', min: 200000, max: 300000 },
   { id: 'desde-300', label: 'Más de $300.000', min: 300000 },
 ]
+
+/** Textos de los acordeones de la página de producto. TODO: confirmar con el cliente. */
+export const productInfo = {
+  shipping: [
+    'Envíos a todo Colombia en 2 a 5 días hábiles.',
+    'Envío gratis en compras desde {freeShipping}.',
+    'Tienes 30 días para cambios por talla o color, con etiquetas y sin uso.',
+  ],
+  payment: 'Paga con {paymentMethods}. Pago contra entrega disponible en las principales ciudades.',
+}
 
 /** Mensajes de la barra de anuncios superior. El primero se ve también en móvil. */
 export const announcements: string[] = [
