@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import ProductArt from '@/components/ProductArt'
 
 export default function BrandStory() {
@@ -32,12 +33,12 @@ export default function BrandStory() {
           <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-smoke">
             Texto de ejemplo: aquí va la historia real de la marca, cómo empezó y qué la hace diferente.
           </p>
-          <a
-            href="#productos"
+          <Link
+            href="/tienda"
             className="mt-8 inline-flex h-14 items-center rounded-full border-2 border-ink px-7 font-bold transition hover:bg-ink hover:text-bone"
           >
             Conoce la colección
-          </a>
+          </Link>
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Menu, Search, ShoppingBag, User, X } from 'lucide-react'
 import Logo from '@/components/Logo'
+import SearchOverlay from '@/components/SearchOverlay'
 import { useCart } from '@/context/CartContext'
 import type { Category } from '@/types'
 
@@ -15,6 +16,7 @@ export default function Navbar({ categories }: Props) {
   const { count, open } = useCart()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -57,12 +59,16 @@ export default function Navbar({ categories }: Props) {
             </li>
           ))}
           <li>
-            <Link href="/#ofertas" className="text-[15px] font-bold text-blood">Ofertas</Link>
+            <Link href="/tienda?oferta=1" className="text-[15px] font-bold text-blood">Ofertas</Link>
           </li>
         </ul>
 
         <div className="flex items-center gap-1">
-          <button className="hidden h-11 w-11 place-items-center rounded-full hover:bg-ink/5 sm:grid" aria-label="Buscar">
+          <button
+            onClick={() => setSearchOpen(true)}
+            className="grid h-11 w-11 place-items-center rounded-full hover:bg-ink/5"
+            aria-label="Buscar"
+          >
             <Search size={20} />
           </button>
           <button className="hidden h-11 w-11 place-items-center rounded-full hover:bg-ink/5 sm:grid" aria-label="Mi cuenta">
@@ -82,6 +88,8 @@ export default function Navbar({ categories }: Props) {
           </button>
         </div>
       </nav>
+
+      {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
 
       {/* Menú móvil */}
       <div
@@ -117,7 +125,7 @@ export default function Navbar({ categories }: Props) {
               </li>
             ))}
             <li>
-              <Link href="/#ofertas" onClick={() => setMenuOpen(false)} className="block py-4 font-display text-4xl tracking-wide text-blood">
+              <Link href="/tienda?oferta=1" onClick={() => setMenuOpen(false)} className="block py-4 font-display text-4xl tracking-wide text-blood">
                 OFERTAS
               </Link>
             </li>
