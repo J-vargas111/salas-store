@@ -107,7 +107,7 @@ export default function ProductCard({ product }: { product: Product }) {
             disabled={!variant}
             className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ink text-sm font-bold text-bone transition hover:bg-blood disabled:bg-smoke"
           >
-            <Plus size={16} /> {variant ? 'Agregar al carrito' : 'Agotado'}
+            {variant && <Plus size={16} />} {variant ? 'Agregar al carrito' : 'Agotado'}
           </button>
         </div>
       </div>

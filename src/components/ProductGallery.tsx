@@ -50,10 +50,12 @@ export default function ProductGallery({ name, images, art }: Props) {
         <div
           onScroll={onScroll}
           className="no-scrollbar -mx-4 flex snap-x snap-mandatory overflow-x-auto sm:mx-0 sm:rounded-3xl"
+          role="region"
+          aria-roledescription="carrusel"
           aria-label={`Fotos de ${name}`}
         >
           {slides.map((s, i) => (
-            <div key={s.key} className="aspect-[4/5] w-full shrink-0 snap-center" aria-label={`Vista ${i + 1} de ${slides.length}`}>
+            <div key={s.key} className="aspect-[4/5] w-full shrink-0 snap-center" role="group" aria-roledescription="diapositiva" aria-label={`Vista ${i + 1} de ${slides.length}`}>
               {slide(s, '100vw')}
             </div>
           ))}

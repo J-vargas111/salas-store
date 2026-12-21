@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronDown, Heart, Plus, Ruler } from 'lucide-react'
 import BottomSheet from '@/components/BottomSheet'
 import { useCart } from '@/context/CartContext'
@@ -27,7 +27,9 @@ export default function ProductInfo({ product }: { product: Product }) {
   const [liked, setLiked] = useState(false)
   const [guideOpen, setGuideOpen] = useState(false)
   const [highlight, setHighlight] = useState(false)
-  const sizesRef = useRef<HTMLFieldSetElement>(null)
+  const sizesRef = useRef<HTMLDivElement>(null)
+  const highlightTimer = useRef<number | undefined>(undefined)
+  const closeGuide = useCallback(() => setGuideOpen(false), [])
   const guide = sizeGuideFor(product.variants.map((v) => v.size))
   const off = discount(product.price, product.compare_at_price)
 
@@ -36,7 +38,10 @@ export default function ProductInfo({ product }: { product: Product }) {
   useEffect(() => {
     const classes = ['pb-[76px]', 'lg:pb-0']
     document.body.classList.add(...classes)
-    return () => document.body.classList.remove(...classes)
+    return () => {
+      document.body.classList.remove(...classes)
+      window.clearTimeout(highlightTimer.current)
+    }
   }, [])
 
   /** Agrega al carrito; si falta la talla, baja al selector y lo resalta. */
@@ -44,7 +49,8 @@ export default function ProductInfo({ product }: { product: Product }) {
     if (variant) return add(product, variant)
     sizesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     setHighlight(true)
-    window.setTimeout(() => setHighlight(false), 1600)
+    window.clearTimeout(highlightTimer.current)
+    highlightTimer.current = window.setTimeout(() => setHighlight(false), 1600)
   }
 
   const url = `${store.siteUrl}/producto/${product.slug}`
@@ -90,16 +96,18 @@ export default function ProductInfo({ product }: { product: Product }) {
       </p>
 
       {hasSizes && (
-        <fieldset
+        <div
           ref={sizesRef}
+          role="group"
+          aria-labelledby="talla-label"
           className={`-mx-3 mt-8 rounded-2xl px-3 py-3 transition ${highlight ? 'bg-blood/10 ring-2 ring-blood' : ''}`}
         >
           <div className="mb-3 flex items-center justify-between">
-            <legend className="text-sm font-bold">
+            <p id="talla-label" className="text-sm font-bold">
               Talla{variant && <span className="font-normal text-smoke"> · {variant.size}</span>}
-            </legend>
+            </p>
             {guide && (
-              <button type="button" onClick={() => setGuideOpen(true)} className="inline-flex items-center gap-1.5 text-sm font-semibold underline underline-offset-4 hover:text-blood">
+              <button type="button" onClick={() => setGuideOpen(true)} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline underline-offset-4 hover:text-blood">
                 <Ruler size={15} /> Guía de tallas
               </button>
             )}
@@ -125,7 +133,7 @@ export default function ProductInfo({ product }: { product: Product }) {
             ))}
           </div>
           {highlight && <p className="mt-3 text-sm font-bold text-blood" role="alert">Elige una talla para continuar</p>}
-        </fieldset>
+        </div>
       )}
 
       {variant && variant.stock <= 2 && (
@@ -151,7 +159,7 @@ export default function ProductInfo({ product }: { product: Product }) {
         </a>
       </div>
 
-      {variant && hasSizes && <p className="mt-3 text-xs text-smoke">SKU {variant.sku}</p>}
+      {variant && <p className="mt-3 text-xs text-smoke">SKU {variant.sku}</p>}
 
       <div className="mt-10 border-t border-ink/10">
         <p className="py-6 text-[15px] leading-relaxed text-smoke">{product.description}</p>
@@ -180,7 +188,7 @@ export default function ProductInfo({ product }: { product: Product }) {
       </div>
 
       {guideOpen && guide && (
-        <BottomSheet onClose={() => setGuideOpen(false)} title={<h2 className="font-display text-3xl">GUÍA DE TALLAS</h2>}>
+        <BottomSheet onClose={closeGuide} title={<h2 className="font-display text-3xl">GUÍA DE TALLAS</h2>}>
           <p className="mt-4 font-bold">{guide.title}</p>
           <p className="mt-1 text-sm text-smoke">{guide.note}</p>
           <div className="mt-5 overflow-x-auto">

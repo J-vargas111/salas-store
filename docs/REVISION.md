@@ -35,3 +35,26 @@ Rama: `fase/producto` (sobre `main` con la fase 2 ya integrada)
 7. En 390px: deslizar la galería (los puntos cambian), tocar "Elegir talla" en la barra fija (baja al selector) y bajar hasta el final: la barra no tapa el footer y el botón de WhatsApp queda encima de la barra.
 8. `/producto/no-existe` → 404.
 9. Elegir una talla, abrir un producto relacionado: la talla y la foto vuelven al inicio. Ir al inicio: en móvil ya no queda espacio extra al final de la página.
+
+## Reporte del revisor (agente `revisor`, ronda 1)
+
+```
+VEREDICTO: APROBADO
+
+BLOQUEANTES: ninguno.
+
+MENORES (todos corregidos después del reporte):
+- ProductInfo: <legend> dentro de un <div> (HTML inválido) → el selector ahora es role="group" con aria-labelledby.
+- ProductInfo: botón "Guía de tallas" de 20 px de alto en móvil → min-h-11 (44 px).
+- ProductInfo: setTimeout del resaltado sin limpiar → se guarda en un ref y se limpia antes de crear otro y al desmontar.
+- ProductInfo: SKU no aparecía en talla única → se muestra siempre que haya variante.
+- ProductCard: tarjeta agotada mostraba el ícono "+" con "Agotado" → se oculta el ícono.
+- ProductGallery: aria-label en <div> sin role → role="region" en el carrusel y role="group" en cada vista.
+- ProductInfo: onClose inline en BottomSheet → useCallback.
+
+VERIFICADO:
+- build: ok (41 páginas, 32 /producto/[slug] SSG) · lint: ok · decisiones cumplidas: sí
+- 404 en slug inexistente; link de WhatsApp con SITE_URL igual en servidor y cliente; cero errores de
+  consola/hidratación; 390px sin scroll horizontal, barra fija y WhatsApp sin choque, padding del body
+  correcto al navegar; 1440px sin scroll horizontal, galería y BottomSheet centrado.
+```
