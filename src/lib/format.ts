@@ -6,5 +6,5 @@ const cop = new Intl.NumberFormat('es-CO', {
 
 export const formatCOP = (value: number) => cop.format(value)
 
-export const discount = (price: number, oldPrice?: number) =>
-  oldPrice ? Math.round((1 - price / oldPrice) * 100) : 0
+export const discount = (price: number, compareAtPrice?: number) =>
+  compareAtPrice ? Math.round((1 - price / compareAtPrice) * 100) : 0

@@ -1,12 +1,15 @@
-import { CreditCard, RefreshCw, ShieldCheck, Truck } from 'lucide-react'
+import { CreditCard, RefreshCw, ShieldCheck, Truck, type LucideIcon } from 'lucide-react'
+import { benefits, type BenefitIcon } from '@/data/store'
 
-// TODO: confirmar condiciones reales con el cliente.
-const items = [
-  { icon: Truck, title: 'Envíos a todo el país', text: 'Despachamos a cualquier ciudad de Colombia.' },
-  { icon: CreditCard, title: 'Paga como quieras', text: 'Tarjeta, PSE, Nequi o contra entrega.' },
-  { icon: RefreshCw, title: 'Cambios fáciles', text: '¿No te quedó? Lo cambiamos sin complicaciones.' },
-  { icon: ShieldCheck, title: 'Compra segura', text: 'Tus datos y tu pago siempre protegidos.' },
-]
+// TODO: confirmar condiciones reales con el cliente (textos en data/store.ts).
+const icons: Record<BenefitIcon, LucideIcon> = {
+  truck: Truck,
+  card: CreditCard,
+  refresh: RefreshCw,
+  shield: ShieldCheck,
+}
+
+const items = benefits.map((b) => ({ ...b, icon: icons[b.icon] }))
 
 export default function Benefits() {
   return (

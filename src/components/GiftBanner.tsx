@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import ProductArt from './ProductArt'
+import ProductArt from '@/components/ProductArt'
 
 export default function GiftBanner() {
   return (

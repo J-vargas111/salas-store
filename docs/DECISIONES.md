@@ -1,0 +1,27 @@
+# Decisiones
+
+Una línea por decisión, con la fecha.
+
+## Fase 1 — Base (grilling del 2026-12-21)
+- 2026-12-21 · Se migra a Next.js en el mismo repo (rama `fase/base-nextjs`), con las rutas en `src/app/`; se eliminan Vite, `index.html`, `main.tsx` y `App.tsx`.
+- 2026-12-21 · Se usa la última versión estable de Next.js (16.5.3). TypeScript 7 funcionó con Next sin problemas, así que se mantiene `typescript ~7.0.2`.
+- 2026-12-21 · Se mantiene oxlint como `npm run lint` (no ESLint), con los plugins `react`, `typescript`, `oxc` y `nextjs`.
+- 2026-12-21 · El plugin `jsx-a11y` de oxlint se activa en la fase 6 (accesibilidad): hoy marca avisos en los fondos clicables del menú y del carrito.
+- 2026-12-21 · Las fuentes Anton y Manrope se cargan con `next/font/google` (se quitan los paquetes `@fontsource`).
+- 2026-12-21 · Las categorías del navbar, el footer y la portada enlazan a `/categoria/[slug]`; en fase 1 esa página es básica (título + grilla). Las pestañas de la grilla de la portada siguen filtrando en la misma página.
+- 2026-12-21 · Los tipos usan snake_case y la forma de las tablas de Supabase: `Category`, `Product` (con `category_id`, `compare_at_price`, `is_active`, `created_at`), `Variant` y `ProductImage`.
+- 2026-12-21 · `color` del producto es el nombre del color (para filtros). La ilustración temporal queda aparte en `art: { kind, color, bg }` y se borra cuando lleguen las fotos.
+- 2026-12-21 · Precios como enteros en COP. Ids de ejemplo como texto (`p1`, `c1`); slugs sin tildes.
+- 2026-12-21 · Los productos sin talla tienen una sola variante con `size: 'Única'`.
+- 2026-12-21 · `CartItem` guarda una copia del producto (`variant_id`, `product_id`, `slug`, `name`, `price`, `size`, `image`, `art`, `qty`), lista para localStorage (fase 4) y `order_items` (fase 7).
+- 2026-12-21 · Páginas como Server Components que llaman a `src/lib/catalog.ts`; solo lo interactivo es cliente (navbar, carrito, tarjeta, pestañas, newsletter). Rutas dinámicas estáticas con `generateStaticParams`.
+- 2026-12-21 · `src/data/store.ts` centraliza contacto, redes, ciudad, envío gratis, medios de pago, mensajes de la barra de anuncios, beneficios y enlaces del footer. Los textos largos del Hero y de BrandStory se quedan en su componente hasta tener los textos del cliente.
+- 2026-12-21 · La tarjeta de producto no enlaza a ningún lado hasta la fase 3 (cuando exista `/producto/[slug]`).
+- 2026-12-21 · Los enlaces del footer a páginas de la fase 5 apuntan a `#` por ahora.
+- 2026-12-21 · Fase 1 incluye: plan de 7 fases en CLAUDE.md, `docs/ESQUEMA.md` y este archivo.
+
+## Fase 1 — Ajustes de la revisión (2026-12-21)
+- 2026-12-21 · En móvil, el botón "+" de la tarjeta abre un selector de talla (bottom sheet, `components/SizeSheet.tsx`) si el producto tiene tallas; con talla única agrega directo. En el sheet no hay talla preseleccionada: el botón dice "Selecciona una talla" hasta elegir una.
+- 2026-12-21 · La columna "Tienda" del footer se arma con `getCategories()`; `footerColumns` en `store.ts` solo tiene Ayuda y Empresa.
+- 2026-12-21 · Todos los imports internos usan el alias `@/` (apunta a `src/`).
+- 2026-12-21 · La tarjeta de producto usa `next/image` para las fotos reales. Cuando las fotos vengan de un dominio externo (ej. Supabase Storage), hay que agregarlo en `images.remotePatterns` de `next.config.ts`.

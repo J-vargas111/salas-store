@@ -1,15 +1,17 @@
+'use client'
+
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { Menu, Search, ShoppingBag, User, X } from 'lucide-react'
-import Logo from './Logo'
-import { categories } from '../data/categories'
-import { useCart } from '../context/CartContext'
-import type { CategoryId } from '../types'
+import Logo from '@/components/Logo'
+import { useCart } from '@/context/CartContext'
+import type { Category } from '@/types'
 
 interface Props {
-  onCategory: (id: CategoryId | 'todo') => void
+  categories: Category[]
 }
 
-export default function Navbar({ onCategory }: Props) {
+export default function Navbar({ categories }: Props) {
   const { count, open } = useCart()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -24,12 +26,6 @@ export default function Navbar({ onCategory }: Props) {
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
   }, [menuOpen])
-
-  const go = (id: CategoryId | 'todo') => {
-    onCategory(id)
-    setMenuOpen(false)
-    document.getElementById('productos')?.scrollIntoView({ behavior: 'smooth' })
-  }
 
   return (
     <header
@@ -52,16 +48,16 @@ export default function Navbar({ onCategory }: Props) {
         <ul className="hidden items-center gap-8 lg:flex">
           {categories.map((c) => (
             <li key={c.id}>
-              <button
-                onClick={() => go(c.id)}
+              <Link
+                href={`/categoria/${c.slug}`}
                 className="relative py-2 text-[15px] font-semibold after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-blood after:transition-transform hover:after:scale-x-100"
               >
                 {c.name}
-              </button>
+              </Link>
             </li>
           ))}
           <li>
-            <a href="#ofertas" className="text-[15px] font-bold text-blood">Ofertas</a>
+            <Link href="/#ofertas" className="text-[15px] font-bold text-blood">Ofertas</Link>
           </li>
         </ul>
 
@@ -110,16 +106,20 @@ export default function Navbar({ onCategory }: Props) {
           <ul className="flex-1 px-5 pt-4">
             {categories.map((c, i) => (
               <li key={c.id} className="border-b border-bone/10">
-                <button onClick={() => go(c.id)} className="flex w-full items-baseline justify-between py-4 text-left">
+                <Link
+                  href={`/categoria/${c.slug}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex w-full items-baseline justify-between py-4 text-left"
+                >
                   <span className="font-display text-4xl tracking-wide">{c.name.toUpperCase()}</span>
                   <span className="text-xs text-bone/50">0{i + 1}</span>
-                </button>
+                </Link>
               </li>
             ))}
             <li>
-              <a href="#ofertas" onClick={() => setMenuOpen(false)} className="block py-4 font-display text-4xl tracking-wide text-blood">
+              <Link href="/#ofertas" onClick={() => setMenuOpen(false)} className="block py-4 font-display text-4xl tracking-wide text-blood">
                 OFERTAS
-              </a>
+              </Link>
             </li>
           </ul>
           <p className="px-5 pb-8 text-sm text-bone/60">Moda masculina · Envíos a todo el país</p>

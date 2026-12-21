@@ -1,11 +1,7 @@
-import { formatCOP } from '../lib/format'
-import { store } from '../data/store'
+import { formatCOP } from '@/lib/format'
+import { announcements, store } from '@/data/store'
 
-const messages = [
-  `Envío gratis en compras desde ${formatCOP(store.freeShippingFrom)}`,
-  'Pago contra entrega en las principales ciudades',
-  'Cambios fáciles · Compra 100% segura',
-]
+const messages = announcements.map((m) => m.replace('{freeShipping}', formatCOP(store.freeShippingFrom)))
 
 export default function AnnouncementBar() {
   return (

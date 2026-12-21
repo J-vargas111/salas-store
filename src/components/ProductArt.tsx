@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
-import type { ArtKind } from '../types'
+import type { ArtKind } from '@/types'
 
 /**
  * Ilustraciones vectoriales temporales para la demo.
- * Cuando el cliente entregue fotos, se reemplaza por <img src={product.image} />.
+ * Cuando el cliente entregue fotos, se usa `product.images` en su lugar.
  */
 interface Props {
   kind: ArtKind
@@ -14,6 +14,10 @@ interface Props {
 const shade = 'rgba(0,0,0,.18)'
 const light = 'rgba(255,255,255,.22)'
 const line = 'rgba(0,0,0,.28)'
+
+// Redondea a 2 decimales: Math.sin/cos pueden variar en el último decimal entre
+// el servidor y el navegador, y eso rompe la hidratación de React.
+const round = (n: number) => Math.round(n * 100) / 100
 
 export default function ProductArt({ kind, color, className = '' }: Props) {
   return (
@@ -105,10 +109,10 @@ const shapes: Record<ArtKind, (c: string) => ReactNode> = {
         return (
           <line
             key={i}
-            x1={100 + Math.sin(a) * 34}
-            y1={100 - Math.cos(a) * 34}
-            x2={100 + Math.sin(a) * (i % 3 === 0 ? 26 : 30)}
-            y2={100 - Math.cos(a) * (i % 3 === 0 ? 26 : 30)}
+            x1={round(100 + Math.sin(a) * 34)}
+            y1={round(100 - Math.cos(a) * 34)}
+            x2={round(100 + Math.sin(a) * (i % 3 === 0 ? 26 : 30))}
+            y2={round(100 - Math.cos(a) * (i % 3 === 0 ? 26 : 30))}
             stroke={c}
             strokeWidth={i % 3 === 0 ? 3 : 1.5}
           />
@@ -132,7 +136,7 @@ const shapes: Record<ArtKind, (c: string) => ReactNode> = {
       <rect x="56" y="68" width="88" height="96" rx="8" fill="rgba(255,255,255,.08)" />
       <rect x="58" y="70" width="14" height="90" rx="6" fill="rgba(255,255,255,.22)" />
       <rect x="70" y="100" width="60" height="38" fill="#f2ede4" />
-      <text x="100" y="121" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="15" fill="#111">SALAS</text>
+      <text x="100" y="121" textAnchor="middle" style={{ fontFamily: 'var(--font-display)' }} fontSize="15" fill="#111">SALAS</text>
       <rect x="86" y="127" width="28" height="2" fill="#e3311d" />
     </g>
   ),
@@ -144,7 +148,7 @@ const shapes: Record<ArtKind, (c: string) => ReactNode> = {
       <path d="M30 112 L170 112 Q196 116 196 128 Q170 140 110 138 L30 128 Z" fill={shade} />
       <circle cx="104" cy="40" r="6" fill={c} />
       <rect x="84" y="74" width="40" height="22" rx="2" fill="#f2ede4" />
-      <text x="104" y="91" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="15" fill="#111">S</text>
+      <text x="104" y="91" textAnchor="middle" style={{ fontFamily: 'var(--font-display)' }} fontSize="15" fill="#111">S</text>
       <path d="M48 104 Q52 70 80 54" stroke={light} strokeWidth="6" fill="none" strokeLinecap="round" />
     </g>
   ),

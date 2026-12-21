@@ -1,11 +1,11 @@
+import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import ProductArt from './ProductArt'
-import SectionTitle from './SectionTitle'
-import { categories } from '../data/categories'
-import type { CategoryId } from '../types'
+import ProductArt from '@/components/ProductArt'
+import SectionTitle from '@/components/SectionTitle'
+import type { Category } from '@/types'
 
 interface Props {
-  onCategory: (id: CategoryId) => void
+  categories: Category[]
 }
 
 // Layout bento: la primera categoría ocupa más espacio en escritorio.
@@ -17,23 +17,18 @@ const spans = [
   'lg:col-span-1',
 ]
 
-export default function Categories({ onCategory }: Props) {
-  const choose = (id: CategoryId) => {
-    onCategory(id)
-    document.getElementById('productos')?.scrollIntoView({ behavior: 'smooth' })
-  }
-
+export default function Categories({ categories }: Props) {
   return (
     <section id="categorias" className="mx-auto max-w-[1320px] px-4 py-20 sm:px-6 lg:py-28">
       <SectionTitle kicker="Explora por categoría" title={<>TODO LO QUE<br />NECESITAS</>} />
       <div className="grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[260px] lg:grid-cols-4">
         {categories.map((c, i) => {
-          const dark = ['#1b1b1b', '#2f3b35', '#e3311d'].includes(c.bg)
+          const dark = ['#1b1b1b', '#2f3b35', '#e3311d'].includes(c.art.bg)
           return (
-            <button
+            <Link
               key={c.id}
-              onClick={() => choose(c.id)}
-              style={{ backgroundColor: c.bg }}
+              href={`/categoria/${c.slug}`}
+              style={{ backgroundColor: c.art.bg }}
               className={`group relative overflow-hidden rounded-3xl p-6 text-left ${spans[i]}`}
             >
               <div className={`relative z-10 ${dark ? 'text-bone' : 'text-ink'}`}>
@@ -43,8 +38,8 @@ export default function Categories({ onCategory }: Props) {
                 <p className={`mt-2 max-w-[18ch] text-sm ${dark ? 'text-bone/70' : 'text-ink/60'}`}>{c.tagline}</p>
               </div>
               <ProductArt
-                kind={c.art}
-                color={c.color}
+                kind={c.art.kind}
+                color={c.art.color}
                 className={`absolute transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 ${
                   i === 0 ? '-bottom-6 -right-8 w-[52%] lg:-right-10 lg:w-[64%]' : '-bottom-4 -right-4 w-[58%]'
                 }`}
@@ -56,7 +51,7 @@ export default function Categories({ onCategory }: Props) {
               >
                 <ArrowUpRight size={18} />
               </span>
-            </button>
+            </Link>
           )
         })}
       </div>
