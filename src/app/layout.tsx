@@ -28,7 +28,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const categories = await getCategories()
 
   return (
-    <html lang="es-CO" className={`${anton.variable} ${manrope.variable}`}>
+    // suppressHydrationWarning: algunas extensiones del navegador agregan atributos a <html>.
+    <html lang="es-CO" className={`${anton.variable} ${manrope.variable}`} suppressHydrationWarning>
       <body>
         <CartProvider>
           <AnnouncementBar />

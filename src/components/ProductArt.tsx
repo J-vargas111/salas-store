@@ -15,6 +15,10 @@ const shade = 'rgba(0,0,0,.18)'
 const light = 'rgba(255,255,255,.22)'
 const line = 'rgba(0,0,0,.28)'
 
+// Redondea a 2 decimales: Math.sin/cos pueden variar en el último decimal entre
+// el servidor y el navegador, y eso rompe la hidratación de React.
+const round = (n: number) => Math.round(n * 100) / 100
+
 export default function ProductArt({ kind, color, className = '' }: Props) {
   return (
     <svg viewBox="0 0 200 200" className={className} role="img" aria-hidden="true">
@@ -105,10 +109,10 @@ const shapes: Record<ArtKind, (c: string) => ReactNode> = {
         return (
           <line
             key={i}
-            x1={100 + Math.sin(a) * 34}
-            y1={100 - Math.cos(a) * 34}
-            x2={100 + Math.sin(a) * (i % 3 === 0 ? 26 : 30)}
-            y2={100 - Math.cos(a) * (i % 3 === 0 ? 26 : 30)}
+            x1={round(100 + Math.sin(a) * 34)}
+            y1={round(100 - Math.cos(a) * 34)}
+            x2={round(100 + Math.sin(a) * (i % 3 === 0 ? 26 : 30))}
+            y2={round(100 - Math.cos(a) * (i % 3 === 0 ? 26 : 30))}
             stroke={c}
             strokeWidth={i % 3 === 0 ? 3 : 1.5}
           />
