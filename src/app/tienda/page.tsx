@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Catalog from '@/components/Catalog'
 import { getFacets, getProducts } from '@/lib/catalog'
 import { parseFilters, type SearchParams } from '@/lib/catalog-params'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Tienda',
   description: 'Todo el catálogo de Salas Store: ropa, zapatos, relojes, lociones y accesorios.',
-}
+  path: '/tienda',
+})
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const filters = parseFilters(await searchParams)

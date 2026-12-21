@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
 import ContentPage from '@/components/ContentPage'
@@ -6,10 +7,11 @@ import { faq } from '@/data/content'
 import { whatsappLink } from '@/data/store'
 import { fillStoreText } from '@/lib/store-text'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Preguntas frecuentes',
   description: 'Respuestas sobre pedidos, envíos, pagos, cambios y tallas.',
-}
+  path: '/preguntas-frecuentes',
+})
 
 export default function FaqPage() {
   return (

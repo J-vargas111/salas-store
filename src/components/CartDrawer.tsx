@@ -1,29 +1,30 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useRef } from 'react'
 import Link from 'next/link'
 import { ShoppingBag, X } from 'lucide-react'
 import CartLine from '@/components/CartLine'
 import { useCart } from '@/context/CartContext'
 import { formatCOP } from '@/lib/format'
 import { store } from '@/data/store'
+import { useModal } from '@/lib/use-modal'
 
 export default function CartDrawer() {
   const { items, isOpen, close, total, count } = useCart()
   const missing = Math.max(0, store.freeShippingFrom - total)
   const progress = Math.min(100, (total / store.freeShippingFrom) * 100)
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [close])
+  const panel = useRef<HTMLElement>(null)
+  useModal(panel, isOpen, close)
 
   return (
-    <div className={`fixed inset-0 z-50 ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} aria-hidden={!isOpen}>
-      <div className={`absolute inset-0 bg-ink/50 transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0'}`} onClick={close} />
+    // inert: cerrado no se puede enfocar ni lo leen los lectores de pantalla.
+    <div className={`fixed inset-0 z-50 ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} inert={!isOpen}>
+      <div className={`absolute inset-0 bg-ink/50 transition-opacity duration-300 ${isOpen ? 'opacity-100' : 'opacity-0'}`} onClick={close} aria-hidden="true" />
       <aside
+        ref={panel}
         role="dialog"
+        aria-modal="true"
         aria-label="Carrito de compras"
         className={`absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-bone transition-transform duration-300 ${
           isOpen ? 'translate-x-0' : 'translate-x-full'

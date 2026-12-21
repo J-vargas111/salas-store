@@ -1,55 +1,65 @@
-# Revisión — Fase 5: Páginas restantes
+# Revisión — Fase 6: Pulido
 
-Rama: `fase/paginas` (sale de `desarrollo`). Modo autónomo: decisiones marcadas `[AUTÓNOMA]` en `docs/DECISIONES.md`.
+Rama: `fase/pulido` (sale de `desarrollo`). Modo autónomo: las decisiones están marcadas `[AUTÓNOMA]` en `docs/DECISIONES.md`, sección "Fase 6".
 
 ## Qué se hizo
-- Páginas de ayuda y legales con una plantilla común (`ContentPage`): `/envios`, `/cambios-y-devoluciones`, `/preguntas-frecuentes` (acordeones), `/guia-de-tallas`, `/terminos` y `/privacidad`. Los textos largos están en `src/data/content.ts` y toman envío, plazos, pagos y contacto de `store.ts` mediante marcadores.
-- Términos y privacidad son plantillas de ejemplo (Ley 1480 de 2011 y Ley 1581 de 2012) con un aviso visible. Envíos y cambios llevan un aviso de "condiciones de ejemplo".
-- `/nosotros` (encabezado propio, `BrandStory` y `Benefits`) y `/contacto` (canales y un formulario que abre WhatsApp con el mensaje).
-- Favoritos reales en `localStorage`: el corazón funciona en la tarjeta y en la página de producto, el navbar muestra un contador y existe `/favoritos`. `/cuenta` y `/cuenta/registro` son solo interfaz: validan y avisan que es una demo.
-- Página 404 propia con buscador y categorías. Los links del footer y del menú móvil quedaron conectados.
+- **SEO**:
+  - Cada página indexable tiene URL canónica y Open Graph propio (`pageMetadata` en `src/lib/seo.ts`). En `/tienda` y en las categorías, la canónica apunta a la ruta sin filtros.
+  - Se generan con código la imagen para redes (1200×630), el ícono de iPhone y el `manifest`.
+  - Se agregan `sitemap.xml` (47 URLs) y `robots.txt`.
+- **JSON-LD**:
+  - Portada: `ClothingStore` y `WebSite` con búsqueda.
+  - Producto: `Product` con `Offer` en COP y disponibilidad según stock, más `BreadcrumbList`.
+  - Categoría: `BreadcrumbList`.
+- **Accesibilidad**:
+  - Un hook común, `useModal`, controla carrito, menú, buscador y bottom sheet: cierre con Escape, foco atrapado y foco devuelto al botón que abrió el panel.
+  - Los paneles cerrados quedan `inert`.
+  - Se agregan el link "Saltar al contenido" y `aria-expanded` en el menú.
+  - Se activa el plugin `jsx-a11y` en oxlint.
+- **Animaciones**: aparición al hacer scroll en títulos, tarjetas y categorías, solo con CSS. Respeta `prefers-reduced-motion`.
+- **Errores y rendimiento**: página de error propia. Medición en 390px con CPU 4x más lenta: LCP ~0,5 s, CLS 0 y ~170 KB de JS comprimido. No hubo que optimizar nada.
 
 ## Archivos tocados
-- Nuevos:
-  - `src/app/{nosotros,contacto,envios,cambios-y-devoluciones,preguntas-frecuentes,terminos,privacidad,guia-de-tallas,favoritos,cuenta,cuenta/registro}/page.tsx` y `src/app/not-found.tsx`.
-  - Componentes: `ContentPage`, `SizeGuideTable`, `FavoriteButton`, `FavoritesView`, `FormField`, `ContactForm` y `AuthForm`.
-  - `src/data/content.ts`, `src/lib/store-text.ts` y `src/lib/favorites.ts`.
-- Modificados:
-  - `src/data/store.ts`: correo, horario, razón social, NIT, `deliveryTime`, `returnDays` y links del footer.
-  - `Navbar.tsx`, `ProductCard.tsx` y `ProductInfo.tsx` (estos dos usan ahora `FavoriteButton`, y `ProductInfo` además `SizeGuideTable` y `fillStoreText`).
-  - Docs: `CLAUDE.md`, `README.md`, `docs/DECISIONES.md` y `docs/PENDIENTES-CLIENTE.md`.
+- **Nuevos**:
+  - `src/lib/seo.ts`, `src/lib/use-modal.ts` y `src/components/JsonLd.tsx`.
+  - En `src/app/`: `sitemap.ts`, `robots.ts`, `manifest.ts`, `opengraph-image.tsx`, `apple-icon.tsx` y `error.tsx`.
+  - `src/app/icon.svg`, que antes era `public/favicon.svg`.
+- **Modificados**:
+  - `layout.tsx` (`metadataBase`, Open Graph base y link de salto) y `page.tsx`.
+  - Las páginas de tienda, categoría, producto, ayuda y legales (`pageMetadata`).
+  - Los componentes `CartDrawer`, `Navbar`, `SearchOverlay`, `BottomSheet`, `FilterPanel`, `ProductCard`, `SectionTitle` y `Categories`.
+  - `globals.css` (utilidad `reveal`), `.oxlintrc.json` y `store.ts` (`shippingCoverage`).
+  - Los docs.
 
 ## Decisiones y dudas abiertas
-- Todas están en `docs/DECISIONES.md`, sección "Fase 5".
-- Corrección de paso: los medios de pago ya no salen en minúscula ("PSE, Nequi" en lugar de "pse, nequi"). Esto también arregla la página de producto.
-- Dudas para el cliente: textos legales (deben pasar por un abogado), plazos de envío y cambios, correo, horario, razón social y NIT. Todo está en `PENDIENTES-CLIENTE.md`.
+- Las decisiones están en `docs/DECISIONES.md`, sección "Fase 6".
+- Se apagó la regla `prefer-tag-over-role` de oxlint; el motivo está anotado.
+- No se tocaron el deploy de producción, el dominio, las variables de Vercel ni Search Console. Quedan en `PENDIENTES-CLIENTE.md`, §7.
+- Se aceptan dos menores: la imagen OG de las páginas con Open Graph propio no lleva el hash de versión, y no existe `/favicon.ico`. Este último se agrega cuando llegue el logo.
 
 ## Cómo probarlo
-1. `npm run build && npm run start`.
-2. Footer: abrir cada link de Ayuda y Empresa.
-3. Tocar el corazón de 2 productos en `/tienda`. El contador del navbar sube. En `/favoritos` aparecen los 2, también después de recargar. Quitar uno desde ahí.
-4. `/contacto`: enviar vacío muestra los errores. Con datos, abre WhatsApp con el mensaje.
-5. `/cuenta/registro`: enviar vacío muestra 4 errores. Con datos, muestra el aviso de demostración.
-6. `/cualquier-cosa`: aparece la 404. Buscar "reloj" lleva a `/tienda?q=reloj`.
-7. Revisar todo en 390px y en 1440px.
+1. Correr `npm run build && npm run start`.
+2. Abrir `/sitemap.xml`, `/robots.txt`, `/opengraph-image` y `/manifest.webmanifest`.
+3. Ver el código fuente de un producto: tiene `canonical`, `og:*` y un `<script type="application/ld+json">` con `Product`. Se puede validar en https://search.google.com/test/rich-results cuando haya URL pública.
+4. Teclado en la portada:
+   - El primer Tab muestra "Saltar al contenido".
+   - Al abrir el carrito con Enter, el foco queda dentro; Tab no sale del panel y Escape lo cierra y devuelve el foco.
+   - Repetir con el menú en 390px y con el buscador.
+5. Hacer scroll en `/tienda`: las tarjetas aparecen suavemente. Con "reducir movimiento" del sistema activado no hay animación.
 
-Verificado con Chrome headless (1440 y 390): 12 páginas responden 200 con un solo `h1`, sin desborde horizontal y sin marcadores sin llenar. También se probaron el `noindex`, la 404 (estado y buscador), el flujo de favoritos, los formularios, el footer sin `#`, el menú móvil, los objetivos táctiles de 44px o más y la consola sin errores.
-
-## Reporte del revisor (ronda 1)
+## Reporte del revisor (ronda 2)
 ```
 VEREDICTO: APROBADO
 
 BLOQUEANTES: Ninguno.
+(Ronda 1: CAMBIOS REQUERIDOS por 1 bloqueante, apple-icon sin enlazar. Se corrigió moviendo el favicon a
+app/icon.svg; Next enlaza ahora icon, apple-touch-icon y manifest en todas las páginas.)
 
-MENORES (todos corregidos después del reporte):
-- Envíos y cambios mostraban políticas inventadas como reales → aviso "Condiciones de ejemplo" (flag `sample`).
-- "30 días" y "2 a 5 días hábiles" repetidos → marcadores {returnDays} y {deliveryTime} desde store.ts.
-- aria-label "Favoritos, 1 productos" → concordancia en singular.
-- FAQ nombraba páginas sin enlazarlas → links en las respuestas.
-- Privacidad decía que se recolectan los favoritos (hoy solo están en el navegador) → quitado.
+MENORES:
+- /favicon.ico responde 404 (solo afecta a lectores RSS y rastreadores viejos). Anotado en PENDIENTES §7.
+- og:image sin hash en las páginas con openGraph propio. Aceptado en la ronda 1.
 
-VERIFICADO: build ok (55 páginas) · lint ok · decisiones cumplidas · 12 rutas 200 · 404 propia en rutas,
-productos y categorías inexistentes · noindex en favoritos y cuenta · footer sin '#' · favoritos con
-localStorage sin errores de hidratación · 390px sin scroll horizontal · objetivos ≥44px · cuenta no
-simula login · contacto abre WhatsApp · tablas con caption y scope · datos solo desde catalog.ts/store.ts.
+VERIFICADO: build ok (61 páginas) · lint ok · decisiones cumplidas · apple-touch-icon, icon y manifest en 9
+rutas · recursos 200 · link de salto de 48 px con foco en #contenido · shippingCoverage desde store.ts ·
+seller en línea en el JSON-LD · sin regresiones.
 ```

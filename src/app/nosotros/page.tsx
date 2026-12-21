@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import Benefits from '@/components/Benefits'
 import BrandStory from '@/components/BrandStory'
 import { store } from '@/data/store'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Nosotros',
   description: `Conoce la historia de ${store.name}. ${store.description}`,
-}
+  path: '/nosotros',
+})
 
 export default function AboutPage() {
   return (

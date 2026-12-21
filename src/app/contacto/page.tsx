@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { AtSign, Clock, Mail, MapPin, MessageCircle, type LucideIcon } from 'lucide-react'
 import ContactForm from '@/components/ContactForm'
 import { store, whatsappLink } from '@/data/store'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Contacto',
   description: `Escríbenos por WhatsApp, Instagram o correo. Atendemos ${store.schedule.toLowerCase()}.`,
-}
+  path: '/contacto',
+})
 
 const channels: { icon: LucideIcon; label: string; value: string; href?: string }[] = [
   { icon: MessageCircle, label: 'WhatsApp', value: store.whatsappLabel, href: whatsappLink(store.whatsappGreeting) },
