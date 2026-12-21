@@ -27,3 +27,79 @@ Registro de cada fase integrada a `desarrollo`. En modo autónomo se agrega una 
   - 404 con buscador GET y categorías.
   - `noindex` en favoritos y cuenta.
 - **Preview**: Vercel genera uno por rama (`fase/paginas`). No tengo acceso al panel para confirmar el link.
+
+## Fase 6 — Pulido (modo autónomo)
+- **Rama**: `fase/pulido` → `desarrollo` (merge `3ad5e31`).
+- **Veredicto del revisor**:
+  - Ronda 1: CAMBIOS REQUERIDOS. Un bloqueante: el apple-icon no estaba enlazado. Se corrigió pasando el favicon a `app/icon.svg`.
+  - Ronda 2: APROBADO.
+  - Menores corregidos: link de salto sin relleno, texto de envíos movido a `store.ts` y `seller` del JSON-LD.
+  - Menores aceptados: OG sin hash y falta `/favicon.ico`.
+- **Decisiones `[AUTÓNOMA]`**:
+  - `metadataBase`, canónicas (sin filtros en catálogo) y Open Graph por página.
+  - Imagen OG, apple-icon y manifest generados con código.
+  - Sitemap sin páginas privadas. `robots.txt` sin bloqueos, para que Google lea los `noindex`.
+  - JSON-LD de tienda, sitio, producto y migas.
+  - `useModal` común. Paneles cerrados con `inert`. Link de salto. `jsx-a11y` activo (sin `prefer-tag-over-role`).
+  - Animación de aparición solo con CSS.
+  - Página de error.
+  - Rendimiento medido: no hizo falta optimizar.
+- **Preview**: Vercel genera uno por rama (`fase/pulido` y `desarrollo`). No tengo acceso al panel para confirmar los links.
+
+---
+
+# Resumen final del modo autónomo (2026-12-21)
+
+## Fases completadas
+| Fase | Rama | Merge en `desarrollo` | Revisor |
+|---|---|---|---|
+| 3. Producto | `fase/producto` | `bc97e1f` | APROBADO |
+| 4. Compra | `fase/compra` | `1ab73cb` | APROBADO en ronda 2 |
+| 5. Páginas restantes | `fase/paginas` | `7ed2fa1` | APROBADO en ronda 1 |
+| 6. Pulido | `fase/pulido` | `3ad5e31` | APROBADO en ronda 2 |
+
+`main` no se tocó: sigue siendo la última versión aprobada por Juan Camilo. Para revisar todo lo nuevo: `git diff main...desarrollo`.
+
+## Decisiones `[AUTÓNOMA]` (detalle completo en `docs/DECISIONES.md`)
+- **Fase 4, compra**:
+  - Carrito en `localStorage`, con tope de stock y sincronizado entre pestañas.
+  - `/carrito` con envío gratis o $12.000 fijos.
+  - Checkout de 3 bloques (contacto con documento, envío con departamentos, pago) con validación en español y aviso de demo.
+  - Confirmación con número `SS-…` y pedido completo por WhatsApp.
+  - `noindex` en las páginas de compra. WhatsApp flotante oculto en ellas.
+  - Teclado numérico solo para CC o NIT.
+- **Fase 5, páginas**:
+  - Rutas en español, más `/guia-de-tallas`.
+  - Textos largos en `data/content.ts`, con marcadores que salen de `store.ts`.
+  - Términos y privacidad como plantillas con aviso visible. Envíos y cambios con aviso de "condiciones de ejemplo".
+  - Contacto que abre WhatsApp.
+  - Favoritos en `localStorage`, con contador en el navbar.
+  - Cuenta solo interfaz, sin simular el inicio de sesión.
+  - 404 con buscador y categorías.
+  - `noindex` en favoritos y cuenta.
+- **Fase 6, pulido**:
+  - Canónicas y Open Graph por página. Imagen OG, apple-icon y manifest generados.
+  - Sitemap y robots. JSON-LD.
+  - `useModal` con foco atrapado y Escape. Paneles cerrados con `inert`. Link de salto. `jsx-a11y`.
+  - Animación de aparición con CSS. Página de error.
+
+## Pendientes del cliente (detalle en `docs/PENDIENTES-CLIENTE.md`)
+- **Datos de la tienda** (`store.ts`): WhatsApp, Instagram, correo, horario, ciudad, razón social y NIT, envío gratis, costo de envío, tiempo de entrega, días de cambio y medios de pago.
+- **Catálogo real**: productos, tallas y stock, fotos y guías de tallas con medidas reales.
+- **Marca**: logo en SVG, historia de la marca, textos del hero y de beneficios.
+- **Promesas comerciales por confirmar**: descuentos, envío gratis, contra entrega, plazos y "compra segura".
+- **Textos legales**: términos y privacidad deben pasar por un abogado. Las políticas de envíos y cambios debe confirmarlas el cliente.
+
+## Lo que falta para producción
+1. Que Juan Camilo revise `desarrollo` (previews de Vercel por rama) y apruebe el merge a `main`.
+2. Deploy de producción en Vercel desde `main`, con el dominio definitivo y su DNS.
+3. Variable `NEXT_PUBLIC_SITE_URL` en Vercel. De ella dependen la canónica, el sitemap, Open Graph y el JSON-LD.
+4. Verificar el dominio en Google Search Console y enviar el sitemap.
+5. Cambiar los datos de ejemplo por los reales (ver los pendientes del cliente).
+6. **Fase 7 (Supabase)**, que necesita cuentas, claves y decisiones de negocio:
+   - productos, pedidos y auth reales;
+   - panel de administración;
+   - pasarela de pago (Wompi, Mercado Pago o ePayco);
+   - servicio de newsletter.
+
+El modo autónomo termina aquí, como indica CLAUDE.md. No se arranca la fase 7.
