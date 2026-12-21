@@ -5,6 +5,7 @@ import JsonLd from '@/components/JsonLd'
 import { getCategories, getCategoryBySlug, getFacets, getProducts } from '@/lib/catalog'
 import { parseFilters, type SearchParams } from '@/lib/catalog-params'
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/seo'
+import { store } from '@/data/store'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -21,7 +22,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const category = await getCategoryBySlug(slug)
-  return category ? pageMetadata({ title: category.name, description: `${category.name} para hombre: ${category.tagline.toLowerCase()}. Envíos a todo Colombia.`, path: `/categoria/${category.slug}` }) : {}
+  return category ? pageMetadata({ title: category.name, description: `${category.name} para hombre: ${category.tagline.toLowerCase()}. ${store.shippingCoverage}`, path: `/categoria/${category.slug}` }) : {}
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {

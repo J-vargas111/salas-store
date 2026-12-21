@@ -15,6 +15,8 @@ export const store = {
   instagramUrl: 'https://instagram.com/salasstore',
   email: 'hola@salasstore.example',
   city: 'Colombia',
+  /** Frase corta de cobertura de envíos (descripciones de categorías para buscadores). */
+  shippingCoverage: 'Envíos a todo Colombia.',
   schedule: 'Lunes a sábado, 9:00 a. m. a 7:00 p. m.',
   /** Datos legales para términos y privacidad. Razón social y NIT de ejemplo. */
   legalName: 'Salas Store S.A.S.',

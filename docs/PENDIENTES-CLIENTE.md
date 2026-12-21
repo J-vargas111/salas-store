@@ -57,6 +57,6 @@ Las páginas ya existen con textos de ejemplo. Los valores de envío, pagos y co
 - [ ] Dominio definitivo y su configuración en Vercel (DNS).
 - [ ] Variable de entorno `NEXT_PUBLIC_SITE_URL` en Vercel con el dominio final. Sin ella, se usa el dominio de producción de Vercel y, en local, `https://salasstore.example`. De este valor dependen las URLs canónicas, el sitemap, `robots.txt`, Open Graph y el JSON-LD.
 - [ ] Verificar el dominio en Google Search Console y enviar `/sitemap.xml`.
-- [ ] Imagen para compartir en redes con el logo y fotos reales (hoy es generada, con tipografía genérica) — `src/app/opengraph-image.tsx`. Ícono de iPhone con el logo — `src/app/apple-icon.tsx`. Favicon — `public/favicon.svg`.
+- [ ] Imagen para compartir en redes con el logo y fotos reales (hoy es generada, con tipografía genérica) — `src/app/opengraph-image.tsx`. Ícono de iPhone con el logo — `src/app/apple-icon.tsx`. Favicon — `src/app/icon.svg`.
 - [ ] Revisar la imagen de cada producto en Google (JSON-LD `Product`) cuando haya fotos reales: hoy usa la imagen general.
 

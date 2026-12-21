@@ -74,7 +74,7 @@ export function productJsonLd(product: Product, category?: Category) {
       priceCurrency: 'COP',
       availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
-      seller: { '@id': absoluteUrl('/#tienda') },
+      seller: { '@type': 'Organization', name: store.name, url: absoluteUrl('/') },
     },
   }
 }

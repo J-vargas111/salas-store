@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   title: { default: store.name, template: `%s · ${store.name}` },
   description: `${store.name} — ${store.description}`,
   metadataBase: new URL(store.siteUrl),
-  icons: { icon: '/favicon.svg' },
   openGraph: baseOpenGraph,
   twitter: { card: 'summary_large_image' },
 }
@@ -37,7 +36,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <a
           href="#contenido"
-          className="sr-only z-[60] rounded-full bg-ink px-5 py-3 font-bold text-bone focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[60] rounded-full bg-ink font-bold text-bone focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-5 focus:py-3"
         >
           Saltar al contenido
         </a>
