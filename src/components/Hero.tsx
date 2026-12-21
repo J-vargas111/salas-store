@@ -1,7 +1,7 @@
 import { ArrowRight, MessageCircle } from 'lucide-react'
 import ProductArt from './ProductArt'
 import { formatCOP } from '../lib/format'
-import { store } from '../data/store'
+import { whatsappLink } from '../data/store'
 
 export default function Hero() {
   return (
@@ -35,7 +35,7 @@ export default function Hero() {
               <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </a>
             <a
-              href={`https://wa.me/${store.whatsapp}`}
+              href={whatsappLink()}
               target="_blank"
               rel="noreferrer"
               className="inline-flex h-14 items-center gap-2.5 rounded-full border-2 border-ink px-7 font-bold transition hover:bg-ink hover:text-bone"

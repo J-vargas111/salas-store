@@ -4,33 +4,50 @@ Base visual de la tienda en línea de **Salas Store** (moda masculina: ropa, zap
 Es una demo para presentarle al cliente y recoger cambios.
 
 ## Stack
-- React 19 + TypeScript + Vite
-- Tailwind CSS v4 (tema en `src/index.css`, bloque `@theme`)
-- lucide-react (íconos) · Fuentes: Anton (títulos) + Manrope (texto) vía @fontsource
+- Next.js 16 (App Router) + React 19 + TypeScript
+- Tailwind CSS v4 (tema en `src/app/globals.css`, bloque `@theme`)
+- lucide-react (íconos) · Fuentes: Anton (títulos) + Manrope (texto) vía `next/font`
+- Lint: oxlint
 
 ## Correr el proyecto
 ```bash
 npm install
-npm run dev      # desarrollo
-npm run build    # producción -> dist/
+npm run dev      # desarrollo en http://localhost:3000
+npm run build    # producción -> .next/
+npm run start    # sirve el build de producción
+npm run lint     # oxlint
 ```
 
 ## Estructura
 ```
 src/
-  App.tsx                 # arma la página por secciones
-  index.css               # colores, fuentes y animaciones (tokens del tema)
-  types.ts                # tipos Product, Category, CartItem
-  data/
-    store.ts              # WhatsApp, Instagram, envío gratis (DATOS DE EJEMPLO)
-    categories.ts         # categorías
-    products.ts           # catálogo de muestra
-  context/CartContext.tsx # carrito (estado en memoria)
-  lib/format.ts           # formato de pesos colombianos
-  components/             # Navbar, Hero, Categories, ProductGrid, ProductCard,
-                          # GiftBanner, Benefits, BrandStory, Newsletter, Footer,
-                          # CartDrawer, WhatsAppButton, ProductArt (ilustraciones SVG)
+  app/
+    layout.tsx              # layout global: anuncios, navbar, footer, carrito, WhatsApp, fuentes
+    globals.css             # colores, fuentes y animaciones (tokens del tema)
+    page.tsx                # portada (arma la página por secciones)
+    categoria/[slug]/       # catálogo por categoría (básico; filtros en fase 2)
+  types.ts                  # tipos con forma de tablas: Category, Product, Variant, ProductImage, CartItem
+  data/                     # DATOS DE EJEMPLO (solo se leen desde lib/catalog.ts, salvo store.ts)
+    store.ts                # WhatsApp, redes, envío gratis, medios de pago, textos cortos
+    categories.ts           # categorías
+    products.ts             # catálogo de muestra con variantes por talla y stock
+  lib/
+    catalog.ts              # capa de datos async: getProducts, getProductBySlug, getCategories...
+    format.ts               # formato de pesos colombianos
+  context/CartContext.tsx   # carrito (estado en memoria; localStorage en fase 4)
+  components/               # Navbar, Hero, Categories, ProductGrid, ProductCard,
+                            # GiftBanner, Benefits, BrandStory, Newsletter, Footer,
+                            # CartDrawer, WhatsAppButton, ProductArt (ilustraciones SVG)
+docs/
+  DECISIONES.md             # decisiones tomadas (una línea por decisión, con fecha)
+  ESQUEMA.md                # borrador del esquema de base de datos (Supabase, fase 7)
+  REVISION.md               # resumen de la fase actual para revisión
 ```
+
+## Capa de datos
+- Las páginas obtienen productos y categorías **solo** con las funciones de `src/lib/catalog.ts`; nunca importan `src/data/products.ts` ni `src/data/categories.ts`.
+- Los datos generales de la tienda (contacto, redes, envíos, pagos, textos) se cambian únicamente en `src/data/store.ts`.
+- En la fase 7 se cambia la implementación de `catalog.ts` por consultas a Supabase, sin tocar las páginas.
 
 ## Paleta
 | Token | Color | Uso |
@@ -40,17 +57,18 @@ src/
 | `ink` | #111111 | texto y bloques oscuros |
 | `blood` | #e3311d | acento (ofertas, botones, detalles) |
 
-## Pendientes para terminar (siguiente fase)
-- [ ] Reemplazar las ilustraciones SVG (`ProductArt`) por fotos reales: llenar `image` en `products.ts`.
-- [ ] Logo real del cliente (`components/Logo.tsx`).
-- [ ] Datos reales: WhatsApp, Instagram, ciudad, monto de envío gratis (`data/store.ts`).
-- [ ] Confirmar textos de beneficios, envíos, medios de pago y cambios.
-- [ ] Páginas: detalle de producto, catálogo por categoría con filtros (talla, precio, marca), búsqueda.
-- [ ] Router (React Router) o migrar a Next.js si se necesita SEO fuerte.
-- [ ] Persistir el carrito (localStorage) y checkout con pasarela (Wompi / Mercado Pago / ePayco) o pedido por WhatsApp.
-- [ ] Backend / CMS para que el cliente administre productos (Shopify headless, Supabase, Sanity, etc.).
-- [ ] Newsletter conectado a un servicio real.
-- [ ] SEO: metadatos, Open Graph, sitemap.
+## Plan de trabajo (7 fases)
+Objetivo: maquetado completo de la tienda con datos de ejemplo, sin backend. El cliente navega todo como si la tienda ya estuviera lista; cuando lleguen sus datos reales solo se cambian los archivos de datos.
+
+- [x] **1. Base**: migrar de Vite a Next.js (App Router + TypeScript + Tailwind v4) conservando el diseño actual. Layout global (barra de anuncios, navbar, footer, carrito lateral, botón de WhatsApp). Capa de datos.
+- [ ] **2. Catálogo**: `/tienda` y `/categoria/[slug]` con filtros (talla, precio, marca, color), orden (precio, novedad) y búsqueda.
+- [ ] **3. Producto**: `/producto/[slug]` con galería, selector de talla, guía de tallas, productos relacionados y botón "Pedir por WhatsApp".
+- [ ] **4. Compra**: `/carrito`, `/checkout` (formulario de datos y envío, solo UI), `/pedido-confirmado` y pedido por WhatsApp con el resumen del carrito. Carrito persistente en localStorage.
+- [ ] **5. Páginas restantes**: nosotros, contacto, envíos, cambios y devoluciones, preguntas frecuentes, términos, privacidad, favoritos, cuenta (login/registro solo UI) y 404.
+- [ ] **6. Pulido**: animaciones, accesibilidad, revisión en 390px y 1440px, SEO básico (metadata, Open Graph, sitemap) y deploy a Vercel.
+- [ ] **7. Supabase** (después de que el cliente apruebe): tablas reales, auth, pedidos y panel para administrar productos.
+
+Pendientes del cliente (en cualquier fase): fotos reales (`images` en `products.ts`), logo (`components/Logo.tsx`), datos reales en `data/store.ts`, textos de beneficios, envíos, medios de pago y cambios.
 
 ## Reglas para Claude Code
 - Mantener el estilo visual actual: fondo hueso, negro, acento rojo, títulos en Anton en mayúsculas.

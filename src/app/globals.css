@@ -7,8 +7,9 @@
   --color-coal: #1b1b1b;
   --color-smoke: #6f6a62;
   --color-blood: #e3311d;
-  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
-  --font-sans: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  /* --font-anton y --font-manrope los define next/font en src/app/layout.tsx */
+  --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
   --animate-marquee: marquee 28s linear infinite;
   --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 

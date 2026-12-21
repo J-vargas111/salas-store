@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { Heart, Plus } from 'lucide-react'
 import ProductArt from './ProductArt'
@@ -14,21 +16,28 @@ const badgeStyle: Record<NonNullable<Product['badge']>, string> = {
 export default function ProductCard({ product }: { product: Product }) {
   const { add } = useCart()
   const [liked, setLiked] = useState(false)
-  const [size, setSize] = useState(product.sizes?.[1] ?? product.sizes?.[0])
-  const off = discount(product.price, product.oldPrice)
+  // Talla por defecto: la segunda disponible (suele ser M o 40), o la primera con stock.
+  const available = product.variants.filter((v) => v.stock > 0)
+  const [variantId, setVariantId] = useState(available[1]?.id ?? available[0]?.id)
+  const variant = product.variants.find((v) => v.id === variantId)
+  const hasSizes = product.variants.length > 1 || product.variants[0]?.size !== 'Única'
+  const off = discount(product.price, product.compare_at_price)
+  const image = product.images[0]
+  const addToCart = () => variant && add(product, variant)
 
   return (
     <article className="group">
       <div
         className="relative aspect-[4/5] overflow-hidden rounded-3xl"
-        style={{ backgroundColor: product.bg }}
+        style={{ backgroundColor: product.art.bg }}
       >
-        {product.image ? (
-          <img src={product.image} alt={product.name} className="h-full w-full object-cover" loading="lazy" />
+        {image ? (
+          // eslint-disable-next-line @next/next/no-img-element -- se cambia por next/image cuando lleguen las fotos
+          <img src={image.url} alt={image.alt} className="h-full w-full object-cover" loading="lazy" />
         ) : (
           <ProductArt
-            kind={product.art}
-            color={product.color}
+            kind={product.art.kind}
+            color={product.art.color}
             className="absolute inset-[10%] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3"
           />
         )}
@@ -51,34 +60,38 @@ export default function ProductCard({ product }: { product: Product }) {
 
         {/* Panel de compra rápida */}
         <button
-          onClick={() => add(product, size)}
+          onClick={addToCart}
+          disabled={!variant}
           className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-ink text-bone shadow-lg lg:hidden"
           aria-label={`Agregar ${product.name} al carrito`}
         >
           <Plus size={18} />
         </button>
         <div className="absolute inset-x-3 bottom-3 hidden translate-y-0 rounded-2xl lg:block bg-white/95 p-2 backdrop-blur transition duration-300 lg:translate-y-[120%] lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-within:translate-y-0 lg:group-focus-within:opacity-100">
-          {product.sizes && (
+          {hasSizes && (
             <div className="no-scrollbar mb-2 flex gap-1 overflow-x-auto">
-              {product.sizes.map((s) => (
+              {product.variants.map((v) => (
                 <button
-                  key={s}
-                  onClick={() => setSize(s)}
-                  className={`h-8 min-w-9 shrink-0 rounded-lg px-2 text-xs font-bold transition ${
-                    s === size ? 'bg-ink text-bone' : 'bg-ink/5 hover:bg-ink/10'
+                  key={v.id}
+                  onClick={() => setVariantId(v.id)}
+                  disabled={v.stock === 0}
+                  className={`h-8 min-w-9 shrink-0 rounded-lg px-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:text-smoke/50 disabled:line-through ${
+                    v.id === variantId ? 'bg-ink text-bone' : 'bg-ink/5 hover:bg-ink/10'
                   }`}
-                  aria-pressed={s === size}
+                  aria-pressed={v.id === variantId}
+                  aria-label={v.stock === 0 ? `Talla ${v.size}, agotada` : `Talla ${v.size}`}
                 >
-                  {s}
+                  {v.size}
                 </button>
               ))}
             </div>
           )}
           <button
-            onClick={() => add(product, size)}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ink text-sm font-bold text-bone transition hover:bg-blood"
+            onClick={addToCart}
+            disabled={!variant}
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ink text-sm font-bold text-bone transition hover:bg-blood disabled:bg-smoke"
           >
-            <Plus size={16} /> Agregar al carrito
+            <Plus size={16} /> {variant ? 'Agregar al carrito' : 'Agotado'}
           </button>
         </div>
       </div>
@@ -88,7 +101,9 @@ export default function ProductCard({ product }: { product: Product }) {
         <h3 className="mt-1 text-[15px] font-bold leading-snug">{product.name}</h3>
         <p className="mt-1.5 flex items-baseline gap-2">
           <span className="text-[17px] font-extrabold">{formatCOP(product.price)}</span>
-          {product.oldPrice && <span className="text-sm text-smoke line-through">{formatCOP(product.oldPrice)}</span>}
+          {product.compare_at_price && (
+            <span className="text-sm text-smoke line-through">{formatCOP(product.compare_at_price)}</span>
+          )}
         </p>
       </div>
     </article>

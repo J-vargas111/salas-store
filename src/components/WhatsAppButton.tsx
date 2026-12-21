@@ -1,9 +1,9 @@
-import { store } from '../data/store'
+import { whatsappLink } from '../data/store'
 
 export default function WhatsAppButton() {
   return (
     <a
-      href={`https://wa.me/${store.whatsapp}?text=${encodeURIComponent('Hola Salas Store, quiero más información')}`}
+      href={whatsappLink()}
       target="_blank"
       rel="noreferrer"
       aria-label="Escríbenos por WhatsApp"

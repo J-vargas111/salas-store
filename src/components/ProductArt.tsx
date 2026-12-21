@@ -3,7 +3,7 @@ import type { ArtKind } from '../types'
 
 /**
  * Ilustraciones vectoriales temporales para la demo.
- * Cuando el cliente entregue fotos, se reemplaza por <img src={product.image} />.
+ * Cuando el cliente entregue fotos, se usa `product.images` en su lugar.
  */
 interface Props {
   kind: ArtKind
@@ -132,7 +132,7 @@ const shapes: Record<ArtKind, (c: string) => ReactNode> = {
       <rect x="56" y="68" width="88" height="96" rx="8" fill="rgba(255,255,255,.08)" />
       <rect x="58" y="70" width="14" height="90" rx="6" fill="rgba(255,255,255,.22)" />
       <rect x="70" y="100" width="60" height="38" fill="#f2ede4" />
-      <text x="100" y="121" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="15" fill="#111">SALAS</text>
+      <text x="100" y="121" textAnchor="middle" style={{ fontFamily: 'var(--font-display)' }} fontSize="15" fill="#111">SALAS</text>
       <rect x="86" y="127" width="28" height="2" fill="#e3311d" />
     </g>
   ),
@@ -144,7 +144,7 @@ const shapes: Record<ArtKind, (c: string) => ReactNode> = {
       <path d="M30 112 L170 112 Q196 116 196 128 Q170 140 110 138 L30 128 Z" fill={shade} />
       <circle cx="104" cy="40" r="6" fill={c} />
       <rect x="84" y="74" width="40" height="22" rx="2" fill="#f2ede4" />
-      <text x="104" y="91" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="15" fill="#111">S</text>
+      <text x="104" y="91" textAnchor="middle" style={{ fontFamily: 'var(--font-display)' }} fontSize="15" fill="#111">S</text>
       <path d="M48 104 Q52 70 80 54" stroke={light} strokeWidth="6" fill="none" strokeLinecap="round" />
     </g>
   ),
