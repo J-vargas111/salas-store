@@ -3,7 +3,8 @@
 import { useCallback, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Heart, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
+import FavoriteButton from '@/components/FavoriteButton'
 import ProductArt from '@/components/ProductArt'
 import SizeSheet from '@/components/SizeSheet'
 import { discount, formatCOP } from '@/lib/format'
@@ -18,7 +19,6 @@ const badgeStyle: Record<NonNullable<Product['badge']>, string> = {
 
 export default function ProductCard({ product }: { product: Product }) {
   const { add } = useCart()
-  const [liked, setLiked] = useState(false)
   const [sheetOpen, setSheetOpen] = useState(false)
   const closeSheet = useCallback(() => setSheetOpen(false), [])
   // Talla por defecto: la segunda disponible (suele ser M o 40), o la primera con stock.
@@ -65,14 +65,12 @@ export default function ProductCard({ product }: { product: Product }) {
           {off > 0 && <span className="hidden rounded-full bg-white sm:inline px-2.5 py-1 text-xs font-bold text-blood">-{off}%</span>}
         </div>
 
-        <button
-          onClick={() => setLiked((v) => !v)}
-          className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-ink backdrop-blur transition hover:scale-110"
-          aria-label={liked ? 'Quitar de favoritos' : 'Agregar a favoritos'}
-          aria-pressed={liked}
-        >
-          <Heart size={17} className={liked ? 'fill-blood text-blood' : ''} />
-        </button>
+        <FavoriteButton
+          productId={product.id}
+          name={product.name}
+          size={17}
+          className="absolute right-3 top-3 h-11 w-11 bg-white/90 backdrop-blur"
+        />
 
         {/* Compra rápida en móvil: con tallas abre el selector; talla única agrega directo */}
         <button

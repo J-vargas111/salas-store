@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Menu, Search, ShoppingBag, User, X } from 'lucide-react'
+import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react'
 import Logo from '@/components/Logo'
 import SearchOverlay from '@/components/SearchOverlay'
 import { useCart } from '@/context/CartContext'
+import { useFavorites } from '@/lib/favorites'
 import type { Category } from '@/types'
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 
 export default function Navbar({ categories }: Props) {
   const { count, open } = useCart()
+  const { ids: favoriteIds } = useFavorites()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -76,9 +78,21 @@ export default function Navbar({ categories }: Props) {
           >
             <Search size={20} />
           </button>
-          <button className="hidden h-11 w-11 place-items-center rounded-full hover:bg-ink/5 sm:grid" aria-label="Mi cuenta">
+          <Link
+            href="/favoritos"
+            className="relative hidden h-11 w-11 place-items-center rounded-full hover:bg-ink/5 sm:grid"
+            aria-label={`Favoritos, ${favoriteIds.length} ${favoriteIds.length === 1 ? 'producto' : 'productos'}`}
+          >
+            <Heart size={20} />
+            {favoriteIds.length > 0 && (
+              <span className="absolute right-1 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-[11px] font-bold text-bone">
+                {favoriteIds.length}
+              </span>
+            )}
+          </Link>
+          <Link href="/cuenta" className="hidden h-11 w-11 place-items-center rounded-full hover:bg-ink/5 sm:grid" aria-label="Mi cuenta">
             <User size={20} />
-          </button>
+          </Link>
           <button
             onClick={open}
             className="relative grid h-11 w-11 place-items-center rounded-full hover:bg-ink/5"
@@ -116,7 +130,7 @@ export default function Navbar({ categories }: Props) {
               <X size={22} />
             </button>
           </div>
-          <ul className="flex-1 px-5 pt-4">
+          <ul className="flex-1 overflow-y-auto px-5 pt-4">
             {links.map((c, i) => (
               <li key={c.id} className="border-b border-bone/10">
                 <Link
@@ -135,6 +149,22 @@ export default function Navbar({ categories }: Props) {
               </Link>
             </li>
           </ul>
+          <div className="flex gap-3 px-5 pb-4">
+            <Link
+              href="/favoritos"
+              onClick={() => setMenuOpen(false)}
+              className="flex flex-1 items-center justify-center gap-2 rounded-full border border-bone/20 py-3 text-sm font-semibold"
+            >
+              <Heart size={17} /> Favoritos{favoriteIds.length > 0 && ` (${favoriteIds.length})`}
+            </Link>
+            <Link
+              href="/cuenta"
+              onClick={() => setMenuOpen(false)}
+              className="flex flex-1 items-center justify-center gap-2 rounded-full border border-bone/20 py-3 text-sm font-semibold"
+            >
+              <User size={17} /> Mi cuenta
+            </Link>
+          </div>
           <p className="px-5 pb-8 text-sm text-bone/60">Moda masculina · Envíos a todo el país</p>
         </aside>
       </div>
