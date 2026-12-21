@@ -1,4 +1,4 @@
-import type { Product, Variant } from '../types'
+import type { Product, Variant } from '@/types'
 
 // Catálogo de muestra para la demo. Nombres, marcas, precios y stock son de ejemplo.
 // Hoy son datos locales; en la fase 7 vienen de las tablas `products`, `product_variants`

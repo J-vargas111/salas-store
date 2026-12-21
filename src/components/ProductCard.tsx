@@ -1,11 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
+import Image from 'next/image'
 import { Heart, Plus } from 'lucide-react'
-import ProductArt from './ProductArt'
-import { discount, formatCOP } from '../lib/format'
-import { useCart } from '../context/CartContext'
-import type { Product } from '../types'
+import ProductArt from '@/components/ProductArt'
+import SizeSheet from '@/components/SizeSheet'
+import { discount, formatCOP } from '@/lib/format'
+import { useCart } from '@/context/CartContext'
+import type { Product } from '@/types'
 
 const badgeStyle: Record<NonNullable<Product['badge']>, string> = {
   Nuevo: 'bg-ink text-bone',
@@ -16,6 +18,8 @@ const badgeStyle: Record<NonNullable<Product['badge']>, string> = {
 export default function ProductCard({ product }: { product: Product }) {
   const { add } = useCart()
   const [liked, setLiked] = useState(false)
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const closeSheet = useCallback(() => setSheetOpen(false), [])
   // Talla por defecto: la segunda disponible (suele ser M o 40), o la primera con stock.
   const available = product.variants.filter((v) => v.stock > 0)
   const [variantId, setVariantId] = useState(available[1]?.id ?? available[0]?.id)
@@ -32,8 +36,13 @@ export default function ProductCard({ product }: { product: Product }) {
         style={{ backgroundColor: product.art.bg }}
       >
         {image ? (
-          // eslint-disable-next-line @next/next/no-img-element -- se cambia por next/image cuando lleguen las fotos
-          <img src={image.url} alt={image.alt} className="h-full w-full object-cover" loading="lazy" />
+          <Image
+            src={image.url}
+            alt={image.alt}
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+            className="object-cover"
+          />
         ) : (
           <ProductArt
             kind={product.art.kind}
@@ -58,9 +67,9 @@ export default function ProductCard({ product }: { product: Product }) {
           <Heart size={17} className={liked ? 'fill-blood text-blood' : ''} />
         </button>
 
-        {/* Panel de compra rápida */}
+        {/* Compra rápida en móvil: con tallas abre el selector; talla única agrega directo */}
         <button
-          onClick={addToCart}
+          onClick={hasSizes ? () => setSheetOpen(true) : addToCart}
           disabled={!variant}
           className="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-ink text-bone shadow-lg lg:hidden"
           aria-label={`Agregar ${product.name} al carrito`}
@@ -106,6 +115,16 @@ export default function ProductCard({ product }: { product: Product }) {
           )}
         </p>
       </div>
+      {sheetOpen && (
+        <SizeSheet
+          product={product}
+          onClose={closeSheet}
+          onAdd={(v) => {
+            setSheetOpen(false)
+            add(product, v)
+          }}
+        />
+      )}
     </article>
   )
 }

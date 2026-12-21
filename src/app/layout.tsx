@@ -35,7 +35,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <AnnouncementBar />
           <Navbar categories={categories} />
           <main>{children}</main>
-          <Footer />
+          <Footer categories={categories} />
           <CartDrawer />
           <WhatsAppButton />
         </CartProvider>

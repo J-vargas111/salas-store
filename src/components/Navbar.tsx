@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Menu, Search, ShoppingBag, User, X } from 'lucide-react'
-import Logo from './Logo'
-import { useCart } from '../context/CartContext'
-import type { Category } from '../types'
+import Logo from '@/components/Logo'
+import { useCart } from '@/context/CartContext'
+import type { Category } from '@/types'
 
 interface Props {
   categories: Category[]

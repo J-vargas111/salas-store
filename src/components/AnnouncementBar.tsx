@@ -1,5 +1,5 @@
-import { formatCOP } from '../lib/format'
-import { announcements, store } from '../data/store'
+import { formatCOP } from '@/lib/format'
+import { announcements, store } from '@/data/store'
 
 const messages = announcements.map((m) => m.replace('{freeShipping}', formatCOP(store.freeShippingFrom)))
 

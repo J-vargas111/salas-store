@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { ArtKind } from '../types'
+import type { ArtKind } from '@/types'
 
 /**
  * Ilustraciones vectoriales temporales para la demo.

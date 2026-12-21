@@ -3,9 +3,9 @@
 // nunca importan `src/data/` directamente. Hoy leen datos locales; en la fase 7 se cambia
 // la implementación por consultas a Supabase sin tocar las páginas.
 
-import { categories } from '../data/categories'
-import { products } from '../data/products'
-import type { Category, Product } from '../types'
+import { categories } from '@/data/categories'
+import { products } from '@/data/products'
+import type { Category, Product } from '@/types'
 
 export type ProductSort = 'novedad' | 'precio-asc' | 'precio-desc'
 

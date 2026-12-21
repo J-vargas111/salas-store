@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import ProductCard from './ProductCard'
-import SectionTitle from './SectionTitle'
-import type { Category, Product } from '../types'
+import ProductCard from '@/components/ProductCard'
+import SectionTitle from '@/components/SectionTitle'
+import type { Category, Product } from '@/types'
 
 interface Props {
   products: Product[]

@@ -1,4 +1,4 @@
-import { whatsappLink } from '../data/store'
+import { whatsappLink } from '@/data/store'
 
 export default function WhatsAppButton() {
   return (

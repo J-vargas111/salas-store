@@ -1,12 +1,19 @@
 import Link from 'next/link'
 import { AtSign, MapPin, MessageCircle } from 'lucide-react'
-import Logo from './Logo'
-import { footerColumns, store } from '../data/store'
+import Logo from '@/components/Logo'
+import { footerColumns, store } from '@/data/store'
+import type { Category } from '@/types'
 
 // Año calculado al generar la página (el sitio es estático).
 const year = new Date().getFullYear()
 
-export default function Footer() {
+export default function Footer({ categories }: { categories: Category[] }) {
+  // La columna "Tienda" sale del catálogo; las demás, de data/store.ts.
+  const columns = [
+    { title: 'Tienda', links: categories.map((c) => ({ label: c.name, href: `/categoria/${c.slug}` })) },
+    ...footerColumns,
+  ]
+
   return (
     <footer className="bg-ink text-bone">
       <div className="mx-auto max-w-[1320px] px-4 pt-16 sm:px-6">
@@ -22,7 +29,7 @@ export default function Footer() {
               <li className="flex items-center gap-3"><MapPin size={16} /> {store.city}</li>
             </ul>
           </div>
-          {footerColumns.map((c) => (
+          {columns.map((c) => (
             <div key={c.title}>
               <h3 className="mb-4 text-sm font-bold text-bone/50">{c.title}</h3>
               <ul className="space-y-3">

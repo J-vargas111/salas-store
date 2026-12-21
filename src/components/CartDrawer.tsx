@@ -2,10 +2,10 @@
 
 import { useEffect } from 'react'
 import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react'
-import ProductArt from './ProductArt'
-import { useCart } from '../context/CartContext'
-import { formatCOP } from '../lib/format'
-import { store } from '../data/store'
+import ProductArt from '@/components/ProductArt'
+import { useCart } from '@/context/CartContext'
+import { formatCOP } from '@/lib/format'
+import { store } from '@/data/store'
 
 export default function CartDrawer() {
   const { items, isOpen, close, total, count, setQty, remove } = useCart()

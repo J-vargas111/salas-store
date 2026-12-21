@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
-import type { CartItem, Product, Variant } from '../types'
+import type { CartItem, Product, Variant } from '@/types'
 
 interface CartState {
   items: CartItem[]

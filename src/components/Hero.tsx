@@ -1,7 +1,7 @@
 import { ArrowRight, MessageCircle } from 'lucide-react'
-import ProductArt from './ProductArt'
-import { formatCOP } from '../lib/format'
-import { whatsappLink } from '../data/store'
+import ProductArt from '@/components/ProductArt'
+import { formatCOP } from '@/lib/format'
+import { whatsappLink } from '@/data/store'
 
 export default function Hero() {
   return (

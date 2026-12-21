@@ -19,3 +19,9 @@ Una línea por decisión, con la fecha.
 - 2026-12-21 · La tarjeta de producto no enlaza a ningún lado hasta la fase 3 (cuando exista `/producto/[slug]`).
 - 2026-12-21 · Los enlaces del footer a páginas de la fase 5 apuntan a `#` por ahora.
 - 2026-12-21 · Fase 1 incluye: plan de 7 fases en CLAUDE.md, `docs/ESQUEMA.md` y este archivo.
+
+## Fase 1 — Ajustes de la revisión (2026-12-21)
+- 2026-12-21 · En móvil, el botón "+" de la tarjeta abre un selector de talla (bottom sheet, `components/SizeSheet.tsx`) si el producto tiene tallas; con talla única agrega directo. En el sheet no hay talla preseleccionada: el botón dice "Selecciona una talla" hasta elegir una.
+- 2026-12-21 · La columna "Tienda" del footer se arma con `getCategories()`; `footerColumns` en `store.ts` solo tiene Ayuda y Empresa.
+- 2026-12-21 · Todos los imports internos usan el alias `@/` (apunta a `src/`).
+- 2026-12-21 · La tarjeta de producto usa `next/image` para las fotos reales. Cuando las fotos vengan de un dominio externo (ej. Supabase Storage), hay que agregarlo en `images.remotePatterns` de `next.config.ts`.

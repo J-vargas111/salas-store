@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import ProductArt from './ProductArt'
-import SectionTitle from './SectionTitle'
-import type { Category } from '../types'
+import ProductArt from '@/components/ProductArt'
+import SectionTitle from '@/components/SectionTitle'
+import type { Category } from '@/types'
 
 interface Props {
   categories: Category[]

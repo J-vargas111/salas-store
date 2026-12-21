@@ -38,20 +38,10 @@ export const benefits = [
 export type BenefitIcon = (typeof benefits)[number]['icon']
 
 /**
- * Columnas de enlaces del footer.
+ * Columnas de enlaces del footer. La columna "Tienda" se arma con las categorías del catálogo.
  * Las páginas de ayuda y empresa se construyen en la fase 5; mientras tanto apuntan a '#'.
  */
 export const footerColumns: { title: string; links: { label: string; href: string }[] }[] = [
-  {
-    title: 'Tienda',
-    links: [
-      { label: 'Ropa', href: '/categoria/ropa' },
-      { label: 'Zapatos', href: '/categoria/zapatos' },
-      { label: 'Relojes', href: '/categoria/relojes' },
-      { label: 'Lociones', href: '/categoria/lociones' },
-      { label: 'Accesorios', href: '/categoria/accesorios' },
-    ],
-  },
   {
     title: 'Ayuda',
     links: [

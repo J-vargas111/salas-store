@@ -1,5 +1,5 @@
 import { CreditCard, RefreshCw, ShieldCheck, Truck, type LucideIcon } from 'lucide-react'
-import { benefits, type BenefitIcon } from '../data/store'
+import { benefits, type BenefitIcon } from '@/data/store'
 
 // TODO: confirmar condiciones reales con el cliente (textos en data/store.ts).
 const icons: Record<BenefitIcon, LucideIcon> = {

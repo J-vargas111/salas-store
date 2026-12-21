@@ -1,4 +1,4 @@
-import type { Category } from '../types'
+import type { Category } from '@/types'
 
 // Categorías de la tienda. Hoy son datos locales; en la fase 7 vienen de la tabla `categories`.
 export const categories: Category[] = [

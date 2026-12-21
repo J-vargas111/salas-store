@@ -1,4 +1,4 @@
-import ProductArt from './ProductArt'
+import ProductArt from '@/components/ProductArt'
 
 export default function BrandStory() {
   return (
