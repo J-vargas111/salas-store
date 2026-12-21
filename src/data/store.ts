@@ -29,6 +29,10 @@ export const store = {
 
   // Envíos y pagos
   freeShippingFrom: 200000,
+  /** Tiempo de entrega que se promete en los textos. Confirmar con el cliente. */
+  deliveryTime: '2 a 5 días hábiles',
+  /** Días para cambios por talla o color. Confirmar con el cliente. */
+  returnDays: 30,
   /** Costo fijo de envío cuando la compra no llega a `freeShippingFrom`. */
   shippingCost: 12000,
   /** Medios de pago. `id` se guarda en el pedido; `label` se muestra. */
@@ -54,9 +58,9 @@ export const priceRanges: { id: string; label: string; min?: number; max?: numbe
 /** Textos de los acordeones de la página de producto. TODO: confirmar con el cliente. */
 export const productInfo = {
   shipping: [
-    'Envíos a todo Colombia en 2 a 5 días hábiles.',
+    'Envíos a todo Colombia en {deliveryTime}.',
     'Envío gratis en compras desde {freeShipping}.',
-    'Tienes 30 días para cambios por talla o color, con etiquetas y sin uso.',
+    'Tienes {returnDays} días para cambios por talla o color, con etiquetas y sin uso.',
   ],
   payment: 'Paga con {paymentMethods}. Pago contra entrega disponible en las principales ciudades.',
 }

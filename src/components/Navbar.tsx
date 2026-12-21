@@ -81,7 +81,7 @@ export default function Navbar({ categories }: Props) {
           <Link
             href="/favoritos"
             className="relative hidden h-11 w-11 place-items-center rounded-full hover:bg-ink/5 sm:grid"
-            aria-label={`Favoritos, ${favoriteIds.length} productos`}
+            aria-label={`Favoritos, ${favoriteIds.length} ${favoriteIds.length === 1 ? 'producto' : 'productos'}`}
           >
             <Heart size={20} />
             {favoriteIds.length > 0 && (

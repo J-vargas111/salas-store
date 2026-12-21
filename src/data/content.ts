@@ -17,6 +17,8 @@ export interface ContentPageData {
   description: string
   /** Muestra el aviso de "texto de ejemplo, revisar con abogado". */
   legal?: boolean
+  /** Muestra el aviso de "condiciones de ejemplo, pendientes de confirmar" (políticas comerciales). */
+  sample?: boolean
   sections: ContentSection[]
 }
 
@@ -24,6 +26,7 @@ export const shippingPage: ContentPageData = {
   title: 'Envíos',
   kicker: 'Ayuda',
   description: 'Tiempos, costos y cobertura de los envíos de {storeName} en Colombia.',
+  sample: true,
   sections: [
     {
       heading: 'Cobertura',
@@ -59,10 +62,11 @@ export const returnsPage: ContentPageData = {
   title: 'Cambios y devoluciones',
   kicker: 'Ayuda',
   description: 'Cómo hacer cambios por talla o color y cómo ejercer el derecho de retracto en {storeName}.',
+  sample: true,
   sections: [
     {
       heading: 'Cambios por talla o color',
-      paragraphs: ['Tienes 30 días calendario desde que recibes el pedido para cambiar un producto por otra talla, color o referencia.'],
+      paragraphs: ['Tienes {returnDays} días calendario desde que recibes el pedido para cambiar un producto por otra talla, color o referencia.'],
       list: [
         'El producto debe estar sin uso, con etiquetas y en su empaque original.',
         'Las lociones solo se cambian si están selladas.',
@@ -153,7 +157,7 @@ export const privacyPage: ContentPageData = {
         'Datos de contacto: nombre, correo y celular.',
         'Datos de envío: dirección, ciudad y departamento.',
         'Documento de identidad, cuando el medio de pago o la factura lo requieren.',
-        'Historial de pedidos y productos favoritos.',
+        'Historial de pedidos.',
       ],
     },
     {
@@ -182,7 +186,7 @@ export const privacyPage: ContentPageData = {
 
 export interface FaqGroup {
   topic: string
-  items: { q: string; a: string }[]
+  items: { q: string; a: string; link?: { href: string; label: string } }[]
 }
 
 export const faq: FaqGroup[] = [
@@ -198,7 +202,7 @@ export const faq: FaqGroup[] = [
     topic: 'Envíos',
     items: [
       { q: '¿Cuánto cuesta el envío?', a: 'Es gratis en compras desde {freeShipping}. En compras de menor valor cuesta {shippingCost}.' },
-      { q: '¿Cuánto se demora mi pedido?', a: 'Entre 2 y 5 días hábiles, según la ciudad. Te enviamos el número de guía por WhatsApp.' },
+      { q: '¿Cuánto se demora mi pedido?', a: 'Llega en {deliveryTime}, según la ciudad. Te enviamos el número de guía por WhatsApp.', link: { href: '/envios', label: 'Ver política de envíos' } },
     ],
   },
   {
@@ -211,8 +215,8 @@ export const faq: FaqGroup[] = [
   {
     topic: 'Cambios y tallas',
     items: [
-      { q: '¿Puedo cambiar un producto?', a: 'Sí, tienes 30 días para cambiarlo por otra talla o color, sin uso y con etiquetas. Mira la página de Cambios y devoluciones.' },
-      { q: '¿Cómo sé cuál es mi talla?', a: 'Revisa la guía de tallas de cada producto o la página Guía de tallas. Si tienes dudas, escríbenos y te asesoramos.' },
+      { q: '¿Puedo cambiar un producto?', a: 'Sí, tienes {returnDays} días para cambiarlo por otra talla o color, sin uso y con etiquetas.', link: { href: '/cambios-y-devoluciones', label: 'Ver cambios y devoluciones' } },
+      { q: '¿Cómo sé cuál es mi talla?', a: 'Revisa la guía de tallas de cada producto o la página Guía de tallas. Si tienes dudas, escríbenos y te asesoramos.', link: { href: '/guia-de-tallas', label: 'Ver guía de tallas' } },
     ],
   },
 ]

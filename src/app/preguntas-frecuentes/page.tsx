@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
 import ContentPage from '@/components/ContentPage'
 import { faq } from '@/data/content'
@@ -24,7 +25,15 @@ export default function FaqPage() {
                     {item.q}
                     <ChevronDown size={18} className="shrink-0 transition-transform group-open:rotate-180" />
                   </summary>
-                  <p className="pb-5 text-[16px] leading-relaxed text-smoke">{fillStoreText(item.a)}</p>
+                  <p className="pb-5 text-[16px] leading-relaxed text-smoke">
+                    {fillStoreText(item.a)}
+                    {item.link && (
+                      <>
+                        {' '}
+                        <Link href={item.link.href} className="font-bold text-ink underline underline-offset-4 hover:text-blood">{item.link.label}</Link>
+                      </>
+                    )}
+                  </p>
                 </details>
               ))}
             </div>

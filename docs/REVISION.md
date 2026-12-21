@@ -1,49 +1,55 @@
-# Revisión — Fase 4: Compra (modo autónomo)
+# Revisión — Fase 5: Páginas restantes
 
-Rama: `fase/compra` (sale de `desarrollo`)
+Rama: `fase/paginas` (sale de `desarrollo`). Modo autónomo: decisiones marcadas `[AUTÓNOMA]` en `docs/DECISIONES.md`.
 
 ## Qué se hizo
-- **Carrito persistente** en `localStorage`, leído con `useSyncExternalStore` (sin romper la hidratación). Se sincroniza entre pestañas, descarta datos dañados y limita la cantidad al stock de la talla.
-- **`/carrito`**: cantidades, eliminar, subtotal, envío (gratis desde $200.000; si no, $12.000 de ejemplo), total, "Continuar al pago" y "Pedir por WhatsApp" con el resumen. Carrito vacío con sugerencias.
-- **`/checkout`** (solo interfaz): contacto, documento, envío con los departamentos de Colombia, medio de pago y aceptación de términos. Validación en español con foco en el primer error, `autocomplete` y aviso visible de tienda de demostración.
-- **`/pedido-confirmado`**: número de pedido, productos, totales, datos de envío y botón "Enviar pedido por WhatsApp" con todo el pedido. El carrito se vacía al confirmar.
-- El panel lateral enlaza a "Finalizar compra" y "Ver carrito". El botón flotante de WhatsApp se oculta en las tres páginas de compra, porque ya tienen el suyo.
+- Páginas de ayuda y legales con una plantilla común (`ContentPage`): `/envios`, `/cambios-y-devoluciones`, `/preguntas-frecuentes` (acordeones), `/guia-de-tallas`, `/terminos` y `/privacidad`. Los textos largos están en `src/data/content.ts` y toman envío, plazos, pagos y contacto de `store.ts` mediante marcadores.
+- Términos y privacidad son plantillas de ejemplo (Ley 1480 de 2011 y Ley 1581 de 2012) con un aviso visible. Envíos y cambios llevan un aviso de "condiciones de ejemplo".
+- `/nosotros` (encabezado propio, `BrandStory` y `Benefits`) y `/contacto` (canales y un formulario que abre WhatsApp con el mensaje).
+- Favoritos reales en `localStorage`: el corazón funciona en la tarjeta y en la página de producto, el navbar muestra un contador y existe `/favoritos`. `/cuenta` y `/cuenta/registro` son solo interfaz: validan y avisan que es una demo.
+- Página 404 propia con buscador y categorías. Los links del footer y del menú móvil quedaron conectados.
 
 ## Archivos tocados
-- **Nuevos**: `src/app/carrito/page.tsx`, `src/app/checkout/page.tsx`, `src/app/pedido-confirmado/page.tsx`, `src/components/CartLine.tsx`, `CartView.tsx`, `CheckoutForm.tsx`, `OrderConfirmation.tsx`, `OrderTotals.tsx`, `src/lib/order.ts`, `src/data/colombia.ts`.
-- **Modificados**: `src/context/CartContext.tsx`, `src/types.ts` (`stock` en `CartItem`), `src/data/store.ts` (`shippingCost`, medios de pago con `id`), `src/components/CartDrawer.tsx`, `ProductInfo.tsx`, `WhatsAppButton.tsx`, `CLAUDE.md`, `README.md`, `docs/DECISIONES.md`, `docs/PENDIENTES-CLIENTE.md`.
+- Nuevos:
+  - `src/app/{nosotros,contacto,envios,cambios-y-devoluciones,preguntas-frecuentes,terminos,privacidad,guia-de-tallas,favoritos,cuenta,cuenta/registro}/page.tsx` y `src/app/not-found.tsx`.
+  - Componentes: `ContentPage`, `SizeGuideTable`, `FavoriteButton`, `FavoritesView`, `FormField`, `ContactForm` y `AuthForm`.
+  - `src/data/content.ts`, `src/lib/store-text.ts` y `src/lib/favorites.ts`.
+- Modificados:
+  - `src/data/store.ts`: correo, horario, razón social, NIT, `deliveryTime`, `returnDays` y links del footer.
+  - `Navbar.tsx`, `ProductCard.tsx` y `ProductInfo.tsx` (estos dos usan ahora `FavoriteButton`, y `ProductInfo` además `SizeGuideTable` y `fillStoreText`).
+  - Docs: `CLAUDE.md`, `README.md`, `docs/DECISIONES.md` y `docs/PENDIENTES-CLIENTE.md`.
 
 ## Decisiones y dudas abiertas
-- Todas las decisiones de esta fase son `[AUTÓNOMA]`: ver `docs/DECISIONES.md`, "Fase 4".
-- Los links a `/terminos` y `/privacidad` del checkout dan 404 hasta la fase 5.
-- **Para Juan Camilo**: el costo de envío fijo ($12.000) y que el pedido real se cierre por WhatsApp (sin pasarela) son supuestos. Quedan en `docs/PENDIENTES-CLIENTE.md`.
+- Todas están en `docs/DECISIONES.md`, sección "Fase 5".
+- Corrección de paso: los medios de pago ya no salen en minúscula ("PSE, Nequi" en lugar de "pse, nequi"). Esto también arregla la página de producto.
+- Dudas para el cliente: textos legales (deben pasar por un abogado), plazos de envío y cambios, correo, horario, razón social y NIT. Todo está en `PENDIENTES-CLIENTE.md`.
 
 ## Cómo probarlo
-1. `npm run build` y `npm run lint` limpios; `npm run dev`.
-2. Agregar productos, recargar la página: el carrito sigue. Con la talla XL de la chaqueta (stock 2), el "+" se deshabilita en 2.
-3. `/carrito`: con más de $200.000 el envío dice "Gratis"; solo con la gorra ($59.900) dice $12.000 y "Te faltan…". Revisar el mensaje de "Pedir por WhatsApp".
-4. `/checkout`: "Confirmar pedido" vacío muestra 10 errores y el foco va a Nombre. Un celular que no empieza por 3 da error.
-5. Completar y confirmar: lleva a `/pedido-confirmado`, el carrito queda vacío y "Enviar pedido por WhatsApp" lleva el pedido completo.
-6. En 390px: el resumen del checkout es plegable, no hay scroll horizontal y no aparece el botón flotante de WhatsApp.
+1. `npm run build && npm run start`.
+2. Footer: abrir cada link de Ayuda y Empresa.
+3. Tocar el corazón de 2 productos en `/tienda`. El contador del navbar sube. En `/favoritos` aparecen los 2, también después de recargar. Quitar uno desde ahí.
+4. `/contacto`: enviar vacío muestra los errores. Con datos, abre WhatsApp con el mensaje.
+5. `/cuenta/registro`: enviar vacío muestra 4 errores. Con datos, muestra el aviso de demostración.
+6. `/cualquier-cosa`: aparece la 404. Buscar "reloj" lleva a `/tienda?q=reloj`.
+7. Revisar todo en 390px y en 1440px.
 
-## Reporte del revisor (ronda 2 de 2)
+Verificado con Chrome headless (1440 y 390): 12 páginas responden 200 con un solo `h1`, sin desborde horizontal y sin marcadores sin llenar. También se probaron el `noindex`, la 404 (estado y buscador), el flujo de favoritos, los formularios, el footer sin `#`, el menú móvil, los objetivos táctiles de 44px o más y la consola sin errores.
 
+## Reporte del revisor (ronda 1)
 ```
 VEREDICTO: APROBADO
 
-BLOQUEANTES: ninguno.
+BLOQUEANTES: Ninguno.
 
-MENORES:
-- CheckoutForm: el NIT con dígito de verificación ("900123456-7") no pasaba la validación → corregido (acepta "-dígito").
-- OrderConfirmation: si el pedido guardado no tenía customer o totals, la página fallaba → corregido (se valida y muestra "no hay pedido reciente").
-- Links a /terminos y /privacidad dan 404 hasta la fase 5 (anotado en DECISIONES.md).
+MENORES (todos corregidos después del reporte):
+- Envíos y cambios mostraban políticas inventadas como reales → aviso "Condiciones de ejemplo" (flag `sample`).
+- "30 días" y "2 a 5 días hábiles" repetidos → marcadores {returnDays} y {deliveryTime} desde store.ts.
+- aria-label "Favoritos, 1 productos" → concordancia en singular.
+- FAQ nombraba páginas sin enlazarlas → links en las respuestas.
+- Privacidad decía que se recolectan los favoritos (hoy solo están en el navegador) → quitado.
 
-Ronda 1 (CAMBIOS REQUERIDOS) verificada: shippingCost en PENDIENTES-CLIENTE.md (bloqueante), correo prometido,
-<p> dentro de <dl>, WhatsApp flotante sobre el resumen en móvil e inputMode con pasaporte: todo corregido.
-
-VERIFICADO:
-- build: ok (44 páginas) · lint: ok · decisiones cumplidas: sí
-- 390px y 1440px sin scroll horizontal; localStorage con línea inválida y qty > stock: se descarta y se limita;
-  checkout vacío: 10 errores y foco en firstName; confirmación vacía el carrito y sobrevive a recargar;
-  HTML en el nombre se muestra escapado; sin errores de hidratación.
+VERIFICADO: build ok (55 páginas) · lint ok · decisiones cumplidas · 12 rutas 200 · 404 propia en rutas,
+productos y categorías inexistentes · noindex en favoritos y cuenta · footer sin '#' · favoritos con
+localStorage sin errores de hidratación · 390px sin scroll horizontal · objetivos ≥44px · cuenta no
+simula login · contacto abre WhatsApp · tablas con caption y scope · datos solo desde catalog.ts/store.ts.
 ```

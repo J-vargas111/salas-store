@@ -31,6 +31,15 @@ export default function ContentPage({ page, children }: Props) {
         </p>
       )}
 
+      {page.sample && (
+        <p className="mt-8 flex items-start gap-3 rounded-2xl bg-sand px-5 py-4 text-sm">
+          <Info size={18} className="mt-0.5 shrink-0 text-blood" />
+          <span>
+            <b>Condiciones de ejemplo:</b> plazos y costos pendientes de confirmar por la tienda.
+          </span>
+        </p>
+      )}
+
       <div className="mt-10 space-y-10">
         {page.sections.map((s) => (
           <div key={s.heading}>

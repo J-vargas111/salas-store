@@ -15,6 +15,8 @@ export function fillStoreText(text: string): string {
     nit: store.nit,
     freeShipping: formatCOP(store.freeShippingFrom),
     shippingCost: formatCOP(store.shippingCost),
+    deliveryTime: store.deliveryTime,
+    returnDays: String(store.returnDays),
     // Minúscula inicial solo en frases comunes ("Tarjeta…", "Contra entrega"); siglas y marcas (PSE, Nequi) se conservan.
     paymentMethods: joinOr(store.paymentMethods.map((m) => (m.label.includes(' ') ? m.label[0].toLowerCase() + m.label.slice(1) : m.label))),
     whatsapp: store.whatsappLabel,
