@@ -63,7 +63,7 @@ export default function ProductInfo({ product }: { product: Product }) {
   const fill = (text: string) =>
     text
       .replace('{freeShipping}', formatCOP(store.freeShippingFrom))
-      .replace('{paymentMethods}', store.paymentMethods.join(', ').replace(/, ([^,]*)$/, ' o $1').toLowerCase())
+      .replace('{paymentMethods}', store.paymentMethods.map((m) => m.label).join(', ').replace(/, ([^,]*)$/, ' o $1').toLowerCase())
 
   return (
     <div className="lg:sticky lg:top-28">

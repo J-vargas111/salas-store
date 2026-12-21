@@ -82,5 +82,7 @@ export interface CartItem {
   size: string
   image?: string
   art: ProductArtData
+  /** Stock de la talla al agregarla: la cantidad no puede superarlo. */
+  stock: number
   qty: number
 }

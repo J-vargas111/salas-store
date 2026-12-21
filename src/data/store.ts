@@ -24,7 +24,15 @@ export const store = {
 
   // Envíos y pagos
   freeShippingFrom: 200000,
-  paymentMethods: ['Tarjeta débito y crédito', 'PSE', 'Nequi', 'Contra entrega'],
+  /** Costo fijo de envío cuando la compra no llega a `freeShippingFrom`. */
+  shippingCost: 12000,
+  /** Medios de pago. `id` se guarda en el pedido; `label` se muestra. */
+  paymentMethods: [
+    { id: 'tarjeta', label: 'Tarjeta débito y crédito' },
+    { id: 'pse', label: 'PSE' },
+    { id: 'nequi', label: 'Nequi' },
+    { id: 'contra-entrega', label: 'Contra entrega' },
+  ],
 }
 
 /**
