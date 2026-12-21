@@ -80,7 +80,10 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       <p className="truncate px-3 pb-2 text-xs text-bone/50">{session}</p>
       <button
         type="button"
-        onClick={() => setConfirmReset(true)}
+        onClick={() => {
+          setMenuOpen(false)
+          setConfirmReset(true)
+        }}
         className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold text-bone/75 transition hover:bg-bone/10 hover:text-bone"
       >
         <RotateCcw size={17} aria-hidden="true" /> Restablecer datos de demo

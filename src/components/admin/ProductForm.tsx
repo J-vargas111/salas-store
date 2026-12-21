@@ -34,7 +34,8 @@ interface SizeRow {
 type Field = 'name' | 'brand' | 'category_id' | 'price' | 'compare' | 'color' | 'description' | 'sizes' | 'photos'
 type Errors = Partial<Record<Field, string>>
 
-const toInt = (s: string) => (/^\d[\d.]*$/.test(s.trim()) ? Number(s.replace(/\./g, '')) : NaN)
+// Acepta 189000 o 189.000 (punto solo como separador de miles, en grupos de 3).
+const toInt = (s: string) => (/^(\d+|\d{1,3}(\.\d{3})+)$/.test(s.trim()) ? Number(s.trim().replace(/\./g, '')) : NaN)
 
 interface Props {
   seedProducts: Product[]

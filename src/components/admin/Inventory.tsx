@@ -63,16 +63,22 @@ export default function Inventory({ seedProducts }: { seedProducts: Product[] })
             type="number"
             min={0}
             max={999}
-            value={threshold}
-            onChange={(e) => {
-              if (e.target.value === '') return
+            key={threshold}
+            defaultValue={threshold}
+            onBlur={(e) => {
+              const n = Number(e.target.value)
+              if (e.target.value.trim() === '' || !Number.isInteger(n) || n < 0 || n > 999) {
+                e.target.value = String(threshold)
+                return
+              }
               try {
-                setThreshold(Number(e.target.value))
+                setThreshold(n)
               } catch {
                 setError('No se pudo guardar el umbral.')
               }
             }}
-            className="h-10 w-16 rounded-lg border-2 border-ink/10 text-center text-base outline-none focus:border-ink"
+            onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+            className="h-11 w-16 rounded-lg border-2 border-ink/10 text-center text-base outline-none focus:border-ink"
             aria-label="Umbral de poco stock (unidades por talla)"
           />
           <span className="pr-2">o menos</span>
@@ -94,7 +100,7 @@ export default function Inventory({ seedProducts }: { seedProducts: Product[] })
               <div className="mb-3 flex items-center gap-3">
                 <ProductThumb product={p} size={44} />
                 <div className="min-w-0 flex-1">
-                  <Link href={`/admin/productos/${p.id}`} className="-my-2 block truncate py-2 font-semibold hover:underline">{p.name}</Link>
+                  <Link href={`/admin/productos/${p.id}`} className="-my-3 block truncate py-3 font-semibold hover:underline">{p.name}</Link>
                   <p className="text-sm text-smoke">{p.brand}{!p.is_active && ' · Inactivo'}</p>
                 </div>
               </div>
@@ -108,7 +114,7 @@ export default function Inventory({ seedProducts }: { seedProducts: Product[] })
                         {level !== 'ok' && <StockBadge level={level}>{level === 'agotado' ? 'Agotado' : 'Poco'}</StockBadge>}
                       </div>
                       <div className="flex items-center">
-                        <button type="button" onClick={() => update(p, v, v.stock - 1)} disabled={v.stock <= 0} aria-label={`Restar 1 a ${p.name}, talla ${v.size}`} className="grid h-11 w-10 shrink-0 place-items-center rounded-l-lg border-2 border-r-0 border-ink/10 bg-white hover:bg-bone disabled:opacity-40">
+                        <button type="button" onClick={() => update(p, v, v.stock - 1)} disabled={v.stock <= 0} aria-label={`Restar 1 a ${p.name}, talla ${v.size}`} className="grid h-11 w-11 shrink-0 place-items-center rounded-l-lg border-2 border-r-0 border-ink/10 bg-white hover:bg-bone disabled:opacity-40">
                           <Minus size={15} />
                         </button>
                         <input
@@ -117,14 +123,14 @@ export default function Inventory({ seedProducts }: { seedProducts: Product[] })
                           inputMode="numeric"
                           onBlur={(e) => {
                             const n = Number(e.target.value)
-                            if (Number.isInteger(n) && n >= 0 && n !== v.stock) update(p, v, n)
+                            if (e.target.value.trim() !== '' && Number.isInteger(n) && n >= 0 && n !== v.stock) update(p, v, n)
                             else e.target.value = String(v.stock)
                           }}
                           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
                           aria-label={`Stock de ${p.name}, talla ${v.size}`}
                           className="h-11 w-full min-w-0 border-2 border-ink/10 bg-white text-center text-base font-semibold outline-none focus:border-ink"
                         />
-                        <button type="button" onClick={() => update(p, v, v.stock + 1)} aria-label={`Sumar 1 a ${p.name}, talla ${v.size}`} className="grid h-11 w-10 shrink-0 place-items-center rounded-r-lg border-2 border-l-0 border-ink/10 bg-white hover:bg-bone">
+                        <button type="button" onClick={() => update(p, v, v.stock + 1)} aria-label={`Sumar 1 a ${p.name}, talla ${v.size}`} className="grid h-11 w-11 shrink-0 place-items-center rounded-r-lg border-2 border-l-0 border-ink/10 bg-white hover:bg-bone">
                           <Plus size={15} />
                         </button>
                       </div>

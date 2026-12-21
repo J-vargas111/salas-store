@@ -12,10 +12,12 @@ import { useHydrated } from '@/lib/admin/storage'
 import type { SeedOrder } from '@/lib/admin/seed'
 import { formatCOP } from '@/lib/format'
 import { isPickup } from '@/lib/order'
-import type { OrderStatus } from '@/lib/order-inbox'
+import type { AdminOrder, OrderStatus } from '@/lib/order-inbox'
 import { slugify } from '@/lib/slug'
 
 /** /admin/pedidos: lista con filtro por estado, búsqueda y cambio de estado en la misma fila. */
+const units = (o: AdminOrder) => o.items.reduce((n, i) => n + i.qty, 0)
+
 export default function OrderList({ seedOrders }: { seedOrders: SeedOrder[] }) {
   const ready = useHydrated()
   const orders = useAdminOrders(seedOrders)
@@ -84,7 +86,7 @@ export default function OrderList({ seedOrders }: { seedOrders: SeedOrder[] }) {
                     </td>
                     <td className="px-3 py-3">
                       {o.customer.firstName} {o.customer.lastName}
-                      <span className="block text-sm text-smoke">{o.items.reduce((n, i) => n + i.qty, 0)} productos</span>
+                      <span className="block text-sm text-smoke">{units(o)} {units(o) === 1 ? 'producto' : 'productos'}</span>
                     </td>
                     <td className="px-3 py-3">
                       <span className="flex items-center gap-2 text-sm">
