@@ -66,7 +66,7 @@ src/
                             # ProductGallery, ProductInfo, CartLine, CartView,
                             # OrderTotals, CheckoutForm, OrderConfirmation,
                             # ContentPage, SizeGuideTable, FavoriteButton, FavoritesView,
-                            # FormField, ContactForm, AuthForm, JsonLd
+                            # FormField, ContactForm, AuthForm, JsonLd, Select
 docs/
   DECISIONES.md             # decisiones tomadas (una línea por decisión, con fecha)
   ESQUEMA.md                # borrador del esquema de base de datos (Supabase, fase 7)

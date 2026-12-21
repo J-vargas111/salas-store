@@ -24,6 +24,8 @@ export function fillStoreText(text: string): string {
     instagram: store.instagram,
     city: store.city,
     schedule: store.schedule.toLowerCase(),
+    pickupAddress: store.pickupAddress,
+    pickupHours: store.pickupHours.toLowerCase(),
   }
   return text.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match)
 }

@@ -83,12 +83,13 @@ Direcciones: por ahora se guardan en cada pedido. Si el cliente quiere "mis dire
 | customer_name | text | |
 | customer_email | text | |
 | customer_phone | text | |
-| shipping_address | text | |
-| shipping_city | text | |
-| shipping_department | text | |
+| delivery_method | text | `domicilio` o `recoger` (recoger en tienda: envío 0 y sin dirección) |
+| shipping_address | text null | null si `delivery_method = 'recoger'` |
+| shipping_city | text null | |
+| shipping_department | text null | |
 | shipping_notes | text null | |
 | subtotal | integer | |
-| shipping_cost | integer | 0 si supera el envío gratis |
+| shipping_cost | integer | 0 si supera el envío gratis o si se recoge en tienda |
 | total | integer | |
 | payment_method | text | `tarjeta`, `pse`, `nequi`, `contra_entrega` |
 | payment_reference | text null | id de la transacción en la pasarela |
@@ -109,6 +110,16 @@ Tiene la misma forma que `CartItem` en `src/types.ts`.
 | unit_price | integer | copia |
 | qty | integer | check `qty > 0` |
 | image_url | text null | copia |
+
+## Creación del pedido: el servidor revalida todo (fase 7)
+El carrito vive en el navegador (`localStorage`), así que sus precios y cantidades **no son confiables**:
+cualquiera puede editarlos. Al crear el pedido, una función del servidor (Route Handler o función de Postgres)
+recibe solo `variant_id` y `qty` por línea, más los datos del cliente y la forma de entrega, y:
+1. Lee de la base el precio vigente de cada variante (`products.price`) y descarta el precio que mande el navegador.
+2. Verifica que el producto esté activo y que haya stock suficiente (`product_variants.stock >= qty`), y lo descuenta en la misma transacción (`select … for update`) para que dos compras simultáneas no vendan la misma unidad.
+3. Recalcula subtotal, envío (según `delivery_method` y el mínimo de envío gratis) y total.
+4. Si algo cambió (precio distinto, sin stock), rechaza el pedido y devuelve qué cambió, para que el carrito se actualice y el cliente confirme de nuevo.
+5. Solo entonces inserta `orders` y `order_items` con los valores del servidor.
 
 ## Seguridad (RLS), a definir en fase 7
 - Catálogo (`categories`, `products`, `product_variants`, `product_images`): lectura pública; escritura solo `role = 'admin'`.

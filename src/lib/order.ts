@@ -6,11 +6,15 @@ import type { CartItem } from '@/types'
 
 const NO_SIZE = 'Única'
 
+/** Forma de entrega: envío a domicilio o recoger en el local (gratis). */
+export type Delivery = 'domicilio' | 'recoger'
+
 export interface OrderTotals {
   subtotal: number
-  /** 0 = envío gratis. */
+  /** 0 = envío gratis o recoger en tienda. */
   shipping: number
   total: number
+  delivery: Delivery
 }
 
 export interface Customer {
@@ -38,13 +42,17 @@ export interface Order {
   payment: string
 }
 
-export function orderTotals(items: CartItem[]): OrderTotals {
+export function orderTotals(items: CartItem[], delivery: Delivery = 'domicilio'): OrderTotals {
   const subtotal = items.reduce((n, i) => n + i.qty * i.price, 0)
-  const shipping = subtotal === 0 || subtotal >= store.freeShippingFrom ? 0 : store.shippingCost
-  return { subtotal, shipping, total: subtotal + shipping }
+  const shipping = delivery === 'recoger' || subtotal === 0 || subtotal >= store.freeShippingFrom ? 0 : store.shippingCost
+  return { subtotal, shipping, total: subtotal + shipping, delivery }
 }
 
-export const shippingLabel = (shipping: number) => (shipping === 0 ? 'Gratis' : formatCOP(shipping))
+/** Recoger en tienda (los pedidos guardados antes de esta opción no traen `delivery`: son a domicilio). */
+export const isPickup = (totals: Pick<OrderTotals, 'delivery'>) => totals.delivery === 'recoger'
+
+export const shippingLabel = (totals: OrderTotals) =>
+  isPickup(totals) ? 'Recoger en tienda (gratis)' : totals.shipping === 0 ? 'Gratis' : formatCOP(totals.shipping)
 
 export const paymentLabel = (id: string) => store.paymentMethods.find((m) => m.id === id)?.label ?? id
 
@@ -67,7 +75,7 @@ export function orderMessage(items: CartItem[], order?: Order): string {
     ...lines,
     '',
     `Subtotal: ${formatCOP(totals.subtotal)}`,
-    `Envío: ${shippingLabel(totals.shipping)}`,
+    `Envío: ${shippingLabel(totals)}`,
     `Total: ${formatCOP(totals.total)}`,
   ]
   if (order) {
@@ -77,8 +85,12 @@ export function orderMessage(items: CartItem[], order?: Order): string {
       `Nombre: ${c.firstName} ${c.lastName}`,
       `Celular: ${c.phone}`,
       `Documento: ${c.documentType} ${c.documentNumber}`,
-      `Dirección: ${[c.address, c.neighborhood, c.city, c.department].filter(Boolean).join(', ')}`,
-      ...(c.notes ? [`Indicaciones: ${c.notes}`] : []),
+      ...(isPickup(totals)
+        ? [`Entrega: Recoger en tienda (${store.pickupAddress})`]
+        : [
+            `Dirección: ${[c.address, c.neighborhood, c.city, c.department].filter(Boolean).join(', ')}`,
+            ...(c.notes ? [`Indicaciones: ${c.notes}`] : []),
+          ]),
       `Pago: ${paymentLabel(order.payment)}`,
     )
   }

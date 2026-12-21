@@ -3,7 +3,7 @@ import AuthForm from '@/components/AuthForm'
 
 export const metadata: Metadata = {
   title: 'Crear cuenta',
-  robots: { index: false },
+  robots: { index: false, follow: false },
 }
 
 export default function Page() {

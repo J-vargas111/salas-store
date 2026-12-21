@@ -1,10 +1,12 @@
 import { store } from '@/data/store'
 import { formatCOP } from '@/lib/format'
-import { shippingLabel, type OrderTotals as Totals } from '@/lib/order'
+import { isPickup, shippingLabel, type OrderTotals as Totals } from '@/lib/order'
 
 /** Subtotal, envío y total. Avisa cuánto falta para el envío gratis. */
 export default function OrderTotals({ totals }: { totals: Totals }) {
-  const missing = store.freeShippingFrom - totals.subtotal
+  const pickup = isPickup(totals)
+  // Recogiendo en tienda no aplica el aviso de envío gratis.
+  const missing = pickup ? 0 : store.freeShippingFrom - totals.subtotal
   return (
     <div className="space-y-2 text-[15px]">
       <dl className="space-y-2">
@@ -13,8 +15,8 @@ export default function OrderTotals({ totals }: { totals: Totals }) {
           <dd className="font-bold">{formatCOP(totals.subtotal)}</dd>
         </div>
         <div className="flex justify-between">
-          <dt className="text-smoke">Envío</dt>
-          <dd className={`font-bold ${totals.shipping === 0 ? 'text-blood' : ''}`}>{shippingLabel(totals.shipping)}</dd>
+          <dt className="text-smoke">{pickup ? 'Entrega' : 'Envío'}</dt>
+          <dd className={`text-right font-bold ${totals.shipping === 0 ? 'text-blood' : ''}`}>{shippingLabel(totals)}</dd>
         </div>
       </dl>
       {missing > 0 && (

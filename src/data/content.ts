@@ -48,6 +48,13 @@ export const shippingPage: ContentPageData = {
       ],
     },
     {
+      heading: 'Recoger en tienda',
+      paragraphs: [
+        'Si prefieres, recoge tu pedido gratis en nuestro local: {pickupAddress}. Horario: {pickupHours}.',
+        'Elige "Recoger en tienda" al finalizar la compra. Te avisamos por WhatsApp cuando esté listo; trae tu documento y el número de pedido.',
+      ],
+    },
+    {
       heading: 'Seguimiento',
       paragraphs: ['Cuando despachemos tu pedido te enviamos por WhatsApp el número de guía para que lo sigas en la página de la transportadora.'],
     },
@@ -202,6 +209,7 @@ export const faq: FaqGroup[] = [
     topic: 'Envíos',
     items: [
       { q: '¿Cuánto cuesta el envío?', a: 'Es gratis en compras desde {freeShipping}. En compras de menor valor cuesta {shippingCost}.' },
+      { q: '¿Puedo recoger mi pedido en la tienda?', a: 'Sí, y es gratis. Elige "Recoger en tienda" al finalizar la compra y recógelo en {pickupAddress}, {pickupHours}. Te avisamos por WhatsApp cuando esté listo.' },
       { q: '¿Cuánto se demora mi pedido?', a: 'Llega en {deliveryTime}, según la ciudad. Te enviamos el número de guía por WhatsApp.', link: { href: '/envios', label: 'Ver política de envíos' } },
     ],
   },

@@ -10,6 +10,7 @@ el archivo donde se cambia, para que el reemplazo sea solo de datos.
 - [ ] Ciudad o ciudades donde está la tienda (`city`).
 - [ ] Correo de contacto (`email`) y horario de atención (`schedule`).
 - [ ] Razón social y NIT (`legalName`, `nit`), que aparecen en términos y privacidad.
+- [ ] **Recoger en tienda**: dirección del local (`pickupAddress`) y horario de recogida (`pickupHours`). Hoy son de ejemplo. Si no hay local físico, hay que quitar la opción del checkout, de Envíos y de la FAQ.
 - [ ] Monto mínimo para envío gratis (`freeShippingFrom`, hoy $200.000).
 - [ ] Costo de envío cuando no aplica envío gratis (`shippingCost`, hoy $12.000 de ejemplo). Si la transportadora cobra distinto por ciudad, hay que definir las tarifas.
 - [ ] Medios de pago que de verdad se aceptan (`paymentMethods`, hoy: tarjeta, PSE, Nequi y contra entrega).
@@ -55,6 +56,7 @@ Las páginas ya existen con textos de ejemplo. Los valores de envío, pagos y co
 ## 7. Publicación (no se hizo en modo autónomo: requiere cuentas y decisiones)
 - [ ] Deploy de producción en Vercel desde `main`, cuando se apruebe `desarrollo`.
 - [ ] Dominio definitivo y su configuración en Vercel (DNS).
+- [ ] Variable `NEXT_PUBLIC_INDEXABLE=true` **solo en el entorno de producción** de Vercel, cuando el dominio y los datos sean reales. Mientras no esté en `true` (como ahora en local y en previews), el sitio no se deja indexar: `robots.txt` con `Disallow: /`, `noindex, nofollow` en todas las páginas y sin JSON-LD. Se lee al compilar: después de cambiarla hay que volver a desplegar.
 - [ ] Variable de entorno `NEXT_PUBLIC_SITE_URL` en Vercel con el dominio final. Sin ella, se usa el dominio de producción de Vercel y, en local, `https://salasstore.example`. De este valor dependen las URLs canónicas, el sitemap, `robots.txt`, Open Graph y el JSON-LD.
 - [ ] Verificar el dominio en Google Search Console y enviar `/sitemap.xml`.
 - [ ] Imagen para compartir en redes con el logo y fotos reales (hoy es generada, con tipografía genérica) — `src/app/opengraph-image.tsx`. Ícono de iPhone con el logo — `src/app/apple-icon.tsx`. Favicon — `src/app/icon.svg` (agregar también `src/app/favicon.ico` para lectores RSS y rastreadores antiguos).
