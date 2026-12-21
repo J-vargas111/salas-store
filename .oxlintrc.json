@@ -1,9 +1,10 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc", "nextjs"],
+  "plugins": ["react", "typescript", "oxc", "nextjs", "jsx-a11y"],
   "ignorePatterns": [".next/**", "next-env.d.ts"],
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/exhaustive-deps": "warn"
+    "react/exhaustive-deps": "warn",
+    "jsx-a11y/prefer-tag-over-role": "off"
   }
 }

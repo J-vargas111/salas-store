@@ -1,14 +1,16 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import ContentPage from '@/components/ContentPage'
 import SizeGuideTable from '@/components/SizeGuideTable'
 import { sizeGuides } from '@/data/size-guides'
 import { whatsappLink } from '@/data/store'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Guía de tallas',
   description: 'Medidas de referencia para camisetas, buzos, chaquetas, jeans, pantalones y zapatos.',
-}
+  path: '/guia-de-tallas',
+})
 
 export default function SizeGuidePage() {
   return (

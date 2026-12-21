@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, type ReactNode } from 'react'
+import { useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
+import { useModal } from '@/lib/use-modal'
 
 interface Props {
   /** Título visible del panel (también es su nombre accesible). */
@@ -21,28 +22,22 @@ interface Props {
  * cierra con Escape o tocando el fondo, y bloquea el scroll de la página.
  */
 export default function BottomSheet({ title, onClose, children, footer, className = '' }: Props) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = overflow
-    }
-  }, [onClose])
+  const panel = useRef<HTMLDivElement>(null)
+  const titleId = useId()
+  useModal(panel, true, onClose)
 
   return createPortal(
     <div className={`fixed inset-0 z-50 ${className}`}>
-      <div className="absolute inset-0 bg-ink/50" onClick={onClose} />
+      <div className="absolute inset-0 bg-ink/50" onClick={onClose} aria-hidden="true" />
       <div
+        ref={panel}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="bottom-sheet-title"
+        aria-labelledby={titleId}
         className="absolute inset-x-0 bottom-0 flex max-h-[88vh] animate-rise flex-col rounded-t-3xl bg-bone lg:left-1/2 lg:right-auto lg:w-full lg:max-w-2xl lg:-translate-x-1/2"
       >
         <div className="flex items-start justify-between gap-4 px-5 pt-5">
-          <div id="bottom-sheet-title" className="min-w-0 flex-1">{title}</div>
+          <div id={titleId} className="min-w-0 flex-1">{title}</div>
           <button onClick={onClose} className="-mr-2 -mt-1 grid h-11 w-11 shrink-0 place-items-center" aria-label="Cerrar">
             <X size={22} />
           </button>

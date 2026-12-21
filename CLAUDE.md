@@ -37,6 +37,9 @@ src/
     favoritos/              # productos guardados en el navegador
     cuenta/ cuenta/registro/  # ingresar y registro (solo interfaz)
     not-found.tsx           # página 404
+    error.tsx               # página de error inesperado
+    sitemap.ts robots.ts manifest.ts   # SEO y PWA básicos
+    opengraph-image.tsx apple-icon.tsx # imágenes generadas con next/og
   types.ts                  # tipos con forma de tablas: Category, Product, Variant, ProductImage, CartItem
   data/                     # DATOS DE EJEMPLO (solo se leen desde lib/catalog.ts, salvo store.ts)
     store.ts                # WhatsApp, redes, envío gratis, medios de pago, textos cortos
@@ -53,6 +56,8 @@ src/
     format.ts               # formato de pesos colombianos
     store-text.ts           # llena marcadores ({freeShipping}, {email}…) con datos de store.ts
     favorites.ts            # favoritos en localStorage (useSyncExternalStore)
+    seo.ts                  # pageMetadata (canónica + Open Graph) y JSON-LD
+    use-modal.ts            # Escape, foco atrapado y retorno de foco en paneles
   context/CartContext.tsx   # carrito guardado en localStorage (useSyncExternalStore)
   components/               # Navbar, Hero, Categories, ProductGrid, ProductCard,
                             # GiftBanner, Benefits, BrandStory, Newsletter, Footer,
@@ -61,7 +66,7 @@ src/
                             # ProductGallery, ProductInfo, CartLine, CartView,
                             # OrderTotals, CheckoutForm, OrderConfirmation,
                             # ContentPage, SizeGuideTable, FavoriteButton, FavoritesView,
-                            # FormField, ContactForm, AuthForm
+                            # FormField, ContactForm, AuthForm, JsonLd
 docs/
   DECISIONES.md             # decisiones tomadas (una línea por decisión, con fecha)
   ESQUEMA.md                # borrador del esquema de base de datos (Supabase, fase 7)
@@ -90,8 +95,8 @@ Objetivo: maquetado completo de la tienda con datos de ejemplo, sin backend. El 
 - [x] **2. Catálogo**: `/tienda` y `/categoria/[slug]` con filtros (talla, precio, marca, color), orden (precio, novedad) y búsqueda.
 - [x] **3. Producto**: `/producto/[slug]` con galería, selector de talla, guía de tallas, productos relacionados y botón "Pedir por WhatsApp".
 - [x] **4. Compra**: `/carrito`, `/checkout` (formulario de datos y envío, solo UI), `/pedido-confirmado` y pedido por WhatsApp con el resumen del carrito. Carrito persistente en localStorage.
-- [ ] **5. Páginas restantes**: nosotros, contacto, envíos, cambios y devoluciones, preguntas frecuentes, términos, privacidad, favoritos, cuenta (login/registro solo UI) y 404.
-- [ ] **6. Pulido**: animaciones, accesibilidad, revisión en 390px y 1440px, SEO básico (metadata, Open Graph, sitemap) y deploy a Vercel.
+- [x] **5. Páginas restantes**: nosotros, contacto, envíos, cambios y devoluciones, preguntas frecuentes, términos, privacidad, favoritos, cuenta (login/registro solo UI) y 404.
+- [x] **6. Pulido**: animaciones, accesibilidad, revisión en 390px y 1440px, SEO básico (metadata, Open Graph, sitemap) y deploy a Vercel. *(Deploy de producción y dominio pendientes: ver `docs/PENDIENTES-CLIENTE.md`.)*
 - [ ] **7. Supabase** (después de que el cliente apruebe): tablas reales, auth, pedidos y panel para administrar productos.
 
 Pendientes del cliente (en cualquier fase): fotos reales (`images` en `products.ts`), logo (`components/Logo.tsx`), datos reales en `data/store.ts`, textos de beneficios, envíos, medios de pago y cambios.

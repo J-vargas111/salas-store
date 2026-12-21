@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react'
 import Logo from '@/components/Logo'
 import SearchOverlay from '@/components/SearchOverlay'
 import { useCart } from '@/context/CartContext'
 import { useFavorites } from '@/lib/favorites'
+import { useModal } from '@/lib/use-modal'
 import type { Category } from '@/types'
 
 interface Props {
@@ -32,9 +33,9 @@ export default function Navbar({ categories }: Props) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
-  }, [menuOpen])
+  const menuPanel = useRef<HTMLElement>(null)
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
+  useModal(menuPanel, menuOpen, closeMenu)
 
   return (
     <header
@@ -48,6 +49,7 @@ export default function Navbar({ categories }: Props) {
             className="-ml-2 grid h-11 w-11 place-items-center lg:hidden"
             onClick={() => setMenuOpen(true)}
             aria-label="Abrir menú"
+            aria-expanded={menuOpen}
           >
             <Menu size={22} />
           </button>
@@ -113,13 +115,18 @@ export default function Navbar({ categories }: Props) {
       {/* Menú móvil */}
       <div
         className={`fixed inset-0 z-50 lg:hidden ${menuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
-        aria-hidden={!menuOpen}
+        inert={!menuOpen}
       >
         <div
           className={`absolute inset-0 bg-ink/50 transition-opacity duration-300 ${menuOpen ? 'opacity-100' : 'opacity-0'}`}
-          onClick={() => setMenuOpen(false)}
+          onClick={closeMenu}
+          aria-hidden="true"
         />
         <aside
+          ref={menuPanel}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menú"
           className={`absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-ink text-bone transition-transform duration-300 ${
             menuOpen ? 'translate-x-0' : '-translate-x-full'
           }`}

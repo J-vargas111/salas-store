@@ -33,7 +33,7 @@ export default function ProductCard({ product }: { product: Product }) {
   const href = `/producto/${product.slug}`
 
   return (
-    <article className="group">
+    <article className="reveal group">
       <div
         className="relative aspect-[4/5] overflow-hidden rounded-3xl"
         style={{ backgroundColor: product.art.bg }}

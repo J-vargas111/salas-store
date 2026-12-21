@@ -37,6 +37,9 @@ src/
     favoritos/              # productos guardados en el navegador
     cuenta/ cuenta/registro/  # ingresar y registro (solo interfaz)
     not-found.tsx           # página 404
+    error.tsx               # página de error inesperado
+    sitemap.ts robots.ts manifest.ts   # SEO y PWA básicos
+    opengraph-image.tsx apple-icon.tsx # imágenes generadas con next/og
   types.ts                  # tipos con forma de tablas: Category, Product, Variant, ProductImage, CartItem
   data/                     # DATOS DE EJEMPLO (solo se leen desde lib/catalog.ts, salvo store.ts)
     store.ts                # WhatsApp, redes, envío gratis, medios de pago, textos cortos
@@ -53,6 +56,8 @@ src/
     format.ts               # formato de pesos colombianos
     store-text.ts           # llena marcadores ({freeShipping}, {email}…) con datos de store.ts
     favorites.ts            # favoritos en localStorage (useSyncExternalStore)
+    seo.ts                  # pageMetadata (canónica + Open Graph) y JSON-LD
+    use-modal.ts            # Escape, foco atrapado y retorno de foco en paneles
   context/CartContext.tsx   # carrito guardado en localStorage (useSyncExternalStore)
   components/               # Navbar, Hero, Categories, ProductGrid, ProductCard,
                             # GiftBanner, Benefits, BrandStory, Newsletter, Footer,
@@ -61,7 +66,7 @@ src/
                             # ProductGallery, ProductInfo, CartLine, CartView,
                             # OrderTotals, CheckoutForm, OrderConfirmation,
                             # ContentPage, SizeGuideTable, FavoriteButton, FavoritesView,
-                            # FormField, ContactForm, AuthForm
+                            # FormField, ContactForm, AuthForm, JsonLd
 docs/
   DECISIONES.md             # decisiones tomadas (una línea por decisión, con fecha)
   ESQUEMA.md                # borrador del esquema de base de datos (Supabase, fase 7)

@@ -4,8 +4,10 @@ import { notFound } from 'next/navigation'
 import ProductCard from '@/components/ProductCard'
 import ProductGallery from '@/components/ProductGallery'
 import ProductInfo from '@/components/ProductInfo'
+import JsonLd from '@/components/JsonLd'
 import SectionTitle from '@/components/SectionTitle'
 import { getCategories, getProductBySlug, getProducts, getRelatedProducts } from '@/lib/catalog'
+import { breadcrumbJsonLd, pageMetadata, productJsonLd } from '@/lib/seo'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -21,7 +23,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const product = await getProductBySlug(slug)
-  return product ? { title: product.name, description: product.description } : {}
+  return product ? pageMetadata({
+        title: product.name,
+        description: product.description,
+        path: `/producto/${product.slug}`,
+        image: product.images[0] ? { url: product.images[0].url, alt: product.images[0].alt } : undefined,
+      }) : {}
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -35,6 +42,16 @@ export default async function ProductPage({ params }: Props) {
   return (
     // El espacio para la barra fija inferior de móvil lo reserva ProductInfo en <body>.
     <div>
+      <JsonLd
+        data={[
+          productJsonLd(product, category),
+          breadcrumbJsonLd([
+            { name: 'Inicio', path: '/' },
+            ...(category ? [{ name: category.name, path: `/categoria/${category.slug}` }] : []),
+            { name: product.name, path: `/producto/${product.slug}` },
+          ]),
+        ]}
+      />
       <section className="mx-auto max-w-[1320px] px-4 pb-16 pt-8 sm:px-6 lg:pb-24 lg:pt-10">
         <nav aria-label="Ruta de navegación" className="mb-6 truncate text-sm text-smoke">
           <Link href="/" className="transition hover:text-blood">Inicio</Link>
