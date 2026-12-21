@@ -27,11 +27,13 @@ src/
     page.tsx                # portada (arma la página por secciones)
     tienda/                 # catálogo completo con filtros, orden y búsqueda
     categoria/[slug]/       # catálogo de una categoría (mismo componente que /tienda)
+    producto/[slug]/        # detalle de producto (galería, tallas, guía, WhatsApp, relacionados)
   types.ts                  # tipos con forma de tablas: Category, Product, Variant, ProductImage, CartItem
   data/                     # DATOS DE EJEMPLO (solo se leen desde lib/catalog.ts, salvo store.ts)
     store.ts                # WhatsApp, redes, envío gratis, medios de pago, textos cortos
     categories.ts           # categorías
     products.ts             # catálogo de muestra (32 productos) con variantes por talla y stock
+    size-guides.ts          # guías de tallas (medidas de ejemplo)
   lib/
     catalog.ts              # capa de datos async: getProducts, getFacets, getProductBySlug, getCategories...
     catalog-params.ts       # filtros <-> URL (?talla=m,l&marca=tempo&orden=precio-asc)
@@ -41,7 +43,8 @@ src/
   components/               # Navbar, Hero, Categories, ProductGrid, ProductCard,
                             # GiftBanner, Benefits, BrandStory, Newsletter, Footer,
                             # CartDrawer, WhatsAppButton, ProductArt (ilustraciones SVG),
-                            # BottomSheet, SizeSheet, Catalog, FilterPanel, SearchOverlay
+                            # BottomSheet, SizeSheet, Catalog, FilterPanel, SearchOverlay,
+                            # ProductGallery, ProductInfo
 docs/
   DECISIONES.md             # decisiones tomadas (una línea por decisión, con fecha)
   ESQUEMA.md                # borrador del esquema de base de datos (Supabase, fase 7)

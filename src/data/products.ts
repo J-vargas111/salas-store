@@ -77,7 +77,7 @@ export const products: Product[] = [
     price: 169900, color: 'Negro', created_at: '2026-09-22T10:00:00Z',
     description: 'Hoodie oversize con logo bordado en el pecho y puños reforzados.',
     art: { kind: 'hoodie', color: '#111111', bg: '#e3311d' },
-  }, LETRAS, [2, 3, 3, 1]),
+  }, LETRAS, [0, 0, 0, 0]), // agotado a propósito, para probar el estado "Agotado"
   product({
     id: 'p17', slug: 'chaqueta-denim-clasica', name: 'Chaqueta Denim Clásica', brand: 'Denim Co.', category_id: 'c1',
     price: 229900, color: 'Azul', badge: 'Top', created_at: '2026-06-14T10:00:00Z',

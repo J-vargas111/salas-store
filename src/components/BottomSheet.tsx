@@ -17,7 +17,7 @@ interface Props {
 
 /**
  * Panel que sube desde abajo, pensado para móvil. Se usa en el selector de talla
- * de la tarjeta y en los filtros del catálogo. Se monta solo mientras está abierto:
+ * de la tarjeta, en los filtros del catálogo y en la guía de tallas. En escritorio se ve centrado y más angosto. Se monta solo mientras está abierto:
  * cierra con Escape o tocando el fondo, y bloquea el scroll de la página.
  */
 export default function BottomSheet({ title, onClose, children, footer, className = '' }: Props) {
@@ -39,7 +39,7 @@ export default function BottomSheet({ title, onClose, children, footer, classNam
         role="dialog"
         aria-modal="true"
         aria-labelledby="bottom-sheet-title"
-        className="absolute inset-x-0 bottom-0 flex max-h-[88vh] animate-rise flex-col rounded-t-3xl bg-bone"
+        className="absolute inset-x-0 bottom-0 flex max-h-[88vh] animate-rise flex-col rounded-t-3xl bg-bone lg:left-1/2 lg:right-auto lg:w-full lg:max-w-2xl lg:-translate-x-1/2"
       >
         <div className="flex items-start justify-between gap-4 px-5 pt-5">
           <div id="bottom-sheet-title" className="min-w-0 flex-1">{title}</div>

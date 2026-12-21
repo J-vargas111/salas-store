@@ -177,11 +177,15 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
   return products.find((p) => p.slug === slug && p.is_active) ?? null
 }
 
-/** Productos de la misma categoría, sin incluir el producto actual. */
+/**
+ * Productos relacionados: primero de la misma categoría; si no alcanzan,
+ * se completa con novedades de otras categorías. Nunca incluye el producto actual.
+ */
 export async function getRelatedProducts(id: string, limit = 4): Promise<Product[]> {
   const product = products.find((p) => p.id === id)
   if (!product) return []
-  return products
-    .filter((p) => p.is_active && p.id !== id && p.category_id === product.category_id)
-    .slice(0, limit)
+  const others = (await getProducts({ sort: 'novedad' })).filter((p) => p.id !== id)
+  const same = others.filter((p) => p.category_id === product.category_id)
+  const rest = others.filter((p) => p.category_id !== product.category_id)
+  return [...same, ...rest].slice(0, limit)
 }
