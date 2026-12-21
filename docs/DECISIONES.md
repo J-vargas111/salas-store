@@ -48,3 +48,4 @@ Una línea por decisión, con la fecha.
 ## Fase 2 — Ajustes de la revisión (2026-12-21)
 - 2026-12-21 · "Tienda" (`/tienda`) es el primer link del navbar y del menú móvil, antes de las categorías.
 - 2026-12-21 · Los rangos de precio (`priceRanges` en `src/data/store.ts`) se quedan como están. **Pendiente**: revisarlos cuando llegue el catálogo real del cliente.
+- 2026-12-21 · Búsqueda: la consulta se divide en palabras y un producto coincide si aparecen **todas**. Busca en nombre, marca, descripción, color y nombre de la categoría. Plurales simples normalizados en consulta y texto (quita "es" o "s" final en palabras de más de 3 letras): "relojes", "zapatos", "camisetas", "lociones" y "reloj negro" ya dan resultados.

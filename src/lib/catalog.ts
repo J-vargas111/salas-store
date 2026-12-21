@@ -54,6 +54,23 @@ const LETTER_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 const normalize = (text: string) =>
   text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
+/** Plural simple: quita "es" o "s" final en palabras de más de 3 letras ("relojes" -> "reloj"). */
+const singular = (word: string) =>
+  word.length <= 3 ? word : word.endsWith('es') ? word.slice(0, -2) : word.endsWith('s') ? word.slice(0, -1) : word
+
+/** Texto sin tildes, en minúsculas, en palabras sueltas y en singular. */
+const toTerms = (text: string) =>
+  normalize(text)
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .map(singular)
+
+/** Texto en el que se busca: nombre, marca, descripción, color y categoría. */
+const searchText = (p: Product) => {
+  const category = categories.find((c) => c.id === p.category_id)?.name ?? ''
+  return toTerms(`${p.name} ${p.brand} ${p.description} ${p.color} ${category}`).join(' ')
+}
+
 const inRange = (price: number, rangeId: string) => {
   const range = priceRanges.find((r) => r.id === rangeId)
   return !!range && (range.min === undefined || price >= range.min) && (range.max === undefined || price < range.max)
@@ -70,9 +87,13 @@ function applyFilters(list: Product[], f: ProductFilters): Product[] {
   if (f.colors?.length) list = list.filter((p) => f.colors!.includes(slugify(p.color)))
   if (f.prices?.length) list = list.filter((p) => f.prices!.some((id) => inRange(p.price, id)))
   if (f.onSale) list = list.filter((p) => p.compare_at_price !== undefined)
-  if (f.search?.trim()) {
-    const q = normalize(f.search.trim())
-    list = list.filter((p) => normalize(`${p.name} ${p.brand} ${p.description}`).includes(q))
+  // Búsqueda: el producto coincide si TODAS las palabras de la consulta aparecen.
+  const terms = toTerms(f.search ?? '')
+  if (terms.length) {
+    list = list.filter((p) => {
+      const text = searchText(p)
+      return terms.every((t) => text.includes(t))
+    })
   }
   return list
 }

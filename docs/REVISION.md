@@ -19,6 +19,7 @@ Rama: `fase/catalogo` (sobre `main` con la fase 1 ya integrada)
 - **Cambio no discutido en el grilling**: las opciones seleccionadas se siguen mostrando aunque se queden sin productos (ej. `talla=m` + `marca=tempo`); si no, no habría forma de desmarcarlas desde la barra lateral.
 - `/tienda` y `/categoria/[slug]` ya no son estáticas: se renderizan en cada visita.
 - Ajuste de la revisión: "Tienda" (`/tienda`) es el primer link del navbar y del menú móvil.
+- Ajuste de la revisión: búsqueda por palabras (todas deben aparecer) en nombre, marca, descripción, color y categoría, con plurales simples ("relojes" encuentra "Reloj").
 - Pendiente: revisar los rangos de precio (`priceRanges` en `src/data/store.ts`) cuando llegue el catálogo real.
 
 ## Cómo probarlo
@@ -28,4 +29,5 @@ Rama: `fase/catalogo` (sobre `main` con la fase 1 ya integrada)
 4. Abrir `/tienda?talla=m&marca=tempo`: sale "Sin resultados" con sugerencias; "Limpiar filtros" vuelve a `/tienda`.
 5. Cambiar el orden a "Precio: menor a mayor" y revisar los precios.
 6. "Tienda" en el navbar (y en el menú móvil) → `/tienda`. Lupa del navbar → escribir "reloj" → Enter: lleva a `/tienda?q=reloj`. "Ofertas" del navbar → `/tienda?oferta=1`.
-7. En móvil (390px), abrir `/categoria/zapatos` → "Filtros" → talla 43: el botón dice "Ver 5 productos" y al tocarlo se cierra el panel.
+7. Buscar "relojes", "zapatos", "camisetas", "lociones" y "reloj negro": todas dan resultados. "xyz" da "Sin resultados".
+8. En móvil (390px), abrir `/categoria/zapatos` → "Filtros" → talla 43: el botón dice "Ver 5 productos" y al tocarlo se cierra el panel.
