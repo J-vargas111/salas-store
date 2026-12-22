@@ -10,6 +10,7 @@ import { pruneOrphanPhotos } from '@/lib/admin/products'
 import { resetDemoData } from '@/lib/admin/reset'
 import { logout, useAdminSession } from '@/lib/admin/session'
 import { useModal } from '@/lib/use-modal'
+import { useScrollLock } from '@/lib/use-scroll-lock'
 
 const NAV: { href: string; label: string; icon: LucideIcon }[] = [
   { href: '/admin', label: 'Resumen', icon: LayoutDashboard },
@@ -32,6 +33,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   const menuPanel = useRef<HTMLElement>(null)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   useModal(menuPanel, menuOpen, closeMenu)
+  useScrollLock(menuOpen)
 
   // Sin sesión, todo /admin lleva al login (y con sesión, el login lleva al resumen).
   useEffect(() => {

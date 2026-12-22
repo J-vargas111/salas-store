@@ -8,6 +8,7 @@ import { useCart } from '@/context/CartContext'
 import { formatCOP } from '@/lib/format'
 import { store } from '@/data/store'
 import { useModal } from '@/lib/use-modal'
+import { useScrollLock } from '@/lib/use-scroll-lock'
 
 export default function CartDrawer() {
   const { items, isOpen, close, total, count } = useCart()
@@ -16,6 +17,7 @@ export default function CartDrawer() {
 
   const panel = useRef<HTMLElement>(null)
   useModal(panel, isOpen, close)
+  useScrollLock(isOpen)
 
   return (
     // inert: cerrado no se puede enfocar ni lo leen los lectores de pantalla.

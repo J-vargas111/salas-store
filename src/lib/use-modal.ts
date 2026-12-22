@@ -10,9 +10,11 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  * - al abrir pone el foco dentro del panel (en `[data-autofocus]` si existe, o en el primer elemento enfocable),
  * - mantiene el foco dentro del panel con Tab,
  * - al cerrar devuelve el foco al elemento que lo tenía antes (normalmente el botón que lo abrió),
- * - opcionalmente bloquea el scroll de la página.
+ *
+ * Todos los focus() usan preventScroll para no mover la página. El bloqueo del scroll lo hace
+ * cada panel con useScrollLock.
  */
-export function useModal(panel: RefObject<HTMLElement | null>, open: boolean, onClose: () => void, { lockScroll = true } = {}) {
+export function useModal(panel: RefObject<HTMLElement | null>, open: boolean, onClose: () => void) {
   const closeRef = useRef(onClose)
   useEffect(() => {
     closeRef.current = onClose
@@ -39,22 +41,18 @@ export function useModal(panel: RefObject<HTMLElement | null>, open: boolean, on
       const last = list[list.length - 1]
       if (e.shiftKey && (document.activeElement === first || !el?.contains(document.activeElement))) {
         e.preventDefault()
-        last.focus()
+        last.focus({ preventScroll: true })
       } else if (!e.shiftKey && (document.activeElement === last || !el?.contains(document.activeElement))) {
         e.preventDefault()
-        first.focus()
+        first.focus({ preventScroll: true })
       }
     }
     document.addEventListener('keydown', onKey)
 
-    const overflow = document.body.style.overflow
-    if (lockScroll) document.body.style.overflow = 'hidden'
-
     return () => {
       document.removeEventListener('keydown', onKey)
-      if (lockScroll) document.body.style.overflow = overflow
       // Si el elemento anterior sigue en la página, se le devuelve el foco.
       if (previous?.isConnected) previous.focus({ preventScroll: true })
     }
-  }, [open, panel, lockScroll])
+  }, [open, panel])
 }

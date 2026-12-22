@@ -4,10 +4,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react'
 import Logo from '@/components/Logo'
+import Portal from '@/components/Portal'
 import SearchOverlay from '@/components/SearchOverlay'
 import { useCart } from '@/context/CartContext'
 import { useFavorites } from '@/lib/favorites'
 import { useModal } from '@/lib/use-modal'
+import { useScrollLock } from '@/lib/use-scroll-lock'
 import type { Category } from '@/types'
 
 interface Props {
@@ -36,6 +38,7 @@ export default function Navbar({ categories }: Props) {
   const menuPanel = useRef<HTMLElement>(null)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   useModal(menuPanel, menuOpen, closeMenu)
+  useScrollLock(menuOpen)
 
   return (
     <header
@@ -50,6 +53,7 @@ export default function Navbar({ categories }: Props) {
             onClick={() => setMenuOpen(true)}
             aria-label="Abrir menú"
             aria-expanded={menuOpen}
+            aria-controls="menu-movil"
           >
             <Menu size={22} />
           </button>
@@ -110,71 +114,82 @@ export default function Navbar({ categories }: Props) {
         </div>
       </nav>
 
-      {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
+      {/*
+        El buscador y el menú móvil van en un portal a <body>: el header aplica backdrop-blur al
+        hacer scroll y eso crea un containing block que atraparía los paneles fixed dentro del header.
+      */}
+      {searchOpen && (
+        <Portal>
+          <SearchOverlay onClose={() => setSearchOpen(false)} />
+        </Portal>
+      )}
 
       {/* Menú móvil */}
-      <div
-        className={`fixed inset-0 z-50 lg:hidden ${menuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
-        inert={!menuOpen}
-      >
+      <Portal>
         <div
-          className={`absolute inset-0 bg-ink/50 transition-opacity duration-300 ${menuOpen ? 'opacity-100' : 'opacity-0'}`}
-          onClick={closeMenu}
-          aria-hidden="true"
-        />
-        <aside
-          ref={menuPanel}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menú"
-          className={`absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-ink text-bone transition-transform duration-300 ${
-            menuOpen ? 'translate-x-0' : '-translate-x-full'
-          }`}
+          className={`fixed inset-0 z-50 lg:hidden ${menuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
+          inert={!menuOpen}
         >
-          <div className="flex h-[72px] items-center justify-between px-5">
-            <Logo light />
-            <button onClick={() => setMenuOpen(false)} className="grid h-11 w-11 place-items-center" aria-label="Cerrar menú">
-              <X size={22} />
-            </button>
-          </div>
-          <ul className="flex-1 overflow-y-auto px-5 pt-4">
-            {links.map((c, i) => (
-              <li key={c.id} className="border-b border-bone/10">
-                <Link
-                  href={c.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex w-full items-baseline justify-between py-4 text-left"
-                >
-                  <span className="font-display text-4xl tracking-wide">{c.name.toUpperCase()}</span>
-                  <span className="text-xs text-bone/50">0{i + 1}</span>
+          <div
+            className={`absolute inset-0 bg-ink/50 transition-opacity duration-300 ${menuOpen ? 'opacity-100' : 'opacity-0'}`}
+            onClick={closeMenu}
+            aria-hidden="true"
+          />
+          <aside
+            id="menu-movil"
+            ref={menuPanel}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menú"
+            className={`absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-ink text-bone transition-transform duration-300 ${
+              menuOpen ? 'translate-x-0' : '-translate-x-full'
+            }`}
+          >
+            <div className="flex h-[72px] items-center justify-between px-5">
+              <Logo light />
+              <button onClick={() => setMenuOpen(false)} className="grid h-11 w-11 place-items-center" aria-label="Cerrar menú">
+                <X size={22} />
+              </button>
+            </div>
+            <ul className="flex-1 overflow-y-auto px-5 pt-4">
+              {links.map((c, i) => (
+                <li key={c.id} className="border-b border-bone/10">
+                  <Link
+                    href={c.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex w-full items-baseline justify-between py-4 text-left"
+                  >
+                    <span className="font-display text-4xl tracking-wide">{c.name.toUpperCase()}</span>
+                    <span className="text-xs text-bone/50">0{i + 1}</span>
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/tienda?oferta=1" onClick={() => setMenuOpen(false)} className="block py-4 font-display text-4xl tracking-wide text-blood">
+                  OFERTAS
                 </Link>
               </li>
-            ))}
-            <li>
-              <Link href="/tienda?oferta=1" onClick={() => setMenuOpen(false)} className="block py-4 font-display text-4xl tracking-wide text-blood">
-                OFERTAS
+            </ul>
+            <div className="flex gap-3 px-5 pb-4">
+              <Link
+                href="/favoritos"
+                onClick={() => setMenuOpen(false)}
+                className="flex flex-1 items-center justify-center gap-2 rounded-full border border-bone/20 py-3 text-sm font-semibold"
+              >
+                <Heart size={17} /> Favoritos{favoriteIds.length > 0 && ` (${favoriteIds.length})`}
               </Link>
-            </li>
-          </ul>
-          <div className="flex gap-3 px-5 pb-4">
-            <Link
-              href="/favoritos"
-              onClick={() => setMenuOpen(false)}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full border border-bone/20 py-3 text-sm font-semibold"
-            >
-              <Heart size={17} /> Favoritos{favoriteIds.length > 0 && ` (${favoriteIds.length})`}
-            </Link>
-            <Link
-              href="/cuenta"
-              onClick={() => setMenuOpen(false)}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full border border-bone/20 py-3 text-sm font-semibold"
-            >
-              <User size={17} /> Mi cuenta
-            </Link>
-          </div>
-          <p className="px-5 pb-8 text-sm text-bone/60">Moda masculina · Envíos a todo el país</p>
-        </aside>
-      </div>
+              <Link
+                href="/cuenta"
+                onClick={() => setMenuOpen(false)}
+                className="flex flex-1 items-center justify-center gap-2 rounded-full border border-bone/20 py-3 text-sm font-semibold"
+              >
+                <User size={17} /> Mi cuenta
+              </Link>
+            </div>
+            <p className="px-5 pb-8 text-sm text-bone/60">Moda masculina · Envíos a todo el país</p>
+          </aside>
+        </div>
+      </Portal>
     </header>
   )
 }
