@@ -3,6 +3,7 @@
 import { useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useModal } from '@/lib/use-modal'
+import { useScrollLock } from '@/lib/use-scroll-lock'
 
 interface Action {
   label: string
@@ -22,6 +23,7 @@ export default function ConfirmDialog({ title, children, onClose, actions }: Pro
   const panel = useRef<HTMLDivElement>(null)
   const titleId = useId()
   useModal(panel, true, onClose)
+  useScrollLock(true)
   return createPortal(
     <div className="fixed inset-0 z-[70] grid place-items-center p-4">
       <div className="absolute inset-0 bg-ink/50" onClick={onClose} aria-hidden="true" />

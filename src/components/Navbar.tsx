@@ -9,6 +9,7 @@ import SearchOverlay from '@/components/SearchOverlay'
 import { useCart } from '@/context/CartContext'
 import { useFavorites } from '@/lib/favorites'
 import { useModal } from '@/lib/use-modal'
+import { useScrollLock } from '@/lib/use-scroll-lock'
 import type { Category } from '@/types'
 
 interface Props {
@@ -37,6 +38,7 @@ export default function Navbar({ categories }: Props) {
   const menuPanel = useRef<HTMLElement>(null)
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   useModal(menuPanel, menuOpen, closeMenu)
+  useScrollLock(menuOpen)
 
   return (
     <header
@@ -51,6 +53,7 @@ export default function Navbar({ categories }: Props) {
             onClick={() => setMenuOpen(true)}
             aria-label="Abrir menú"
             aria-expanded={menuOpen}
+            aria-controls="menu-movil"
           >
             <Menu size={22} />
           </button>
@@ -133,6 +136,7 @@ export default function Navbar({ categories }: Props) {
             aria-hidden="true"
           />
           <aside
+            id="menu-movil"
             ref={menuPanel}
             role="dialog"
             aria-modal="true"

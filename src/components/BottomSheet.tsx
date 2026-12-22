@@ -4,6 +4,7 @@ import { useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import { useModal } from '@/lib/use-modal'
+import { useScrollLock } from '@/lib/use-scroll-lock'
 
 interface Props {
   /** Título visible del panel (también es su nombre accesible). */
@@ -25,6 +26,7 @@ export default function BottomSheet({ title, onClose, children, footer, classNam
   const panel = useRef<HTMLDivElement>(null)
   const titleId = useId()
   useModal(panel, true, onClose)
+  useScrollLock(true)
 
   return createPortal(
     <div className={`fixed inset-0 z-50 ${className}`}>

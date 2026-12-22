@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Search, X } from 'lucide-react'
 import { catalogHref } from '@/lib/catalog-params'
 import { useModal } from '@/lib/use-modal'
+import { useScrollLock } from '@/lib/use-scroll-lock'
 
 /** Buscador que se abre con la lupa del navbar. Lleva a /tienda?q=... */
 export default function SearchOverlay({ onClose }: { onClose: () => void }) {
@@ -12,6 +13,7 @@ export default function SearchOverlay({ onClose }: { onClose: () => void }) {
 
   const panel = useRef<HTMLDivElement>(null)
   useModal(panel, true, onClose)
+  useScrollLock(true)
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
