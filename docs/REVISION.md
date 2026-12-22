@@ -1,6 +1,6 @@
 # Revisión — Fase admin: maqueta del panel de administrador
 
-Rama: `fase/admin` (sale de `main`). Las decisiones del grilling con Juan Camilo están en `docs/DECISIONES.md`, sección "Fase admin — Panel de administrador" (Q1–Q13). **No se ha hecho merge a `main` ni a `desarrollo`: espera tu visto bueno.**
+Rama: `fase/admin` (sale de `main`). Las decisiones del grilling con Juan Camilo están en `docs/DECISIONES.md`, sección "Fase admin — Panel de administrador" (Q1–Q13). Aprobada por Juan Camilo e integrada a `main` y `desarrollo`.
 
 ## Qué se hizo
 - **Rutas**:
@@ -21,6 +21,16 @@ Rama: `fase/admin` (sale de `main`). Las decisiones del grilling con Juan Camilo
   - Filtro por estado y búsqueda. Cambio de estado desde la lista o el detalle; "Enviado" se muestra como "Listo para recoger" en pedidos con recogida.
   - "Restablecer datos de demo" borra productos editados, fotos, pedidos, estados y umbral.
 
+## Ajustes antes del merge (pedidos por Juan Camilo)
+- **Plantillas de tallas**: si la plantilla va a quitar tallas con stock, un diálogo pide confirmación y las nombra. Sin stock en juego se aplica directo.
+- **Fotos huérfanas**: al cargar el panel se borran de IndexedDB las fotos que no usa ningún producto guardado. Hay 2 salvaguardas:
+  - Si los productos guardados no se pueden leer, no se borra nada.
+  - Las fotos de menos de 1 hora se conservan, por si están en un formulario abierto en otra pestaña.
+- **Selector de estado**: verificado en el navegador en los 5 estados (44 px, fondo solo en el contenedor, flecha del color del texto).
+- **Revisor (ronda 3)**: APROBADO, sin bloqueantes.
+  - Se corrigieron sus 2 menores sobre fotos: datos ilegibles y carrera entre pestañas.
+  - Queda anotado un tercero: un stock no numérico cuenta como 0 en la confirmación. Es inofensivo porque el formulario ya lo rechaza.
+
 ## Archivos tocados
 - Movidos con `git mv` a `src/app/(tienda)/`: portada, `error.tsx` y todas las páginas de la tienda.
 - Nuevos en la tienda:
@@ -39,8 +49,6 @@ Rama: `fase/admin` (sale de `main`). Las decisiones del grilling con Juan Camilo
 ## Decisiones y dudas abiertas
 - Todo vive en el navegador de quien usa el panel; la tienda no ve los cambios. El acceso real y los datos compartidos llegan con la fase 7 (Supabase).
 - Pendientes aceptados:
-  - **Fotos huérfanas**: si se suben fotos y se sale sin guardar, quedan en IndexedDB hasta "Restablecer datos de demo".
-  - **Plantillas de tallas**: aplicar una plantilla quita sin avisar las tallas que no están en ella.
   - **`/categoria/no-existe` sin JavaScript**: llega con el HTML vacío y se pinta al cargar el JS, por `dynamicParams = false` (viene de la fase 2).
 - Por confirmar con el cliente: los estados de pedido, el umbral por defecto y quiénes tendrán acceso (ver `PENDIENTES-CLIENTE.md`, sección 8).
 - Nota local: con `next dev` corriendo, `npm run build` falla en la carpeta del repo por los tipos de `.next/dev` (TS6196). Antes de compilar, detén el dev y borra `.next/dev`. El build en una copia limpia pasa.

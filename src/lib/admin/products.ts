@@ -72,6 +72,16 @@ let pruned = false
 export function pruneOrphanPhotos() {
   if (pruned) return
   pruned = true
-  const refs = (store.read() ?? []).flatMap((p) => p.images.map((i) => i.url))
+  const saved = store.read()
+  // Si hay productos guardados pero no se pueden leer (JSON dañado o con otra forma), no se borra
+  // nada: sin la lista no se sabe qué fotos están en uso.
+  let raw: string | null = null
+  try {
+    raw = localStorage.getItem(PRODUCTS_KEY)
+  } catch {
+    return
+  }
+  if (raw !== null && saved === null) return
+  const refs = (saved ?? []).flatMap((p) => p.images.map((i) => i.url))
   void prunePhotos(refs)
 }

@@ -143,3 +143,11 @@ Una línea por decisión, con la fecha.
 - 2026-12-21 · Q11: en inventario se edita el stock por talla directo en la tabla (− / + / campo numérico), con filtro "Solo alertas" y búsqueda.
 - 2026-12-21 · Q12: el formulario de producto tiene fotos, nombre, marca, categoría, precio, precio anterior, color, descripción, etiqueta (Nuevo, Top, Oferta), tallas con stock y activo o inactivo. El precio anterior debe ser mayor que el precio. Las tallas salen de plantillas (S–XL, 28–36, 38–44, Única) y se pueden quitar o agregar. El SKU se genera por talla. **El slug se genera solo al crear**; si luego se edita el nombre, el slug no cambia. Si el slug ya existe se agrega un sufijo `-2`, `-3`… Borrar pide confirmación y sugiere marcar el producto como inactivo.
 - 2026-12-21 · Q13: ciclo normal. Implementar, verificar en 390 y 1440, revisor, REVISION.md, commit y push de `fase/admin`, y parar para la revisión de Juan Camilo. Sin merge a `main` ni a `desarrollo` hasta que lo apruebe.
+
+## Fase admin — Ajustes antes del merge (pedidos por Juan Camilo, 2026-12-21)
+- 2026-12-21 · Plantillas de tallas: si la plantilla va a quitar tallas con stock > 0, se pide confirmación nombrándolas; si no hay stock en juego, se aplica directo.
+- 2026-12-21 · Fotos huérfanas: al cargar el panel se borran de IndexedDB las fotos que no usa ningún producto guardado.
+- 2026-12-21 · Salvaguardas de la limpieza (sugeridas por el revisor):
+  - Si los productos guardados no se pueden leer, no se borra ninguna foto.
+  - Las fotos de menos de 1 hora se conservan, porque pueden estar en un formulario sin guardar de otra pestaña. Se borran en una carga posterior.
+

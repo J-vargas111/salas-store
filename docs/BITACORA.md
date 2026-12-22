@@ -116,4 +116,33 @@ El modo autónomo termina aquí, como indica CLAUDE.md. No se arranca la fase 7.
   - Componente `Select` con flecha propia.
   - BottomSheet centrado en escritorio, con scroll interno.
   - Revalidación de precio y stock en el servidor, anotada en ESQUEMA (fase 7).
-- **Pendiente**: Juan Camilo aprueba el merge de `desarrollo` a `main`. No se hizo merge a `main`.
+- **Resultado**: Juan Camilo aprobó y `desarrollo` se integró a `main` (merge `556f03a`).
+
+---
+
+## Fase admin — Maqueta del panel de administrador
+- **Rama**: `fase/admin`, que sale de `main` y se integra a `main` y a `desarrollo` con la aprobación de Juan Camilo.
+- **Commits**:
+  - `2bf6172`: panel.
+  - `67933c5`: correcciones del revisor.
+  - `9fd89af`: REVISION y fondo del select.
+  - `49be752`: confirmación de plantillas y limpieza de fotos.
+  - Un último commit con las salvaguardas de la limpieza y los docs.
+- **Revisor**:
+  - Ronda 1: CAMBIOS REQUERIDOS. La 404 de categoría inexistente salía con la tienda duplicada.
+  - Ronda 2: APROBADO.
+  - Ronda 3, sobre los ajustes finales: APROBADO.
+- **Qué incluye**:
+  - Rutas: la tienda pasa al grupo `(tienda)/` con `StoreShell`. Las URLs no cambian y las 404 conservan el marco.
+  - `/admin`: login de demo, resumen, productos (búsqueda, crear y editar con fotos en IndexedDB, tallas con stock, activo/inactivo), inventario con alertas y umbral, y pedidos con estados.
+  - Los pedidos del checkout llegan al panel sin número de documento.
+  - "Restablecer datos de demo".
+- **Ajustes antes del merge**:
+  - Confirmación al quitar tallas con stock.
+  - Limpieza de fotos huérfanas al cargar el panel, con margen de 1 hora y sin borrar nada si los datos no se pueden leer.
+- **Decisiones**: grilling Q1–Q13 con Juan Camilo y los ajustes finales, en `DECISIONES.md`. No hubo decisiones autónomas.
+- **Pendientes**:
+  - Acceso real, datos compartidos con la tienda y fotos en Supabase Storage: fase 7.
+  - Confirmar con el cliente los estados de pedido, el umbral y quiénes tendrán acceso (`PENDIENTES-CLIENTE.md`, sección 8).
+  - `/categoria/no-existe` sin JavaScript llega vacía, por `dynamicParams = false` (viene de la fase 2).
+

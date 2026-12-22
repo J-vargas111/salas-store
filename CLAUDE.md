@@ -106,7 +106,7 @@ Objetivo: maquetado completo de la tienda con datos de ejemplo, sin backend. El 
 - [x] **4. Compra**: `/carrito`, `/checkout` (formulario de datos y envío, solo UI), `/pedido-confirmado` y pedido por WhatsApp con el resumen del carrito. Carrito persistente en localStorage.
 - [x] **5. Páginas restantes**: nosotros, contacto, envíos, cambios y devoluciones, preguntas frecuentes, términos, privacidad, favoritos, cuenta (login/registro solo UI) y 404.
 - [x] **6. Pulido**: animaciones, accesibilidad, revisión en 390px y 1440px, SEO básico (metadata, Open Graph, sitemap) y deploy a Vercel. *(Deploy de producción y dominio pendientes: ver `docs/PENDIENTES-CLIENTE.md`.)*
-- [ ] **Panel admin (maqueta)**: `/admin` con login de demo, productos (crear/editar con fotos y tallas), inventario con alertas y pedidos con estados. Solo interfaz; datos en el navegador. Rama `fase/admin`.
+- [x] **Panel admin (maqueta)**: `/admin` con login de demo, productos (crear/editar con fotos y tallas), inventario con alertas y pedidos con estados. Solo interfaz; datos en el navegador. Rama `fase/admin`.
 - [ ] **7. Supabase** (después de que el cliente apruebe): tablas reales, auth, pedidos y panel para administrar productos.
 
 Pendientes del cliente (en cualquier fase): fotos reales (`images` en `products.ts`), logo (`components/Logo.tsx`), datos reales en `data/store.ts`, textos de beneficios, envíos, medios de pago y cambios.

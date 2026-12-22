@@ -74,19 +74,30 @@ export async function deletePhotos(urls: string[]) {
   }
 }
 
+/** Las fotos más recientes que esto no se limpian: pueden estar en un formulario abierto en otra pestaña. */
+const PRUNE_GRACE_MS = 60 * 60 * 1000
+
+/** Momento en que se subió la foto, sacado de su id ("<Date.now() en base 36>-<azar>"). */
+const uploadedAt = (id: string) => parseInt(id.split('-')[0], 36)
+
 /**
- * Borra las fotos que no están en `keep` (referencias "idb:<id>"). Lee y borra en una sola
- * transacción, así que una foto que se suba mientras tanto no entra en la lista.
+ * Borra las fotos que no están en `keep` (referencias "idb:<id>") y tienen más de una hora.
+ * Lee y borra en una sola transacción, así que una subida de esta pestaña queda detrás de ella.
+ * El margen de una hora protege las fotos recién subidas en un formulario sin guardar de otra pestaña.
  */
 export async function prunePhotos(keep: string[]) {
   const ids = new Set(keep.filter(isStoredPhoto).map((u) => u.slice(PREFIX.length)))
+  const cutoff = Date.now() - PRUNE_GRACE_MS
   try {
     await tx('readwrite', (s) => {
       const req = s.openKeyCursor()
       req.onsuccess = () => {
         const cursor = req.result
         if (!cursor) return
-        if (!ids.has(String(cursor.key))) s.delete(cursor.key)
+        const id = String(cursor.key)
+        const time = uploadedAt(id)
+        const recent = Number.isFinite(time) && time > cutoff && time <= Date.now()
+        if (!ids.has(id) && !recent) s.delete(cursor.key)
         cursor.continue()
       }
     })
