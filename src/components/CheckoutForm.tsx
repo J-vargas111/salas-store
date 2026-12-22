@@ -11,6 +11,7 @@ import { useCart } from '@/context/CartContext'
 import { departments, documentTypes } from '@/data/colombia'
 import { store } from '@/data/store'
 import { formatCOP } from '@/lib/format'
+import { saveOrderToInbox } from '@/lib/order-inbox'
 import { LAST_ORDER_KEY, newOrderNumber, orderTotals, type Customer, type Delivery, type Order } from '@/lib/order'
 
 type Field = keyof Customer | 'payment' | 'terms' | 'delivery'
@@ -91,6 +92,8 @@ export default function CheckoutForm() {
       },
     }
     setSubmitting(true)
+    // Copia para el panel de demo (/admin/pedidos), sin número de documento.
+    saveOrderToInbox(order)
     try {
       sessionStorage.setItem(LAST_ORDER_KEY, JSON.stringify(order))
     } catch {

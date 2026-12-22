@@ -1,72 +1,79 @@
-# Revisión — Ajustes antes del merge a main
+# Revisión — Fase admin: maqueta del panel de administrador
 
-Rama: `ajustes/pre-main` (sale de `desarrollo` y se integra a `desarrollo`). Son los cambios que pidió Juan Camilo; las decisiones están en `docs/DECISIONES.md`, sección "Ajustes antes del merge a main".
+Rama: `fase/admin` (sale de `main`). Las decisiones del grilling con Juan Camilo están en `docs/DECISIONES.md`, sección "Fase admin — Panel de administrador" (Q1–Q13). Aprobada por Juan Camilo e integrada a `main` y `desarrollo`.
 
 ## Qué se hizo
-- **Indexación**: se agregó `NEXT_PUBLIC_INDEXABLE`. Mientras no valga `"true"`:
-  - `robots.txt` responde `Disallow: /` y no lista el sitemap.
-  - Todas las páginas llevan `noindex, nofollow`.
-  - No se publica JSON-LD.
-- **Confirmación del pedido**:
-  - Título "¡CASI LISTO!", sin el ✓ de completado.
-  - Aviso destacado: "Tu pedido aún no ha llegado a la tienda…".
-  - WhatsApp es la acción principal: arriba y a todo el ancho.
-- **Recoger en tienda**:
-  - Si se elige, el envío queda en $0 y se ocultan los campos de dirección (no se borra lo escrito).
-  - Se muestran la dirección y el horario del local, que salen de `store.ts`.
-  - Lo reflejan el resumen, la confirmación, el WhatsApp, Envíos y la FAQ.
-- **Componente `Select`**: flecha propia a 16 px del borde. Se usa en el orden del catálogo, el tipo de documento y el departamento.
-- **BottomSheet en escritorio**: centrado, `max-h-[85vh]` y con scroll interno. El foco del botón cerrar es redondo.
-- **ESQUEMA.md**: en la fase 7 el servidor revalida precio y stock al crear el pedido.
+- **Rutas**:
+  - La tienda pasa al grupo `src/app/(tienda)/`, cuyo layout pone el marco con `StoreShell`. Las URLs no cambian.
+  - El panel vive en `src/app/admin/`, con layout propio y `noindex, nofollow`.
+  - Las 404 (URL inexistente, producto o categoría inexistente) y la página de error conservan navbar y footer.
+- **Login y aviso**:
+  - Login de demo: `admin@salasstore.example` / `demo1234`. La sesión dura lo que la pestaña (sessionStorage).
+  - Un aviso fijo dice que el acceso no es seguro y que los cambios solo se guardan en este navegador.
+- **Resumen y productos**:
+  - Resumen: ventas del mes, pedidos pendientes, productos activos, tallas en alerta, últimos pedidos y alertas.
+  - Lista de productos con búsqueda y filtros por categoría y estado.
+  - Crear y editar productos con fotos, nombre, marca, categoría, precio, precio anterior, color, descripción, tallas con stock y SKU, y activo/inactivo.
+  - Las fotos (hasta 5, reducidas a 800 px en WebP) van en IndexedDB. El slug se genera solo al crear, con sufijo -2, -3… si ya existe.
+- **Inventario**: −/+ y campo por talla, umbral de poco stock editable (3 por defecto), filtro "Solo alertas" y búsqueda.
+- **Pedidos**:
+  - 12 pedidos de ejemplo más los que llegan del checkout, que no guardan el número de documento.
+  - Filtro por estado y búsqueda. Cambio de estado desde la lista o el detalle; "Enviado" se muestra como "Listo para recoger" en pedidos con recogida.
+  - "Restablecer datos de demo" borra productos editados, fotos, pedidos, estados y umbral.
+
+## Ajustes antes del merge (pedidos por Juan Camilo)
+- **Plantillas de tallas**: si la plantilla va a quitar tallas con stock, un diálogo pide confirmación y las nombra. Sin stock en juego se aplica directo.
+- **Fotos huérfanas**: al cargar el panel se borran de IndexedDB las fotos que no usa ningún producto guardado. Hay 2 salvaguardas:
+  - Si los productos guardados no se pueden leer, no se borra nada.
+  - Las fotos de menos de 1 hora se conservan, por si están en un formulario abierto en otra pestaña.
+- **Selector de estado**: verificado en el navegador en los 5 estados (44 px, fondo solo en el contenedor, flecha del color del texto).
+- **Revisor (ronda 3)**: APROBADO, sin bloqueantes.
+  - Se corrigieron sus 2 menores sobre fotos: datos ilegibles y carrera entre pestañas.
+  - Queda anotado un tercero: un stock no numérico cuenta como 0 en la confirmación. Es inofensivo porque el formulario ya lo rechaza.
 
 ## Archivos tocados
-- Nuevo: `src/components/Select.tsx`.
-- Modificados:
-  - Componentes: `CheckoutForm`, `OrderConfirmation`, `OrderTotals`, `Catalog`, `BottomSheet` y `JsonLd`.
-  - `src/lib/order.ts`, `seo.ts` y `store-text.ts`.
-  - `src/data/store.ts` y `content.ts`.
-  - En `src/app/`: `layout.tsx`, `robots.ts`, la página de `pedido-confirmado` y las páginas privadas (`nofollow`).
-  - `.env.example`.
-- Docs: `ESQUEMA.md`, `DECISIONES.md`, `PENDIENTES-CLIENTE.md`, `CLAUDE.md` y `README.md`.
+- Movidos con `git mv` a `src/app/(tienda)/`: portada, `error.tsx` y todas las páginas de la tienda.
+- Nuevos en la tienda:
+  - `src/app/(tienda)/layout.tsx` y `not-found.tsx`.
+  - `src/components/StoreShell.tsx` y `NotFoundContent.tsx`.
+- Modificados en la tienda:
+  - `src/app/layout.tsx` y `not-found.tsx`.
+  - `globals.css` (tokens `warn` y `success`).
+  - `src/lib/catalog.ts` (`getAllProducts`).
+  - `CheckoutForm.tsx`, que envía el pedido al panel.
+- Nuevos del panel:
+  - `src/app/admin/**`, `src/components/admin/**` y `src/lib/admin/**`.
+  - `src/lib/order-inbox.ts` y `src/data/orders.ts`.
+- Docs: `DECISIONES.md`, `PENDIENTES-CLIENTE.md`, `CLAUDE.md` y `README.md`.
 
 ## Decisiones y dudas abiertas
-- La forma de entrega viaja en `OrderTotals.delivery`. Los pedidos guardados antes de este cambio se tratan como envío a domicilio.
-- Las páginas privadas pasan a `noindex, nofollow`, para no anular el `nofollow` global.
-- `NEXT_PUBLIC_INDEXABLE` se lee al compilar: si se cambia en Vercel, hay que volver a desplegar.
-- Dudas para el cliente:
-  - La dirección y el horario reales del local. Si no hay local, se quita la opción.
-  - Si "Contra entrega" con recogida significa pagar en el local.
+- Todo vive en el navegador de quien usa el panel; la tienda no ve los cambios. El acceso real y los datos compartidos llegan con la fase 7 (Supabase).
+- Pendientes aceptados:
+  - **`/categoria/no-existe` sin JavaScript**: llega con el HTML vacío y se pinta al cargar el JS, por `dynamicParams = false` (viene de la fase 2).
+- Por confirmar con el cliente: los estados de pedido, el umbral por defecto y quiénes tendrán acceso (ver `PENDIENTES-CLIENTE.md`, sección 8).
+- Nota local: con `next dev` corriendo, `npm run build` falla en la carpeta del repo por los tipos de `.next/dev` (TS6196). Antes de compilar, detén el dev y borra `.next/dev`. El build en una copia limpia pasa.
 
 ## Cómo probarlo
-1. Correr `npm run build && npm run start`. `/robots.txt` debe mostrar `Disallow: /` y el código fuente, `noindex, nofollow`.
-2. Repetir el build con `NEXT_PUBLIC_INDEXABLE=true`: `robots.txt` abierto con sitemap y JSON-LD en las páginas de producto.
-3. Agregar un producto de menos de $200.000 e ir a `/checkout`. Con "Recoger en tienda (gratis)":
-   - el envío pasa a $0,
-   - la dirección se oculta,
-   - aparece el local.
-4. Volver a domicilio: lo escrito sigue ahí.
-5. Confirmar el pedido. Debe aparecer "¡CASI LISTO!" con el aviso. El WhatsApp debe decir "Entrega: Recoger en tienda (gratis)", con la dirección y el horario.
-6. En 1440, abrir la guía de tallas: el panel queda centrado. Con una ventana baja, hace scroll por dentro. Con Tab, el foco de cerrar se ve redondo.
+1. `npm run dev` y abrir `http://localhost:3000/admin`: redirige al login.
+2. Entrar con `admin@salasstore.example` / `demo1234`.
+3. Productos → "Nuevo producto": subir 2 fotos, llenar los datos y las tallas, y guardar. Debe aparecer en la lista con su foto.
+4. Editar el producto y cambiar el nombre: el slug no cambia.
+5. Inventario: bajar una talla a 0 o 1 y ver la alerta. Cambiar el umbral.
+6. En la tienda, hacer un pedido en `/checkout`. Debe aparecer primero en `/admin/pedidos` como Pendiente, sin número de documento. Cambiarle el estado.
+7. Probar en 390 px (menú lateral) y en 1440 px.
+8. "Restablecer datos de demo" vuelve todo al estado inicial.
 
-Verificado con Chrome headless en 390px y 1440px: pruebas nuevas de los ajustes y la prueba de compra de la fase 4, todo OK.
+## Último reporte del revisor (ronda 2)
+VEREDICTO: **APROBADO**
 
-## Reporte del revisor
-```
-VEREDICTO: APROBADO
-
-BLOQUEANTES: Ninguno. Los 6 puntos del pedido se cumplen; verificado ejecutando la app.
-
-MENORES (corregidos después del reporte):
-- <div> dentro de <label> en Select → <span class="relative block">.
-- Cambiar de domicilio a recoger y volver borraba la dirección → campos ocultos con `hidden`, no desmontados;
-  la dirección no se guarda si se recoge.
-- WhatsApp con "Envío:" + "Entrega:" y paréntesis anidados, sin horario → "Entrega: Recoger en tienda (gratis)",
-  "Recoger en: …" y "Horario: …".
-- role="alert" en un aviso fijo → role="status".
-- "Contra entrega" al recoger: anotado para el cliente en PENDIENTES.
-
-VERIFICADO: build y lint ok · robots, noindex/nofollow y JSON-LD con y sin NEXT_PUBLIC_INDEXABLE (worktree
-aparte) · confirmación · ESQUEMA · Select (appearance none, pl 16, pr 44, flecha a 16 px) · BottomSheet
-centrado en 1440x900, 85vh con scroll en 1440x500, foco redondo · recoger en tienda en 390 y 1440 · sin
-scroll horizontal.
-```
+- **Bloqueantes**: ninguno. La 404 duplicada de la ronda 1 está corregida (`67933c5`).
+- **Menores**:
+  - `categoria/[slug]/page.tsx:15`: `dynamicParams = false` deja el HTML de una categoría inexistente sin marco hasta que carga el JS. Viene de antes; queda como pendiente.
+  - `OrderStatusSelect`: el fondo del estado se sumaba dos veces. **Corregido**: el fondo va solo en el contenedor.
+  - Fotos huérfanas y plantillas de tallas: pendientes aceptados.
+- **Verificado**:
+  - build y lint OK; decisiones Q1–Q13 cumplidas.
+  - 404 con un solo navbar, footer y `#contenido`, con carga directa y con navegación, en 390 y 1440 px.
+  - El reset desde el menú móvil maneja bien el foco.
+  - Select de 44 px con la flecha visible. Umbral y stock vacíos se manejan bien.
+  - `toInt` rechaza decimales. Plural correcto. Correos de ejemplo en `@ejemplo.com`.

@@ -7,6 +7,9 @@
   --color-coal: #1b1b1b;
   --color-smoke: #6f6a62;
   --color-blood: #e3311d;
+  /* Estados del panel de administración (avisos y confirmaciones) */
+  --color-warn: #8a5a0b;
+  --color-success: #2f6b4f;
   /* --font-anton y --font-manrope los define next/font en src/app/layout.tsx */
   --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;

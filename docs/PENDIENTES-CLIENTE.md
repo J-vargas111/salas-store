@@ -63,3 +63,9 @@ Las páginas ya existen con textos de ejemplo. Los valores de envío, pagos y co
 - [ ] Imagen para compartir en redes con el logo y fotos reales (hoy es generada, con tipografía genérica) — `src/app/opengraph-image.tsx`. Ícono de iPhone con el logo — `src/app/apple-icon.tsx`. Favicon — `src/app/icon.svg` (agregar también `src/app/favicon.ico` para lectores RSS y rastreadores antiguos).
 - [ ] Revisar la imagen de cada producto en Google (JSON-LD `Product`) cuando haya fotos reales: hoy usa la imagen general.
 
+## 8. Panel de administrador (maqueta en `/admin`)
+- [ ] Revisar el flujo del panel con los datos de demo: el acceso es `admin@salasstore.example` / `demo1234`.
+- [ ] Confirmar los estados de pedido (`pendiente`, `pagado`, `enviado` / "Listo para recoger", `entregado`, `cancelado`) y si falta alguno.
+- [ ] Confirmar el umbral de poco stock por defecto (hoy 3 unidades por talla).
+- [ ] Definir quiénes tendrán acceso al panel. El acceso real (Supabase Auth) y que los cambios lleguen a la tienda son de la fase 7: hoy todo se guarda solo en el navegador de quien lo usa.
+
