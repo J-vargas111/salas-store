@@ -63,11 +63,19 @@ export default function ProductForm({ seedProducts, products, categories, produc
   const [errors, setErrors] = useState<Errors>({})
   const [saveError, setSaveError] = useState('')
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [pendingTemplate, setPendingTemplate] = useState<{ label: string; sizes: string[]; removed: string[] } | null>(null)
 
   const slug = product?.slug ?? uniqueSlug(name, products)
 
-  const applyTemplate = (list: string[]) =>
+  const setTemplate = (list: string[]) =>
     setSizes((rows) => list.map((size) => rows.find((r) => r.size === size) ?? { size, stock: '0' }))
+
+  // Si la plantilla quita tallas con stock, pide confirmación nombrándolas; si no, aplica directo.
+  const applyTemplate = (t: { label: string; sizes: string[] }) => {
+    const removed = sizes.filter((r) => !t.sizes.includes(r.size) && Number(r.stock) > 0).map((r) => r.size)
+    if (removed.length > 0) setPendingTemplate({ ...t, removed })
+    else setTemplate(t.sizes)
+  }
 
   const addSize = () => {
     const size = newSize.trim()
@@ -220,7 +228,7 @@ export default function ProductForm({ seedProducts, products, categories, produc
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <span className="text-sm text-smoke">Plantillas:</span>
               {TEMPLATES.map((t) => (
-                <button key={t.label} type="button" onClick={() => applyTemplate(t.sizes)} className="h-11 rounded-full border-2 border-ink/15 px-4 text-sm font-bold transition hover:border-ink">
+                <button key={t.label} type="button" onClick={() => applyTemplate(t)} className="h-11 rounded-full border-2 border-ink/15 px-4 text-sm font-bold transition hover:border-ink">
                   {t.label}
                 </button>
               ))}
@@ -322,6 +330,27 @@ export default function ProductForm({ seedProducts, products, categories, produc
           </div>
         </div>
       </form>
+
+      {pendingTemplate && (
+        <ConfirmDialog
+          title={`¿Aplicar la plantilla ${pendingTemplate.label}?`}
+          onClose={() => setPendingTemplate(null)}
+          actions={[
+            {
+              label: 'Aplicar y quitar',
+              tone: 'danger',
+              onClick: () => {
+                setTemplate(pendingTemplate.sizes)
+                setPendingTemplate(null)
+              },
+            },
+          ]}
+        >
+          Se quitarán {pendingTemplate.removed.length === 1 ? 'la talla' : 'las tallas'}{' '}
+          <strong className="text-ink">{pendingTemplate.removed.join(', ')}</strong>, que{' '}
+          {pendingTemplate.removed.length === 1 ? 'tiene' : 'tienen'} stock. El cambio se guarda al guardar el producto.
+        </ConfirmDialog>
+      )}
 
       {confirmDelete && product && (
         <ConfirmDialog

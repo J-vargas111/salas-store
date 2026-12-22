@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { Boxes, ClipboardList, LayoutDashboard, LogOut, Menu, RotateCcw, Shirt, X, type LucideIcon } from 'lucide-react'
 import ConfirmDialog from '@/components/admin/ConfirmDialog'
 import Logo from '@/components/Logo'
+import { pruneOrphanPhotos } from '@/lib/admin/products'
 import { resetDemoData } from '@/lib/admin/reset'
 import { logout, useAdminSession } from '@/lib/admin/session'
 import { useModal } from '@/lib/use-modal'
@@ -37,6 +38,11 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     if (session === undefined) return
     if (!session && !onLogin) router.replace(`/admin/login?volver=${encodeURIComponent(pathname)}`)
   }, [session, onLogin, pathname, router])
+
+  // Al cargar el panel con sesión, limpia las fotos que quedaron sin producto.
+  useEffect(() => {
+    if (session) pruneOrphanPhotos()
+  }, [session])
 
   if (onLogin) return <main id="contenido" tabIndex={-1} className="min-h-dvh bg-bone outline-none">{children}</main>
 

@@ -4,7 +4,7 @@
 // se guardan encima en localStorage. La tienda no los ve (ver DECISIONES, fase admin).
 
 import { createLocalStore } from '@/lib/admin/storage'
-import { deletePhotos, isStoredPhoto } from '@/lib/admin/photos'
+import { deletePhotos, isStoredPhoto, prunePhotos } from '@/lib/admin/photos'
 import { slugify } from '@/lib/slug'
 import type { Product } from '@/types'
 
@@ -62,3 +62,16 @@ export function uniqueSlug(name: string, products: Product[]) {
 }
 
 export const clearProducts = () => store.write(null)
+
+let pruned = false
+/**
+ * Borra de IndexedDB las fotos que no usa ningún producto guardado (por ejemplo, las que se subieron
+ * en un formulario que no se guardó). Corre una vez por carga del panel. El catálogo de ejemplo no
+ * usa fotos de IndexedDB, así que sin productos guardados no se conserva ninguna.
+ */
+export function pruneOrphanPhotos() {
+  if (pruned) return
+  pruned = true
+  const refs = (store.read() ?? []).flatMap((p) => p.images.map((i) => i.url))
+  void prunePhotos(refs)
+}

@@ -74,6 +74,27 @@ export async function deletePhotos(urls: string[]) {
   }
 }
 
+/**
+ * Borra las fotos que no están en `keep` (referencias "idb:<id>"). Lee y borra en una sola
+ * transacción, así que una foto que se suba mientras tanto no entra en la lista.
+ */
+export async function prunePhotos(keep: string[]) {
+  const ids = new Set(keep.filter(isStoredPhoto).map((u) => u.slice(PREFIX.length)))
+  try {
+    await tx('readwrite', (s) => {
+      const req = s.openKeyCursor()
+      req.onsuccess = () => {
+        const cursor = req.result
+        if (!cursor) return
+        if (!ids.has(String(cursor.key))) s.delete(cursor.key)
+        cursor.continue()
+      }
+    })
+  } catch {
+    // Si no se puede limpiar, se intenta de nuevo la próxima vez que cargue el panel.
+  }
+}
+
 export async function clearPhotos() {
   try {
     await tx('readwrite', (s) => s.clear())
